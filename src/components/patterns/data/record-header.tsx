@@ -32,7 +32,7 @@ export function RecordHeader({
         </Avatar>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="truncate text-xl leading-7 font-medium tracking-tight">{name}</h1>
+            <h1 className="truncate text-[22px] leading-7 font-medium tracking-tight">{name}</h1>
             {status ? <StatusBadge tone={status.tone}>{status.label}</StatusBadge> : null}
           </div>
           {subtitle ? (

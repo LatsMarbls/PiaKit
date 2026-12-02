@@ -232,10 +232,10 @@ export function StarterTabs({
             onClick={() => onChange(item.value)}
             style={{ height: size }}
             className={cn(
-              "relative -mb-px inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium transition-colors",
+              "relative -mx-2 -mb-px inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 text-[13px] font-medium transition-colors",
               active
-                ? "font-semibold text-foreground before:absolute before:inset-x-[-8px] before:inset-y-0 before:-z-10 before:rounded-md before:bg-muted/70"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-muted font-semibold text-foreground"
+                : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
             )}
           >
             {Icon ? <Icon className="size-3" /> : null}

@@ -85,8 +85,8 @@ test("admin filters and detail dialog work", async ({ page }) => {
 
   await page.getByRole("button", { name: /View .*admin/i }).first().click();
   await expect(page).toHaveURL(/\/admins\/.+/, { timeout: 30_000 });
-  await expect(page.getByText("Profile details")).toBeVisible();
-  await expect(page.getByText("Security")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Details" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Security" })).toBeVisible();
 });
 
 test("permissions export downloads a CSV", async ({ page }) => {
