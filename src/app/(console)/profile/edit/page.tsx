@@ -28,6 +28,7 @@ export default async function EditProfilePage() {
           year: "numeric",
         }),
         mfaEnabled: Boolean(admin.twoFactorEnabled),
+        phone: admin.phone ?? null,
       }}
     />
   );

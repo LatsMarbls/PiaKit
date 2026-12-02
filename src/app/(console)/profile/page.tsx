@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { Pencil } from "lucide-react";
 import { getPrincipal } from "@/access-control/principal";
 import { getDb } from "@/db";
-import { user } from "@/db/schema";
+import { account, user } from "@/db/schema";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { ProfileSections } from "@/components/starter/profile-sections";
 import { PageTitle } from "@/components/starter/ui";
@@ -17,6 +17,9 @@ export default async function ProfilePage() {
 
   const admin = await getDb().query.user.findFirst({
     where: eq(user.id, principal.adminId),
+  });
+  const credential = await getDb().query.account.findFirst({
+    where: eq(account.userId, principal.adminId),
   });
 
   return (
@@ -45,8 +48,14 @@ export default async function ProfilePage() {
           email: principal.email,
           roleName: principal.roleName ?? "No role",
           image: admin?.image ?? null,
+          phone: admin?.phone ?? null,
         }}
         mfaEnabled={Boolean(admin?.twoFactorEnabled)}
+        passwordChangedLabel={credential?.updatedAt.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })}
       />
     </ConsoleShell>
   );

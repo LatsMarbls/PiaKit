@@ -1,4 +1,4 @@
-export type AdminStatus = "active" | "invited" | "suspended";
+export type AdminStatus = "active" | "invited" | "suspended" | "archived";
 export type RoleName = "Owner" | "Admin" | "Support" | "Viewer";
 
 export type AdminRow = {
@@ -7,9 +7,13 @@ export type AdminRow = {
   email: string;
   initials: string;
   role: string;
+  roleId?: string | null;
   status: AdminStatus;
   mfa: boolean;
   lastActive: string;
+  phone?: string | null;
+  pendingInviteId?: string;
+  createdAt?: number;
 };
 
 export const admins: AdminRow[] = [

@@ -4,19 +4,22 @@ import * as React from "react";
 import Link from "next/link";
 
 import {
-  Bell,
   ChevronRight,
   History,
   KeySquare,
   PanelLeft,
-  Search,
+  Settings2,
   Shield,
   UserCog,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { MiniKbd } from "@/components/starter/ui";
 import { AccountPopover } from "@/components/starter/account-popover";
-import { usePrincipal } from "@/access-control/principal-context";
+import {
+  ConsoleSearchButton,
+  ConsoleSearchProvider,
+} from "@/components/starter/console-search";
+import { NotificationsMenu } from "@/components/starter/notifications-menu";
+import { usePrincipal, type PrincipalUser } from "@/access-control/principal-context";
 import { cn } from "@/lib/utils";
 
 type Crumb = { label: string; href?: string };
@@ -27,7 +30,6 @@ type ConsoleShellProps = {
   variant?: "status" | "account";
   active?: "admins" | "roles" | "permissions" | "activity" | "settings";
   location?: "profile" | "preferences";
-  searchPlaceholder?: string;
 };
 
 const navGroups = [
@@ -43,6 +45,10 @@ const navGroups = [
     label: "Workspace",
     items: [{ label: "Activity Logs", href: "/activity", icon: History }],
   },
+  {
+    label: "Settings",
+    items: [{ label: "Preferences", href: "/settings", icon: Settings2 }],
+  },
 ];
 
 function isActive(activeKey: string | undefined, href: string) {
@@ -52,10 +58,12 @@ function isActive(activeKey: string | undefined, href: string) {
 function SidebarBody({
   variant,
   activeKey,
+  user,
   onNavigate,
 }: {
   variant: "status" | "account";
   activeKey?: string;
+  user?: PrincipalUser;
   onNavigate?: () => void;
 }) {
   return (
@@ -69,6 +77,9 @@ function SidebarBody({
             <span className="min-w-0 flex-1 leading-tight">
               <span className="block truncate text-[15px] font-medium">LatsMarbls</span>
             </span>
+          </div>
+          <div className="px-2.5 pb-1">
+            <ConsoleSearchButton variant="sidebar" />
           </div>
         </>
       ) : (
@@ -125,7 +136,11 @@ function SidebarBody({
             All systems operational
           </div>
         </div>
-      ) : null}
+      ) : (
+        <div className="border-t border-border p-2">
+          {user ? <AccountPopover user={user} variant="sidebar" /> : null}
+        </div>
+      )}
     </div>
   );
 }
@@ -136,94 +151,90 @@ export function ConsoleShell({
   variant = "status",
   active,
   location,
-  searchPlaceholder = "Search admin…",
 }: ConsoleShellProps) {
   const principal = usePrincipal();
   const [menuOpen, setMenuOpen] = React.useState(false);
 
   return (
-    <div className="flex min-h-dvh bg-background">
-      <aside className="hidden w-[248px] shrink-0 border-r border-border lg:block">
-        <div className="sticky top-0 h-dvh">
-          <SidebarBody variant={variant} activeKey={active} />
+    <ConsoleSearchProvider>
+      <div className="flex min-h-dvh bg-background">
+        <aside className="hidden w-[248px] shrink-0 border-r border-border lg:block">
+          <div className="sticky top-0 h-dvh">
+            <SidebarBody variant={variant} activeKey={active} user={principal} />
+          </div>
+        </aside>
+
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+          <SheetContent side="left" className="w-[280px] p-0">
+            <SheetTitle className="sr-only">Navigation</SheetTitle>
+            <SidebarBody
+              variant={variant}
+              activeKey={active}
+              user={principal}
+              onNavigate={() => setMenuOpen(false)}
+            />
+          </SheetContent>
+        </Sheet>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="sticky top-0 z-20 flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border bg-card px-5">
+            <button
+              type="button"
+              aria-label="Open navigation"
+              onClick={() => setMenuOpen(true)}
+              className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted lg:hidden"
+            >
+              <PanelLeft className="size-4" />
+            </button>
+
+            <nav
+              aria-label="Breadcrumb"
+              className="hidden min-w-0 items-center gap-1.5 text-[13px] sm:flex"
+            >
+              {breadcrumbs.map((crumb, index) => {
+                const last = index === breadcrumbs.length - 1;
+                return (
+                  <React.Fragment key={`${crumb.label}-${index}`}>
+                    {index > 0 ? (
+                      <ChevronRight className="size-3 shrink-0 text-muted-foreground/70" />
+                    ) : null}
+                    {crumb.href && !last ? (
+                      <Link
+                        href={crumb.href}
+                        className="text-muted-foreground hover:text-foreground"
+                      >
+                        {crumb.label}
+                      </Link>
+                    ) : (
+                      <span className={last ? "font-medium" : "text-muted-foreground"}>
+                        {crumb.label}
+                      </span>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </nav>
+
+            <div className="flex-1" />
+
+            <div className="hidden md:block">
+              <ConsoleSearchButton />
+            </div>
+
+            <NotificationsMenu />
+
+            <span className="mx-0.5 hidden h-6 w-px bg-border sm:block" />
+
+            <AccountPopover location={location} user={principal} />
+          </header>
+
+          <main className="min-h-0 flex-1 overflow-y-auto">
+            <div className="mx-auto w-full px-6 py-6">
+              <div className="space-y-5">{children}</div>
+            </div>
+          </main>
         </div>
-      </aside>
-
-      <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-        <SheetContent side="left" className="w-[280px] p-0">
-          <SheetTitle className="sr-only">Navigation</SheetTitle>
-          <SidebarBody
-            variant={variant}
-            activeKey={active}
-            onNavigate={() => setMenuOpen(false)}
-          />
-        </SheetContent>
-      </Sheet>
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border bg-card px-5">
-          <button
-            type="button"
-            aria-label="Open navigation"
-            onClick={() => setMenuOpen(true)}
-            className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted lg:hidden"
-          >
-            <PanelLeft className="size-4" />
-          </button>
-
-          <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-[13px] sm:flex">
-            {breadcrumbs.map((crumb, index) => {
-              const last = index === breadcrumbs.length - 1;
-              return (
-                <React.Fragment key={`${crumb.label}-${index}`}>
-                  {index > 0 ? (
-                    <ChevronRight className="size-3 shrink-0 text-muted-foreground/70" />
-                  ) : null}
-                  {crumb.href && !last ? (
-                    <Link
-                      href={crumb.href}
-                      className="text-muted-foreground hover:text-foreground"
-                    >
-                      {crumb.label}
-                    </Link>
-                  ) : (
-                    <span className={last ? "font-medium" : "text-muted-foreground"}>
-                      {crumb.label}
-                    </span>
-                  )}
-                </React.Fragment>
-              );
-            })}
-          </nav>
-
-          <div className="flex-1" />
-
-          <div className="hidden h-8 w-[200px] items-center gap-2 rounded-lg bg-muted px-2.5 text-[13px] text-muted-foreground md:flex">
-            <Search className="size-3 shrink-0" />
-            <span className="flex-1 truncate">{searchPlaceholder}</span>
-            <MiniKbd>⌘K</MiniKbd>
-          </div>
-
-          <button
-            type="button"
-            aria-label="Notifications"
-            className="relative flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"
-          >
-            <Bell className="size-[15px]" />
-            <span className="absolute top-1.5 right-1.5 size-[7px] rounded-full bg-destructive ring-2 ring-card" />
-          </button>
-
-          <span className="mx-0.5 hidden h-6 w-px bg-border sm:block" />
-
-          <AccountPopover location={location} user={principal} />
-        </header>
-
-        <main className="min-h-0 flex-1 overflow-y-auto">
-          <div className="mx-auto w-full max-w-[1440px] px-6 py-6">
-            <div className="space-y-5">{children}</div>
-          </div>
-        </main>
       </div>
-    </div>
+    </ConsoleSearchProvider>
   );
 }

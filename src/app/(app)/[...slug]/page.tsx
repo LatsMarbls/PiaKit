@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/patterns/page/page-header";
 import { Panel } from "@/components/patterns/data/panel";
 import { Button } from "@/components/ui/button";
@@ -28,13 +29,13 @@ export default async function PlaceholderPage({ params }: PageProps) {
   const title = meta?.title ?? titleize(slug[slug.length - 1] ?? "Page");
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-4 px-5 py-4">
+    <div className="w-full space-y-4 px-5 py-4">
       <PageHeader
         title={title}
         subtitle="Reference slot - this module is intentionally empty in the starter kit."
         actions={
-          <Button size="sm" variant="outline">
-            View patterns
+          <Button size="sm" variant="outline" asChild>
+            <Link href="/kit">View patterns</Link>
           </Button>
         }
       />

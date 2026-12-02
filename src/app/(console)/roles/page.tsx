@@ -1,4 +1,5 @@
 import { getPrincipal } from "@/access-control/principal";
+import { listAuditEvents } from "@/access-control/audit";
 import { allPermissionKeys } from "@/access-control/catalog";
 import {
   permissionsForRoleIds,
@@ -15,10 +16,13 @@ export default async function RolesPage() {
     getPrincipal(),
     rolesWithCounts(db),
   ]);
-  const grants = await permissionsForRoleIds(
-    db,
-    rows.map((role) => role.id)
-  );
+  const [grants, audit] = await Promise.all([
+    permissionsForRoleIds(
+      db,
+      rows.map((role) => role.id)
+    ),
+    listAuditEvents(db, { targetType: "role", limit: 40 }),
+  ]);
 
   const roles: RoleListItem[] = rows.map((role) => {
     const count = role.isLocked
@@ -40,6 +44,18 @@ export default async function RolesPage() {
       roles={roles}
       actorRoleName={principal?.roleName ?? "a member"}
       canManage={principal?.isSuperAdmin ?? false}
+      activity={audit.map((event) => ({
+        id: event.id,
+        when: event.createdAt.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+        actor: event.actorName ?? "System",
+        event: event.action.replaceAll(".", " "),
+        reference: event.targetId ?? "—",
+      }))}
     />
   );
 }

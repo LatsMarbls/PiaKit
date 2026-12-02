@@ -15,6 +15,20 @@
       "when": 1796181951402,
       "tag": "0001_rich_swarm",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796187233689,
+      "tag": "0002_sour_night_thrasher",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796187967713,
+      "tag": "0003_dapper_enchantress",
+      "breakpoints": true
     }
   ]
 }

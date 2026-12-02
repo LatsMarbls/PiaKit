@@ -11,6 +11,10 @@ export const user = sqliteTable("admin", {
     .notNull(),
   image: text("image"),
   roleId: text("role_id").references(() => roles.id, { onDelete: "set null" }),
+  status: text("status").default("active").notNull(),
+  phone: text("phone"),
+  theme: text("theme").default("light").notNull(),
+  accent: text("accent").default("Neutral").notNull(),
   createdAt: integer("created_at", { mode: "timestamp_ms" })
     .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
     .notNull(),

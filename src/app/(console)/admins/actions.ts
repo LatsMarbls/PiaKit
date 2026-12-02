@@ -3,8 +3,10 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { requirePermission } from "@/access-control/can";
+import { assertNotLastSuperAdmin } from "@/access-control/guards";
 import { getDb, getEnv } from "@/db";
-import { invitations, roles, user } from "@/db/schema";
+import { auditLogs, invitations, roles, session, user } from "@/db/schema";
+import { getAuth } from "@/lib/auth";
 import { inviteEmail, sendEmail } from "@/lib/email";
 import { randomToken, sha256 } from "@/lib/tokens";
 
@@ -16,6 +18,7 @@ export async function inviteMember(formData: FormData): Promise<ActionResult> {
     const db = getDb();
     const email = String(formData.get("email") ?? "").trim().toLowerCase();
     const roleId = String(formData.get("roleId") ?? "");
+    const phone = String(formData.get("mobile") ?? "").trim() || null;
     const name = `${String(formData.get("firstName") ?? "").trim()} ${String(
       formData.get("lastName") ?? ""
     ).trim()}`.trim();
@@ -38,6 +41,7 @@ export async function inviteMember(formData: FormData): Promise<ActionResult> {
       id: crypto.randomUUID(),
       email,
       name: name || null,
+      phone,
       roleId: role.id,
       tokenHash,
       expiresAt,
@@ -65,12 +69,79 @@ export async function inviteMember(formData: FormData): Promise<ActionResult> {
 
 export async function revokeInvite(id: string): Promise<ActionResult> {
   try {
-    await requirePermission("members.invite");
+    const principal = await requirePermission("members.invite");
     const db = getDb();
     await db.delete(invitations).where(and(eq(invitations.id, id), isNull(invitations.acceptedAt)));
+    await db.insert(auditLogs).values({
+      id: crypto.randomUUID(),
+      actorId: principal.adminId,
+      action: "admin.invite.revoke",
+      targetType: "invitation",
+      targetId: id,
+    });
     revalidatePath("/admins");
     return { ok: true };
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Unable to revoke invite." };
+  }
+}
+
+export async function sendResetLink(adminId: string): Promise<ActionResult> {
+  try {
+    const principal = await requirePermission("members.reset");
+    const db = getDb();
+    const target = await db.query.user.findFirst({ where: eq(user.id, adminId) });
+    if (!target) return { error: "Admin not found." };
+
+    const baseUrl =
+      getEnv().BETTER_AUTH_URL ?? process.env.BETTER_AUTH_URL ?? "http://localhost:4400";
+    await getAuth().api.requestPasswordReset({
+      body: { email: target.email, redirectTo: `${baseUrl}/forgot/reset` },
+    });
+    await db.insert(auditLogs).values({
+      id: crypto.randomUUID(),
+      actorId: principal.adminId,
+      action: "admin.reset",
+      targetType: "admin",
+      targetId: adminId,
+      meta: JSON.stringify({ email: target.email }),
+    });
+    return { ok: true };
+  } catch (error) {
+    return {
+      error: error instanceof Error ? error.message : "Unable to send a reset link.",
+    };
+  }
+}
+
+export async function setAdminStatus(
+  adminId: string,
+  status: "active" | "suspended" | "archived"
+): Promise<ActionResult> {
+  try {
+    const principal = await requirePermission("members.archive");
+    const db = getDb();
+    const target = await db.query.user.findFirst({ where: eq(user.id, adminId) });
+    if (!target) return { error: "Admin not found." };
+    if (status !== "active") await assertNotLastSuperAdmin(db, adminId);
+
+    await db.update(user).set({ status }).where(eq(user.id, adminId));
+    if (status !== "active") {
+      await db.delete(session).where(eq(session.userId, adminId));
+    }
+    await db.insert(auditLogs).values({
+      id: crypto.randomUUID(),
+      actorId: principal.adminId,
+      action: status === "active" ? "admin.restore" : "admin.archive",
+      targetType: "admin",
+      targetId: adminId,
+      meta: JSON.stringify({ status, email: target.email }),
+    });
+    revalidatePath("/admins");
+    return { ok: true };
+  } catch (error) {
+    return {
+      error: error instanceof Error ? error.message : "Unable to update the admin.",
+    };
   }
 }

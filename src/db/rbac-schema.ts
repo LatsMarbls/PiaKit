@@ -52,6 +52,7 @@ export const invitations = sqliteTable(
     id: text("id").primaryKey(),
     email: text("email").notNull(),
     name: text("name"),
+    phone: text("phone"),
     roleId: text("role_id")
       .notNull()
       .references(() => roles.id, { onDelete: "restrict" }),

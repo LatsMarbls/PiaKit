@@ -8,6 +8,7 @@ import { Btn, PageTitle, Panel, StarterTabs } from "@/components/starter/ui";
 import { PermissionModuleHead } from "@/components/starter/console-parts";
 import type { PermissionRow, RoleColumn } from "@/access-control/queries";
 import { cn } from "@/lib/utils";
+import { downloadCsv } from "@/lib/csv";
 
 export function MatrixView({
   rows,
@@ -41,7 +42,21 @@ export function MatrixView({
         title="Permission matrix"
         subtitle="Every permission against every role — see at a glance which role can do what."
         actions={
-          <Btn variant="outline" height={32}>
+          <Btn
+            variant="outline"
+            height={32}
+            onClick={() =>
+              downloadCsv("permission-matrix.csv", [
+                ["Permission", ...columns.map((role) => role.name)],
+                ...rows.map((row) => [
+                  row.label,
+                  ...columns.map((role) =>
+                    row.granted.includes(role.code) ? "Yes" : "No"
+                  ),
+                ]),
+              ])
+            }
+          >
             <Download className="size-3" />
             Export matrix
           </Btn>

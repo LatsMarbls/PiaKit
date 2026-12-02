@@ -47,6 +47,7 @@ export async function acceptInvite(
       email: invitation.email,
       emailVerified: true,
       roleId: invitation.roleId,
+      phone: invitation.phone ?? null,
       createdAt: now,
       updatedAt: now,
     });

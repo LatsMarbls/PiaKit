@@ -12,6 +12,7 @@ export async function updateProfile(input: {
   firstName: string;
   lastName: string;
   email: string;
+  phone?: string;
 }): Promise<ProfileActionResult> {
   try {
     const principal = await getPrincipal();
@@ -19,6 +20,7 @@ export async function updateProfile(input: {
 
     const name = `${input.firstName.trim()} ${input.lastName.trim()}`.trim();
     const email = input.email.trim().toLowerCase();
+    const phone = input.phone?.trim() || null;
     if (!name) return { error: "Your name is required." };
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       return { error: "Enter a valid email address." };
@@ -30,7 +32,10 @@ export async function updateProfile(input: {
       return { error: "Another admin already uses that email." };
     }
 
-    await db.update(user).set({ name, email }).where(eq(user.id, principal.adminId));
+    await db
+      .update(user)
+      .set({ name, email, phone })
+      .where(eq(user.id, principal.adminId));
     revalidatePath("/profile");
     revalidatePath("/admins");
     return { ok: true };

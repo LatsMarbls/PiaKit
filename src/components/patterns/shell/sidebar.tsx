@@ -13,12 +13,14 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { AccountMenu } from "@/components/patterns/shell/account-menu";
 import { cn } from "@/lib/utils";
 
 type SidebarProps = {
   brand?: { name: string; plan?: string; mark?: React.ReactNode };
   groups?: NavGroup[];
   activeHref?: string;
+  user?: { name: string; email: string; initials: string };
 };
 
 function isActive(pathname: string, href: string) {
@@ -30,7 +32,7 @@ function Brand({ collapsed }: { collapsed: boolean }) {
   return (
     <div
       className={cn(
-        "flex h-14 shrink-0 items-center gap-2 border-b border-border px-3",
+        "flex h-12 shrink-0 items-center gap-2 border-b border-border px-3",
         collapsed && "justify-center px-0"
       )}
     >
@@ -154,10 +156,12 @@ function SidebarBody({
   collapsed,
   groups,
   pathname,
+  user,
 }: {
   collapsed: boolean;
   groups: NavGroup[];
   pathname: string;
+  user?: { name: string; email: string; initials: string };
 }) {
   return (
     <div className="flex h-full min-h-0 flex-col bg-background">
@@ -167,7 +171,7 @@ function SidebarBody({
         aria-label="Main"
         className={cn(
           "min-h-0 flex-1 overflow-y-auto",
-          collapsed ? "px-2 py-3" : "px-3 py-3"
+          collapsed ? "px-2 py-3" : "px-2.5 py-3"
         )}
       >
         <div className={cn("space-y-3", collapsed && "space-y-1")}>
@@ -190,11 +194,23 @@ function SidebarBody({
           ))}
         </div>
       </nav>
+
+      <div className="border-t border-border p-3">
+        {user ? (
+          collapsed ? (
+            <div className="flex justify-center">
+              <AccountMenu user={user} variant="rail" />
+            </div>
+          ) : (
+            <AccountMenu user={user} variant="sidebar" />
+          )
+        ) : null}
+      </div>
     </div>
   );
 }
 
-export function Sidebar({ groups = navGroups }: SidebarProps) {
+export function Sidebar({ groups = navGroups, user }: SidebarProps) {
   const pathname = usePathname();
   const { collapsed, mobileOpen, setMobileOpen } = useSidebar();
 
@@ -204,13 +220,14 @@ export function Sidebar({ groups = navGroups }: SidebarProps) {
         data-collapsed={collapsed}
         className={cn(
           "hidden h-dvh shrink-0 border-r border-border transition-[width] duration-200 md:block",
-          collapsed ? "w-16" : "w-[280px]"
+          collapsed ? "w-16" : "w-[224px]"
         )}
       >
         <SidebarBody
           collapsed={collapsed}
           groups={groups}
           pathname={pathname}
+          user={user}
         />
       </aside>
 
@@ -221,6 +238,7 @@ export function Sidebar({ groups = navGroups }: SidebarProps) {
             collapsed={false}
             groups={groups}
             pathname={pathname}
+            user={user}
           />
         </SheetContent>
       </Sheet>

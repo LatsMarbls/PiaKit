@@ -400,19 +400,39 @@ export function Stepper({
 export function OtpInput({
   defaultValue = "",
   label,
+  value,
+  onChange,
 }: {
   defaultValue?: string;
   label?: string;
+  value?: string;
+  onChange?: (value: string) => void;
 }) {
-  const [digits, setDigits] = React.useState(() =>
-    Array.from({ length: 6 }, (_, index) => defaultValue[index] ?? "")
-  );
+  const [internal, setInternal] = React.useState(defaultValue.slice(0, 6));
+  const current = value ?? internal;
+  const digits = Array.from({ length: 6 }, (_, index) => current[index] ?? "");
   const refs = React.useRef<Array<HTMLInputElement | null>>([]);
 
-  const setDigit = (index: number, value: string) => {
-    const digit = value.replace(/\D/g, "").slice(-1);
-    setDigits((current) => current.map((item, i) => (i === index ? digit : item)));
+  const update = (next: string) => {
+    setInternal(next);
+    onChange?.(next);
+  };
+
+  const setDigit = (index: number, input: string) => {
+    const digit = input.replace(/\D/g, "").slice(-1);
+    const chars = digits.slice();
+    chars[index] = digit;
+    update(chars.join("").replace(/\s/g, "").slice(0, 6));
     if (digit && index < 5) refs.current[index + 1]?.focus();
+  };
+
+  const paste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      update(text.replace(/\D/g, "").slice(0, 6));
+    } catch {
+      // Clipboard access can be denied; the user can still type the code.
+    }
   };
 
   return (
@@ -441,7 +461,11 @@ export function OtpInput({
       </div>
       <div className="flex items-center justify-between text-[11px]">
         <span className="text-muted-foreground">Code expires in 09:42</span>
-        <button type="button" className="flex items-center gap-1 text-muted-foreground hover:text-foreground">
+        <button
+          type="button"
+          onClick={() => void paste()}
+          className="flex items-center gap-1 text-muted-foreground hover:text-foreground"
+        >
           <Copy className="size-3" />
           Paste code
         </button>

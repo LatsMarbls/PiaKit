@@ -15,6 +15,7 @@ import type {
   RoleColumn,
 } from "@/access-control/queries";
 import { cn } from "@/lib/utils";
+import { downloadCsv } from "@/lib/csv";
 
 export function PermissionsView({
   rows,
@@ -64,7 +65,24 @@ export function PermissionsView({
         title="Permissions"
         subtitle="Every permission the console exposes, grouped by module. These are fixed — combine them into roles."
         actions={
-          <Btn variant="outline" height={32}>
+          <Btn
+            variant="outline"
+            height={32}
+            onClick={() =>
+              downloadCsv("permissions.csv", [
+                ["Permission", "Module", "Description", "Granted roles"],
+                ...rows.map((row) => [
+                  row.label,
+                  row.module,
+                  row.description,
+                  columns
+                    .filter((role) => row.granted.includes(role.code))
+                    .map((role) => role.name)
+                    .join(" | "),
+                ]),
+              ])
+            }
+          >
             <Download className="size-3" />
             Export list
           </Btn>

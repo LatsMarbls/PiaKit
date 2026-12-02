@@ -53,7 +53,17 @@ export const customerColumns: Column<Customer>[] = [
   },
 ];
 
-export function CustomerRowActions({ customer }: { customer: Customer }) {
+export function CustomerRowActions({
+  customer,
+  onView,
+  onEdit,
+  onArchive,
+}: {
+  customer: Customer;
+  onView?: () => void;
+  onEdit?: () => void;
+  onArchive?: () => void;
+}) {
   const router = useRouter();
 
   return (
@@ -63,19 +73,21 @@ export function CustomerRowActions({ customer }: { customer: Customer }) {
         label={`View ${customer.name}`}
         size="icon-xs"
         className="size-[26px]"
-        onClick={() => router.push(`/customers/${customer.id}`)}
+        onClick={onView ?? (() => router.push(`/customers/${customer.id}`))}
       />
       <IconButton
         icon={Pencil}
         label={`Edit ${customer.name}`}
         size="icon-xs"
         className="size-[26px]"
+        onClick={onEdit}
       />
       <IconButton
         icon={Archive}
         label={`Archive ${customer.name}`}
         size="icon-xs"
         className="size-[26px]"
+        onClick={onArchive}
       />
     </>
   );

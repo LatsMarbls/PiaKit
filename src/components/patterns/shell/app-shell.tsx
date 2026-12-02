@@ -13,6 +13,7 @@ type AppShellProps = {
   layout?: "classic" | "inset";
   height?: "default" | "console";
   className?: string;
+  user?: { name: string; email: string; initials: string };
 };
 
 export function AppShell({
@@ -21,6 +22,7 @@ export function AppShell({
   layout = "classic",
   height = "default",
   className,
+  user,
 }: AppShellProps) {
   return (
     <SidebarProvider>
@@ -33,9 +35,9 @@ export function AppShell({
 
       {layout === "classic" ? (
         <div className={cn("flex h-dvh overflow-hidden", className)}>
-          <Sidebar />
+          <Sidebar user={user} />
           <div className="flex min-w-0 flex-1 flex-col">
-            <TopBar breadcrumbsSlot={breadcrumbsSlot} height={height} />
+            <TopBar breadcrumbsSlot={breadcrumbsSlot} height={height} user={user} />
             <main
               id="main-content"
               className="min-h-0 flex-1 overflow-y-auto bg-neutral-50 dark:bg-neutral-950"
@@ -46,9 +48,9 @@ export function AppShell({
         </div>
       ) : (
         <div className={cn("flex h-dvh flex-col overflow-hidden", className)}>
-          <TopBar breadcrumbsSlot={breadcrumbsSlot} height={height} />
+          <TopBar breadcrumbsSlot={breadcrumbsSlot} height={height} user={user} />
           <div className="flex min-h-0 flex-1">
-            <Sidebar />
+            <Sidebar user={user} />
             <main
               id="main-content"
               className="min-h-0 flex-1 overflow-y-auto bg-neutral-50 dark:bg-neutral-950"

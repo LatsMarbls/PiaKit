@@ -24,7 +24,7 @@ export function DetailTemplate({
   className,
 }: DetailTemplateProps) {
   return (
-    <div className={cn("mx-auto w-full max-w-[1440px] px-5 py-4", className)}>
+    <div className={cn("w-full px-5 py-4", className)}>
       <RecordHeader {...header} className="pb-3" />
       {tabs ? (
         <TabBar

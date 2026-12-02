@@ -28,6 +28,7 @@ export function EditProfileForm({
     image: string | null;
     createdLabel: string;
     mfaEnabled: boolean;
+    phone: string | null;
   };
 }) {
   const router = useRouter();
@@ -35,6 +36,7 @@ export function EditProfileForm({
   const [lastName, setLastName] = React.useState(rest.join(" "));
   const [first, setFirst] = React.useState(firstName ?? "");
   const [email, setEmail] = React.useState(admin.email);
+  const [phone, setPhone] = React.useState(admin.phone ?? "");
   const [image, setImage] = React.useState(admin.image);
   const [saving, setSaving] = React.useState(false);
   const [uploading, setUploading] = React.useState(false);
@@ -73,7 +75,7 @@ export function EditProfileForm({
   async function onSave() {
     setError(null);
     setSaving(true);
-    const result = await updateProfile({ firstName: first, lastName, email });
+    const result = await updateProfile({ firstName: first, lastName, email, phone });
     setSaving(false);
     if (result.error) {
       setError(result.error);
@@ -196,9 +198,10 @@ export function EditProfileForm({
                 <div className="space-y-1.5">
                   <LabelRow label="Mobile number" />
                   <input
-                    value="Not set"
-                    disabled
-                    className="h-8 w-full rounded-[7px] border border-border bg-muted px-2.5 text-[12px] text-muted-foreground outline-none"
+                    value={phone}
+                    onChange={(event) => setPhone(event.target.value)}
+                    placeholder="+1 (415) 555-0134"
+                    className="h-8 w-full rounded-[7px] border border-border bg-card px-2.5 text-[12px] outline-none focus:border-ring"
                   />
                 </div>
               </div>

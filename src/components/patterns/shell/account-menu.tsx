@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   Check,
@@ -27,6 +28,7 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { useMounted } from "@/hooks/use-mounted";
+import { authClient } from "@/lib/auth-client";
 
 type UserSummary = {
   name: string;
@@ -36,13 +38,20 @@ type UserSummary = {
 
 type AccountMenuProps = {
   user: UserSummary;
-  variant?: "topbar" | "sidebar";
+  variant?: "topbar" | "sidebar" | "rail";
   className?: string;
 };
 
 export function AccountMenu({ user, variant = "topbar", className }: AccountMenuProps) {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
+  const router = useRouter();
+
+  async function logout() {
+    await authClient.signOut();
+    router.push("/login");
+    router.refresh();
+  }
 
   return (
     <DropdownMenu>
@@ -52,6 +61,7 @@ export function AccountMenu({ user, variant = "topbar", className }: AccountMenu
           variant === "topbar" && "h-8 pl-0.5 pr-1 hover:bg-muted",
           variant === "sidebar" &&
             "w-full justify-start p-1.5 hover:bg-muted data-[state=open]:bg-muted",
+          variant === "rail" && "size-9 justify-center p-0 hover:bg-muted",
           className
         )}
       >
@@ -70,7 +80,7 @@ export function AccountMenu({ user, variant = "topbar", className }: AccountMenu
             </span>
             <ChevronsUpDown className="size-3.5 text-muted-foreground" />
           </>
-        ) : (
+        ) : variant === "rail" ? null : (
           <ChevronsUpDown className="size-3.5 text-muted-foreground" />
         )}
       </DropdownMenuTrigger>
@@ -123,10 +133,9 @@ export function AccountMenu({ user, variant = "topbar", className }: AccountMenu
           </DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive">
+        <DropdownMenuItem variant="destructive" onSelect={() => void logout()}>
           <LogOut className="size-3.5" />
           Log out
-          <span className="ml-auto text-[10px] text-muted-foreground">⌘⇧Q</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

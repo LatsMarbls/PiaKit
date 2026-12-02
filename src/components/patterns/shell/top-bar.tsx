@@ -15,6 +15,7 @@ type TopBarProps = {
   variant?: "app" | "minimal";
   height?: "default" | "console";
   className?: string;
+  user?: { name: string; email: string; initials: string };
 };
 
 export function TopBar({
@@ -22,6 +23,7 @@ export function TopBar({
   variant = "app",
   height = "default",
   className,
+  user = appConfig.user,
 }: TopBarProps) {
   const { toggleCollapsed, setMobileOpen } = useSidebar();
 
@@ -76,7 +78,7 @@ export function TopBar({
     <header
       className={cn(
         "flex shrink-0 items-center gap-2 border-b border-border bg-background px-4",
-        height === "console" ? "h-[60px]" : "h-14",
+        height === "console" ? "h-[60px]" : "h-[52px]",
         className
       )}
     >
@@ -95,7 +97,7 @@ export function TopBar({
       <IconButton icon={Bell} label="Notifications" size="icon-sm" badge />
       <IconButton icon={CircleHelp} label="Help" size="icon-sm" className="hidden sm:inline-flex" />
       <span className="mx-1 hidden h-4 w-px bg-border sm:block" />
-      <AccountMenu user={appConfig.user} />
+      <AccountMenu user={user} />
     </header>
   );
 }

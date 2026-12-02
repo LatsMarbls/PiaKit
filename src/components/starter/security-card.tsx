@@ -10,9 +10,11 @@ import { SessionDialog } from "@/components/starter/session-dialog";
 export function SecurityCard({
   compact = false,
   initialMfaEnabled = false,
+  passwordChangedLabel,
 }: {
   compact?: boolean;
   initialMfaEnabled?: boolean;
+  passwordChangedLabel?: string;
 }) {
   const router = useRouter();
   const [mfaEnabled, setMfaEnabled] = React.useState(initialMfaEnabled);
@@ -44,7 +46,7 @@ export function SecurityCard({
               <div className="min-w-0 flex-1">
                 <p className="text-[13px] font-medium">Password</p>
                 <p className="text-[11px] text-muted-foreground">
-                  Last changed Mar 4, 2024 · 4 months ago
+                  {passwordChangedLabel ? `Last changed ${passwordChangedLabel}` : "Change your password anytime"}
                 </p>
               </div>
               <Btn

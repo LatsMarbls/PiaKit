@@ -20,6 +20,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = React.useState("dev@latsmarbls.com");
   const [password, setPassword] = React.useState("");
+  const [rememberMe, setRememberMe] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
 
@@ -27,11 +28,16 @@ export default function LoginPage() {
     event.preventDefault();
     setError(null);
     setLoading(true);
-    const result = await authClient.signIn.email({ email, password });
+    const result = await authClient.signIn.email({ email, password, rememberMe });
     setLoading(false);
 
     if (result.error) {
       setError(result.error.message ?? "Unable to sign in.");
+      return;
+    }
+
+    if (result.data && "twoFactorRedirect" in result.data && result.data.twoFactorRedirect) {
+      router.push("/login/mfa");
       return;
     }
 
@@ -100,10 +106,14 @@ export default function LoginPage() {
 
         <div className="flex items-center justify-between">
           <label className="flex items-center gap-2 text-[12px] text-neutral-600">
-            <Checkbox defaultChecked aria-label="Keep me signed in" />
+            <Checkbox
+              checked={rememberMe}
+              onCheckedChange={(checked) => setRememberMe(checked === true)}
+              aria-label="Keep me signed in"
+            />
             Keep me signed in
           </label>
-          <Link href="#" className="text-[11px] font-medium text-neutral-700 hover:text-foreground">
+          <Link href="/forgot" className="text-[11px] font-medium text-neutral-700 hover:text-foreground">
             Need help?
           </Link>
         </div>

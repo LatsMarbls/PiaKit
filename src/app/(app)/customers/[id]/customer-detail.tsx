@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Archive, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import { DetailSplit, DetailTemplate } from "@/components/patterns/templates/detail-template";
@@ -15,10 +16,14 @@ import {
   customerProjects,
 } from "@/modules/customers/data";
 import {
-  customerStatusLabel,
-  customerStatusTone,
-  type Customer,
-} from "@/modules/customers/types";
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { customerStatusLabel, customerStatusTone, type Customer } from "@/modules/customers/types";
 
 type LogRow = {
   id: string;
@@ -105,33 +110,68 @@ const fields = (customer: Customer) => [
 
 export function CustomerDetail({ customer }: { customer: Customer }) {
   const [tab, setTab] = React.useState("information");
+  const [current, setCurrent] = React.useState(customer);
+  const [editOpen, setEditOpen] = React.useState(false);
+  const [draft, setDraft] = React.useState({
+    name: customer.name,
+    email: customer.email,
+    company: customer.company,
+    plan: customer.plan,
+  });
+
+  function openEdit() {
+    setDraft({
+      name: current.name,
+      email: current.email,
+      company: current.company,
+      plan: current.plan,
+    });
+    setEditOpen(true);
+  }
+
+  function saveEdit() {
+    if (!draft.name.trim() || !draft.email.trim()) return;
+    setCurrent({
+      ...current,
+      name: draft.name.trim(),
+      email: draft.email.trim(),
+      company: draft.company.trim(),
+      plan: draft.plan,
+    });
+    setEditOpen(false);
+    toast("Customer updated");
+  }
+
+  function archive() {
+    if (!window.confirm(`Archive ${current.name}?`)) return;
+    setCurrent({ ...current, status: "archived" });
+    toast("Customer archived");
+  }
 
   return (
-    <DetailTemplate
+    <>
+      <DetailTemplate
       header={{
-        name: customer.name,
-        initials: customer.initials,
+        name: current.name,
+        initials: current.initials,
         status: {
-          label: customerStatusLabel[customer.status],
-          tone: customerStatusTone[customer.status],
+          label: customerStatusLabel[current.status],
+          tone: customerStatusTone[current.status],
         },
-        subtitle: `${customer.email} · ${customer.plan} · Customer since ${customer.since}`,
+        subtitle: `${current.email} · ${current.plan} · Customer since ${current.since}`,
         actions: (
           <>
             <Button
               variant="outline"
               size="sm"
               className="h-7 gap-1.5"
-              onClick={() => toast("Archive flow ships with the confirm-dialog pattern")}
+              onClick={archive}
+              disabled={current.status === "archived"}
             >
               <Archive className="size-3" />
-              Archive
+              {current.status === "archived" ? "Archived" : "Archive"}
             </Button>
-            <Button
-              size="sm"
-              className="h-7 gap-1.5"
-              onClick={() => toast("Edit flow is scheduled for phase 4")}
-            >
+            <Button size="sm" className="h-7 gap-1.5" onClick={openEdit}>
               <Pencil className="size-3" />
               Edit customer
             </Button>
@@ -151,10 +191,10 @@ export function CustomerDetail({ customer }: { customer: Customer }) {
         <>
           <StatStrip
             items={[
-              { label: "Total spend", value: customer.spend, note: "Lifetime, all invoices" },
-              { label: "Projects", value: customer.projects, note: `${customer.projects} active` },
-              { label: "Seats", value: customer.seats, note: "of 30 used" },
-              { label: "Last active", value: customer.lastActive, note: "Jun 18, 2024 · 09:41" },
+              { label: "Total spend", value: current.spend, note: "Lifetime, all invoices" },
+              { label: "Projects", value: current.projects, note: `${current.projects} active` },
+              { label: "Seats", value: current.seats, note: "of 30 used" },
+              { label: "Last active", value: current.lastActive, note: "Jun 18, 2024 · 09:41" },
             ]}
           />
 
@@ -175,7 +215,7 @@ export function CustomerDetail({ customer }: { customer: Customer }) {
           >
             <Panel title="Details">
               <dl className="divide-y divide-border-subtle">
-                {fields(customer).map((field) => (
+                {fields(current).map((field) => (
                   <div
                     key={field.label}
                     className="flex items-center justify-between gap-4 py-2"
@@ -187,7 +227,7 @@ export function CustomerDetail({ customer }: { customer: Customer }) {
               </dl>
             </Panel>
 
-            <Panel title="Projects" action={<button className="text-[11px] font-medium text-brand">View all</button>} flush>
+            <Panel title="Projects" action={<Link href="/projects" className="text-[11px] font-medium text-brand">View all</Link>} flush>
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-y border-border-subtle bg-neutral-50/60 dark:bg-neutral-900/40">
@@ -237,6 +277,58 @@ export function CustomerDetail({ customer }: { customer: Customer }) {
           empty={{ title: "No activity recorded" }}
         />
       )}
-    </DetailTemplate>
+      </DetailTemplate>
+
+      <Dialog open={editOpen} onOpenChange={setEditOpen}>
+        <DialogContent className="w-[460px] max-w-[calc(100vw-2rem)] sm:max-w-[460px]">
+          <DialogHeader>
+            <DialogTitle>Edit customer</DialogTitle>
+            <DialogDescription>Update the customer record shown on this page.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3 py-1">
+            {[
+              { key: "name" as const, label: "Full name" },
+              { key: "email" as const, label: "Email" },
+              { key: "company" as const, label: "Company" },
+            ].map((field) => (
+              <label key={field.key} className="block space-y-1 text-[11px] font-medium">
+                {field.label}
+                <input
+                  value={draft[field.key]}
+                  onChange={(event) => setDraft({ ...draft, [field.key]: event.target.value })}
+                  className="h-8 w-full rounded-md border border-border bg-background px-2.5 text-xs font-normal outline-none focus:border-ring"
+                />
+              </label>
+            ))}
+            <label className="block space-y-1 text-[11px] font-medium">
+              Plan
+              <select
+                value={draft.plan}
+                onChange={(event) =>
+                  setDraft({ ...draft, plan: event.target.value as Customer["plan"] })
+                }
+                className="h-8 w-full rounded-md border border-border bg-background px-2 text-xs font-normal outline-none focus:border-ring"
+              >
+                {(["Enterprise", "Team", "Pro", "Starter", "Free"] as Customer["plan"][]).map(
+                  (plan) => (
+                    <option key={plan} value={plan}>
+                      {plan}
+                    </option>
+                  )
+                )}
+              </select>
+            </label>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" size="sm" onClick={() => setEditOpen(false)}>
+              Cancel
+            </Button>
+            <Button size="sm" onClick={saveEdit}>
+              Save changes
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

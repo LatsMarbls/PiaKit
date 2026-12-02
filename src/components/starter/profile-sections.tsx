@@ -7,6 +7,7 @@ export type ProfileAdmin = {
   email: string;
   roleName: string;
   image?: string | null;
+  phone?: string | null;
 };
 
 function initials(name: string) {
@@ -21,16 +22,18 @@ function initials(name: string) {
 export function ProfileSections({
   admin,
   mfaEnabled,
+  passwordChangedLabel,
 }: {
   admin: ProfileAdmin;
   mfaEnabled?: boolean;
+  passwordChangedLabel?: string;
 }) {
   const [firstName, ...rest] = admin.name.split(" ");
   const fields = [
     { label: "First name", value: firstName },
     { label: "Last name", value: rest.join(" ") || "—" },
     { label: "Email address", value: admin.email, verified: true },
-    { label: "Mobile number", value: "Not set", verified: false },
+    { label: "Mobile number", value: admin.phone || "Not set", verified: Boolean(admin.phone) },
   ];
   return (
     <div className="space-y-4">
@@ -80,7 +83,7 @@ export function ProfileSections({
         </div>
       </Panel>
 
-      <SecurityCard initialMfaEnabled={mfaEnabled} />
+      <SecurityCard initialMfaEnabled={mfaEnabled} passwordChangedLabel={passwordChangedLabel} />
     </div>
   );
 }

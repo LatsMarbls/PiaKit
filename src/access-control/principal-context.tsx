@@ -7,6 +7,8 @@ export type PrincipalUser = {
   email: string;
   initials: string;
   roleName: string;
+  theme?: string;
+  accent?: string;
 };
 
 const PrincipalContext = React.createContext<PrincipalUser | null>(null);

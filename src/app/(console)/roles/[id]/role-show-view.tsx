@@ -44,7 +44,7 @@ export function RoleShowView({
       breadcrumbs={[
         { label: "Access control" },
         { label: "Roles", href: "/roles" },
-        { label: "Admin" },
+        { label: role.name },
       ]}
     >
       <div className="flex items-start justify-between gap-4">
@@ -62,13 +62,20 @@ export function RoleShowView({
             </p>
           </div>
         </div>
-        <Link
-          href={`/roles/${role.id}/edit`}
-          className="inline-flex h-[34px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 text-[13px] font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900"
-        >
-          <Pencil className="size-3" />
-          Edit role
-        </Link>
+        {role.isLocked ? (
+          <span className="inline-flex h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-[13px] font-medium text-muted-foreground">
+            <Pencil className="size-3" />
+            Locked role
+          </span>
+        ) : (
+          <Link
+            href={`/roles/${role.id}/edit`}
+            className="inline-flex h-[34px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 text-[13px] font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900"
+          >
+            <Pencil className="size-3" />
+            Edit role
+          </Link>
+        )}
       </div>
 
       <StarterTabs

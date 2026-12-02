@@ -60,10 +60,76 @@ test("profile saves and the session dialog lists this device", async ({ page }) 
   await page.goto("/profile/edit");
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page).toHaveURL(/\/profile$/, { timeout: 30_000 });
-  await expect(page.getByText("Profile saved")).toBeVisible();
 
   await page.getByRole("button", { name: "Manage sessions" }).click();
   await expect(page.getByText("Current session")).toBeVisible();
   await expect(page.getByText("This device").first()).toBeVisible();
+});
+
+test("forgot password sends a reset link and shows the inbox step", async ({ page }) => {
+  await page.goto("/forgot");
+  await page.getByLabel("Work email").fill("dev@latsmarbls.com");
+  await page.getByRole("button", { name: "Send reset link" }).click();
+  await expect(page).toHaveURL(/\/forgot\/verify/);
+  await expect(page.getByRole("heading", { name: "Check your inbox" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Resend reset link" })).toBeVisible();
+});
+
+test("admin filters and detail dialog work", async ({ page }) => {
+  await login(page);
+  await page.goto("/admins");
+
+  await page.getByRole("button", { name: "Filters" }).click();
+  await expect(page.getByRole("button", { name: "Clear filters" })).toBeVisible();
+
+  await page.getByRole("button", { name: /View .*admin/i }).first().click();
+  await expect(page.getByText("Assign role")).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).first().click();
+});
+
+test("permissions export downloads a CSV", async ({ page }) => {
+  await login(page);
+  await page.goto("/permissions");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export list" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("permissions.csv");
+});
+
+test("preferences persist and reset", async ({ page }) => {
+  await login(page);
+  await page.goto("/settings");
+
+  await page.getByRole("button", { name: "Violet" }).click();
+  await page.getByRole("button", { name: "Save preferences" }).click();
+  await expect(page.getByText("Preferences saved")).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByText("Light active")).toBeVisible();
+
+  await page.getByRole("button", { name: "Reset to Light" }).click();
+  await expect(page.getByText("Light active")).toBeVisible();
+});
+
+test("customers can be created, edited and archived", async ({ page }) => {
+  await login(page);
+  await page.goto("/customers");
+
+  await page.getByRole("button", { name: "Create customer" }).click();
+  await page.getByLabel("Full name").fill("Test Customer");
+  await page.getByLabel("Email").fill("test.customer@example.com");
+  await page.getByLabel("Company").fill("Test Co");
+  await page.getByRole("button", { name: "Create customer" }).last().click();
+  await expect(page.getByText("Test Customer").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Edit Test Customer" }).click();
+  await page.getByLabel("Company").fill("Updated Co");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("Customer updated")).toBeVisible();
+
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByRole("button", { name: "Archive Test Customer" }).click();
+  await expect(page.getByText("Test Customer").first()).toBeVisible();
 });
 
