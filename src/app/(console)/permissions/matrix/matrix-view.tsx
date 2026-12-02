@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Check, Download, Minus, Search } from "lucide-react";
+import { Check, Crown, Download, KeySquare, Minus, Search, Table2 } from "lucide-react";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { Btn, PageTitle, Panel, StarterTabs } from "@/components/starter/ui";
 import { PermissionModuleHead } from "@/components/starter/console-parts";
@@ -65,8 +65,8 @@ export function MatrixView({
 
       <StarterTabs
         items={[
-          { value: "permissions", label: "Permissions" },
-          { value: "matrix", label: "Matrix view" },
+          { value: "permissions", label: "Permissions", icon: KeySquare },
+          { value: "matrix", label: "Matrix view", icon: Table2 },
         ]}
         value="matrix"
         onChange={(value) => {
@@ -81,23 +81,20 @@ export function MatrixView({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search permission…"
-            className="h-[30px] w-[260px] rounded-[7px] border border-border bg-card pr-2.5 pl-8 text-[12px] outline-none focus:border-ring"
+            className="h-8 w-[300px] rounded-[7px] border border-border bg-card pr-2.5 pl-8 text-[12px] outline-none focus:border-ring"
           />
         </div>
-        <div className="flex-1" />
-        <span className="text-[11px] text-muted-foreground">
-          {columns.length} roles · {rows.length} permissions
-        </span>
       </div>
 
-      <Panel className="overflow-hidden">
-        <div className="flex h-8 items-center gap-2 border-b border-border bg-neutral-50 px-4 text-[10px] font-medium tracking-wider text-muted-foreground uppercase dark:bg-neutral-900">
+      <Panel className="overflow-hidden table-reveal">
+        <div className="flex h-[43px] items-center gap-2 border-b border-border bg-neutral-50 px-4 text-[10px] font-medium tracking-wider text-muted-foreground uppercase dark:bg-neutral-900">
           <span className="flex-1">Permission</span>
           {columns.map((role) => (
             <span
               key={role.code}
-              className="w-24 text-center text-[11px] tracking-normal normal-case"
+              className="flex w-24 items-center justify-center gap-1 text-center text-[11px] tracking-normal normal-case"
             >
+              {role.code === "sa" ? <Crown className="size-2.5" /> : null}
               {role.name}
             </span>
           ))}
@@ -105,7 +102,7 @@ export function MatrixView({
 
         {groups.map((group) => (
           <div key={group.module} className="border-b border-border-subtle last:border-0">
-            <PermissionModuleHead module={group.module} count={group.count} />
+            <PermissionModuleHead module={group.module} compact />
             {group.items.map((permission) => (
               <div
                 key={permission.key}

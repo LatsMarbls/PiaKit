@@ -2,15 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import {
-  Activity,
-  KeySquare,
-  Search,
-  Settings2,
-  Shield,
-  UserCog,
-  UserRound,
-} from "lucide-react";
+import { Search } from "lucide-react";
 import {
   Command,
   CommandDialog,
@@ -21,16 +13,8 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { MiniKbd } from "@/components/starter/ui";
+import { commands } from "@/config/commands";
 import { cn } from "@/lib/utils";
-
-const pages = [
-  { label: "Admins", href: "/admins", icon: Shield, group: "Access control" },
-  { label: "Roles", href: "/roles", icon: UserCog, group: "Access control" },
-  { label: "Permissions", href: "/permissions", icon: KeySquare, group: "Access control" },
-  { label: "Activity Logs", href: "/activity", icon: Activity, group: "Workspace" },
-  { label: "Profile", href: "/profile", icon: UserRound, group: "Workspace" },
-  { label: "Preferences", href: "/settings", icon: Settings2, group: "Settings" },
-];
 
 const SearchContext = React.createContext<(() => void) | null>(null);
 
@@ -40,7 +24,7 @@ export function ConsoleSearchProvider({ children }: { children: React.ReactNode 
 
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "p") {
         event.preventDefault();
         setOpen((value) => !value);
       }
@@ -50,54 +34,66 @@ export function ConsoleSearchProvider({ children }: { children: React.ReactNode 
   }, []);
 
   const openSearch = React.useCallback(() => setOpen(true), []);
+  const groups = [...new Set(commands.map((command) => command.group))];
 
   return (
     <SearchContext.Provider value={openSearch}>
       {children}
-      <CommandDialog open={open} onOpenChange={setOpen} title="Search">
-        <Command>
-          <CommandInput placeholder="Search pages and settings…" />
-          <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
-            {["Access control", "Workspace", "Settings"].map((group) => {
-              const items = pages.filter((page) => page.group === group);
-              if (!items.length) return null;
-              return (
-                <CommandGroup key={group} heading={group}>
-                  {items.map((page) => {
-                    const Icon = page.icon;
+      <CommandDialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Search"
+        className="top-[18%] w-[620px] max-w-[calc(100vw-2rem)] duration-200 sm:max-w-[620px]"
+        overlayClassName="bg-black/30 backdrop-blur-[3px] duration-200"
+      >
+        <Command className="rounded-xl">
+          <CommandInput placeholder="Search commands, pages and settings…" />
+          <CommandList className="max-h-[420px]">
+            <CommandEmpty>No commands found.</CommandEmpty>
+            {groups.map((group) => (
+              <CommandGroup key={group} heading={group}>
+                {commands
+                  .filter((command) => command.group === group)
+                  .map((command) => {
+                    const Icon = command.icon;
                     return (
                       <CommandItem
-                        key={page.href}
-                        value={`${page.label} ${page.href}`}
+                        key={command.id}
+                        value={`${command.label} ${command.group} ${command.keywords ?? ""}`}
                         onSelect={() => {
                           setOpen(false);
-                          router.push(page.href);
+                          router.push(command.href);
                         }}
+                        className="flex h-10 items-center gap-2.5 px-2.5"
                       >
-                        <Icon className="size-4" />
-                        <span>{page.label}</span>
-                        <span className="ml-auto text-[10px] text-muted-foreground">
-                          {page.href}
+                        <Icon className="size-4 shrink-0" />
+                        <span className="min-w-0 flex-1 truncate text-[13px] font-medium">
+                          {command.label}
+                        </span>
+                        <span className="shrink-0 text-[10px] text-muted-foreground">
+                          {command.group}
                         </span>
                       </CommandItem>
                     );
                   })}
-                </CommandGroup>
-              );
-            })}
+              </CommandGroup>
+            ))}
           </CommandList>
+          <div className="flex h-8 items-center justify-between border-t border-border px-3 text-[10px] text-muted-foreground">
+            <span>Type to filter commands</span>
+            <span className="flex items-center gap-1">
+              <MiniKbd>⌘P</MiniKbd>
+              <span>or</span>
+              <MiniKbd>Ctrl P</MiniKbd>
+            </span>
+          </div>
         </Command>
       </CommandDialog>
     </SearchContext.Provider>
   );
 }
 
-export function ConsoleSearchButton({
-  variant = "topbar",
-}: {
-  variant?: "topbar" | "sidebar";
-}) {
+export function ConsoleSearchButton({ variant = "topbar" }: { variant?: "topbar" | "sidebar" }) {
   const open = React.useContext(SearchContext);
   if (!open) return null;
 
@@ -113,7 +109,7 @@ export function ConsoleSearchButton({
     >
       <Search className="size-3 shrink-0" />
       <span className="flex-1 truncate">Search</span>
-      {variant === "topbar" ? <MiniKbd>⌘K</MiniKbd> : <MiniKbd>⌘K</MiniKbd>}
+      <MiniKbd>⌘P</MiniKbd>
     </button>
   );
 }

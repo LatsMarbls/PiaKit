@@ -5,6 +5,7 @@ import type { PermissionKey } from "./catalog";
 import { requirePermission } from "./can";
 import { getDb } from "@/db";
 import {
+  archiveRole,
   assignRole,
   createRole,
   deleteRole,
@@ -43,6 +44,17 @@ export async function updateRoleAction(
     await updateRole(getDb(), principal.adminId, roleId, input);
     revalidatePath("/roles");
     revalidatePath(`/roles/${roleId}`);
+    return { ok: true };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+export async function archiveRoleAction(roleId: string): Promise<ActionResult> {
+  try {
+    const principal = await requirePermission("roles.delete");
+    await archiveRole(getDb(), principal.adminId, roleId);
+    revalidatePath("/roles");
     return { ok: true };
   } catch (error) {
     return failure(error);

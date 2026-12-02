@@ -2,24 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { History, Plus, Trash2 } from "lucide-react";
+import { History, KeySquare } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { allPermissionKeys, type PermissionKey } from "@/access-control/catalog";
-import { deleteRoleAction, updateRoleAction } from "@/access-control/actions";
+import { allPermissionKeys, catalogEntries, type PermissionKey } from "@/access-control/catalog";
+import { updateRoleAction } from "@/access-control/actions";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { Btn, LabelRow, Panel, Pill, StarterTabs } from "@/components/starter/ui";
-import {
-  MemberRow,
-  PermissionGroupsEdit,
-} from "@/components/starter/console-parts";
-type RoleEditMember = {
-  id: string;
-  name: string;
-  email: string;
-  initials: string;
-  status: "Active" | "Invited";
-  mfa: boolean;
-};
+import { PermissionGroupsEdit } from "@/components/starter/console-parts";
 
 export type RoleEditData = {
   id: string;
@@ -32,12 +21,10 @@ export type RoleEditData = {
 export function RoleEditForm({
   role,
   initialSelected,
-  members,
   canManage,
 }: {
   role: RoleEditData;
   initialSelected: string[];
-  members: RoleEditMember[];
   canManage: boolean;
 }) {
 
@@ -62,13 +49,11 @@ export function RoleEditForm({
     router.refresh();
   }
 
-  async function remove() {
-    if (!window.confirm(`Delete ${role.name}?`)) return;
-    const result = await deleteRoleAction(role.id);
-    if (result.error) return setError(result.error);
-    router.push("/roles");
-    router.refresh();
-  }
+  const modules = new Set(
+    catalogEntries
+      .filter((entry) => selected.includes(entry.key))
+      .map((entry) => entry.module)
+  ).size;
 
   const toggle = (id: string) => {
     setSelected((current) =>
@@ -83,7 +68,7 @@ export function RoleEditForm({
       breadcrumbs={[
         { label: "Access control" },
         { label: "Roles", href: "/roles" },
-        { label: "Admin — edit" },
+        { label: role.name },
       ]}
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -99,7 +84,7 @@ export function RoleEditForm({
             Custom role
           </Pill>
           <p className="mb-2 text-[11px] text-muted-foreground">
-            Full access except billing and archiving · created Jan 12, 2024
+            {role.description || "No description"} · created {role.createdLabel}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -113,7 +98,7 @@ export function RoleEditForm({
             variant="primary"
             height={34}
             radius={8}
-            onClick={save} disabled={saving || !name.trim()}
+            onClick={save} disabled={saving || !name.trim() || !canManage}
           >
             Save changes
           </Btn>
@@ -128,8 +113,7 @@ export function RoleEditForm({
 
       <StarterTabs
         items={[
-          { value: "permissions", label: "Permissions" },
-          { value: "members", label: "Members" },
+          { value: "permissions", label: "Permissions", icon: KeySquare },
           { value: "activity", label: "Activity Log", icon: History },
         ]}
         value={tab}
@@ -165,56 +149,34 @@ export function RoleEditForm({
           </Panel>
 
           <div className="space-y-4">
-            <Panel className="overflow-hidden">
+            <Panel>
               <div className="border-b border-border px-4 py-3">
-                <p className="text-[12px] font-medium">Members with this role</p>
+                <p className="text-[12px] font-medium">Role summary</p>
                 <p className="text-[11px] text-muted-foreground">
-                  {members.length} {members.length === 1 ? "member" : "members"} · inherit these permissions
+                  Updates as you change this role
                 </p>
               </div>
-              {members.map((member) => (
-                <MemberRow key={member.id} member={member} compact />
-              ))}
-              <div className="p-3">
-                <Btn variant="outline" height={28} radius={7} block className="gap-1.5">
-                  <Plus className="size-3" />
-                  Assign a member
-                </Btn>
+              <div className="divide-y divide-border-subtle px-4">
+                {[
+                  ["Name", name.trim() || "Not set yet"],
+                  ["Permissions granted", `${selected.length} of ${allPermissionKeys.length}`],
+                  ["Modules touched", modules ? `${modules} of 5` : "None"],
+                  ["Assigned", "At account creation"],
+                ].map(([label, value]) => (
+                  <div key={label} className="flex items-center justify-between py-2.5">
+                    <span className="text-[10px] text-muted-foreground">{label}</span>
+                    <span className="text-[10px] font-medium text-neutral-700">{value}</span>
+                  </div>
+                ))}
               </div>
             </Panel>
 
-            <p className="text-[11px] leading-4 text-muted-foreground">
-              Saving applies the new permissions to all {members.length} members at once. Removed access takes
-              effect on their next sign-in.
+            <p className="text-[10px] leading-4 text-muted-foreground">
+              Roles are assigned when an admin account is created. Changes apply to the accounts
+              that already hold this role.
             </p>
-
-            <Panel className="space-y-2 p-4">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-[10px] font-medium">Delete this role</p>
-                <Trash2 className="size-3 text-destructive" />
-              </div>
-              <p className="text-[10px] text-muted-foreground">
-                Members lose its permissions and fall back to no role.
-              </p>
-              <Btn
-                variant="danger"
-                height={26}
-                radius={6}
-                className="text-[10px]"
-                onClick={remove}
-                disabled={!canManage}
-              >
-                Delete role
-              </Btn>
-            </Panel>
           </div>
         </div>
-      ) : tab === "members" ? (
-        <Panel className="overflow-hidden">
-          {members.map((member) => (
-            <MemberRow key={member.id} member={member} />
-          ))}
-        </Panel>
       ) : (
         <Panel className="p-6 text-[12px] text-muted-foreground">
           No activity recorded for this role yet.

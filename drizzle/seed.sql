@@ -19,7 +19,7 @@ INSERT INTO permissions (key, module, label, description) VALUES ('activity.expo
 
 INSERT INTO roles (id, key, name, description, is_system, is_locked) VALUES ('role_super_admin','super_admin','Super Admin','Built-in owner role — cannot be edited or deleted',1,1) ON CONFLICT(key) DO UPDATE SET is_system=1, is_locked=1;
 INSERT INTO roles (id, key, name, description, is_system, is_locked) VALUES ('role_admin','admin','Admin','Full access except billing and archiving',0,0) ON CONFLICT(key) DO NOTHING;
-INSERT INTO roles (id, key, name, description, is_system, is_locked) VALUES ('role_support','support','Support','Read records and reply to customers',0,0) ON CONFLICT(key) DO NOTHING;
+INSERT INTO roles (id, key, name, description, is_system, is_locked) VALUES ('role_support','support','Support','Read records and reply to members',0,0) ON CONFLICT(key) DO NOTHING;
 INSERT INTO roles (id, key, name, description, is_system, is_locked) VALUES ('role_viewer','viewer','Viewer','Read-only access to the console',0,0) ON CONFLICT(key) DO NOTHING;
 
 INSERT INTO role_permissions (role_id, permission_key) SELECT 'role_admin', 'members.view' WHERE NOT EXISTS (SELECT 1 FROM role_permissions WHERE role_id = 'role_admin' AND permission_key = 'members.view');
@@ -35,4 +35,4 @@ INSERT INTO role_permissions (role_id, permission_key) SELECT 'role_viewer', 'me
 -- Seed admins. Change these passwords in production.
 
 INSERT INTO admin (id, name, email, email_verified, role_id, created_at, updated_at) VALUES ('admin_dev','Lats Marbls','dev@latsmarbls.com',1,(SELECT id FROM roles WHERE key='super_admin'),(cast(unixepoch('subsecond') * 1000 as integer)),(cast(unixepoch('subsecond') * 1000 as integer))) ON CONFLICT(email) DO NOTHING;
-INSERT INTO account (id, account_id, provider_id, user_id, password, created_at, updated_at) SELECT 'account_admin_dev','admin_dev','credential','admin_dev','e249ffd0194df157342503253f86e5a1:17cbbc722636f5d7eaecd588bcfd86cd4d5270d83288b2b83893e8be6bb3d1af9cd1eff0494f3f848834372832a31468bd7057795bd56c895adc52cac29d3f3e',(cast(unixepoch('subsecond') * 1000 as integer)),(cast(unixepoch('subsecond') * 1000 as integer)) WHERE NOT EXISTS (SELECT 1 FROM account WHERE user_id='admin_dev' AND provider_id='credential');
+INSERT INTO account (id, account_id, provider_id, user_id, password, created_at, updated_at) SELECT 'account_admin_dev','admin_dev','credential','admin_dev','34455ff61c619c781a7eca8a9190e621:01248e5c7e5360616555a143488803a3c4f3fb6103123b8c9ebb2c85c1acac50e9b6a6e530fd65aeed3344864f91b8716256b61d106f31d24d00ba6ced1415d0',(cast(unixepoch('subsecond') * 1000 as integer)),(cast(unixepoch('subsecond') * 1000 as integer)) WHERE NOT EXISTS (SELECT 1 FROM account WHERE user_id='admin_dev' AND provider_id='credential');

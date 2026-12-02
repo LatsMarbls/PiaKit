@@ -29,6 +29,13 @@
       "when": 1796187967713,
       "tag": "0003_dapper_enchantress",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796211376116,
+      "tag": "0004_groovy_nick_fury",
+      "breakpoints": true
     }
   ]
 }

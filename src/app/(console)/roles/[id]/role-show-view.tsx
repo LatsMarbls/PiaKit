@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { History, Info, Pencil, UserCog } from "lucide-react";
+import { History, Info, Pencil, UserCog, Users } from "lucide-react";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { Panel, Pill, StarterTabs } from "@/components/starter/ui";
 import { MemberRow, PermissionGroupsView } from "@/components/starter/console-parts";
@@ -80,7 +80,7 @@ export function RoleShowView({
 
       <StarterTabs
         items={[
-          { value: "members", label: "Members" },
+          { value: "members", label: "Members", icon: Users },
           { value: "activity", label: "Activity Log", icon: History },
         ]}
         value={tab}

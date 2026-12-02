@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { UserPlus, Users } from "lucide-react";
+import { FileText, KeySquare } from "lucide-react";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import {
   Btn,
@@ -93,8 +93,8 @@ export default function RoleCreatePage() {
 
       <StarterTabs
         items={[
-          { value: "permissions", label: "Permissions" },
-          { value: "details", label: "Details" },
+          { value: "permissions", label: "Permissions", icon: KeySquare },
+          { value: "details", label: "Details", icon: FileText },
         ]}
         value={tab}
         onChange={setTab}
@@ -144,10 +144,10 @@ export default function RoleCreatePage() {
               </div>
               <div className="divide-y divide-border-subtle px-4">
                 {[
-                  ["Name", "Not set yet"],
+                  ["Name", name.trim() || "Not set yet"],
                   ["Permissions granted", `${selected.length} of ${allPermissionKeys.length}`],
                   ["Modules touched", modules ? `${modules} of 5` : "None"],
-                  ["Members", "Assigned later"],
+                  ["Assigned", "At account creation"],
                 ].map(([label, value]) => (
                   <div key={label} className="flex items-center justify-between py-2.5">
                     <span className="text-[10px] text-muted-foreground">{label}</span>
@@ -157,23 +157,9 @@ export default function RoleCreatePage() {
               </div>
             </Panel>
 
-            <Panel className="space-y-2 p-4">
-              <div className="flex items-center gap-2">
-                <Users className="size-3 text-muted-foreground" />
-                <p className="text-[10px] font-medium">No members yet</p>
-              </div>
-              <p className="text-[9px] leading-3 text-muted-foreground">
-                Assign members to this role from the Admins page once it exists.
-              </p>
-              <Btn variant="outline" height={26} radius={6} className="gap-1.5 text-[10px]">
-                <UserPlus className="size-3" />
-                Assign a member
-              </Btn>
-            </Panel>
-
             <p className="text-[10px] leading-4 text-muted-foreground">
-              Roles add permissions on top of a member’s role stack; nothing is granted until
-              this one is created and assigned.
+              Roles are assigned when an admin account is created. Permissions only apply once
+              that account exists.
             </p>
 
             <div className="flex items-center justify-end gap-2">

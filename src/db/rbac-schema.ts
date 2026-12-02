@@ -16,6 +16,7 @@ export const roles = sqliteTable("roles", {
   description: text("description").notNull().default(""),
   isSystem: integer("is_system", { mode: "boolean" }).notNull().default(false),
   isLocked: integer("is_locked", { mode: "boolean" }).notNull().default(false),
+  archivedAt: integer("archived_at", { mode: "timestamp_ms" }),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).default(now).notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" })
     .default(now)

@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import QRCode from "qrcode";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Btn } from "@/components/starter/ui";
 import { authClient } from "@/lib/auth-client";
@@ -129,6 +130,7 @@ export function MfaDialog({
   const [password, setPassword] = React.useState("");
   const [code, setCode] = React.useState("");
   const [secret, setSecret] = React.useState("");
+  const [qrDataUrl, setQrDataUrl] = React.useState("");
   const [backupCodes, setBackupCodes] = React.useState<string[]>([]);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -139,6 +141,7 @@ export function MfaDialog({
       setPassword("");
       setCode("");
       setSecret("");
+      setQrDataUrl("");
       setBackupCodes([]);
       setError(null);
     }
@@ -161,6 +164,19 @@ export function MfaDialog({
     const data = result.data as { totpURI?: string; backupCodes?: string[] };
     const match = data.totpURI?.match(/[?&]secret=([^&]+)/);
     setSecret(match?.[1] ?? "");
+    if (data.totpURI) {
+      try {
+        setQrDataUrl(
+          await QRCode.toDataURL(data.totpURI, {
+            width: 252,
+            margin: 1,
+            color: { dark: "#171717", light: "#ffffff" },
+          })
+        );
+      } catch {
+        setQrDataUrl("");
+      }
+    }
     setBackupCodes(data.backupCodes ?? []);
     setStage("scan");
   }
@@ -264,7 +280,18 @@ export function MfaDialog({
           ) : (
             <>
               <div className="flex items-start gap-4">
-                <QrPlaceholder />
+                {qrDataUrl ? (
+                  <div className="rounded-md border border-border bg-white p-1.5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={qrDataUrl}
+                      alt="Authenticator QR code"
+                      className="size-[126px]"
+                    />
+                  </div>
+                ) : (
+                  <QrPlaceholder />
+                )}
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="space-y-1">
                     <p className="text-[12px] font-medium">1 · Scan with your app</p>

@@ -378,7 +378,5 @@ Remaining gaps:
 
 - The e2e suite seeds only `dev@latsmarbls.com`, so Viewer 403 and last-Super-Admin rejection are enforced
   in `service.ts`/`guards.ts` but not yet exercised by a browser test.
-- MFA setup uses a generated secret and the app's placeholder QR panel; scanning works by entering the
-  manual key until a real QR renderer is added.
 - Resend secrets still need to be configured on the Worker for production invite/reset delivery.
 

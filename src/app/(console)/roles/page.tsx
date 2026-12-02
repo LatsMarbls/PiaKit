@@ -42,7 +42,6 @@ export default async function RolesPage() {
   return (
     <RolesView
       roles={roles}
-      actorRoleName={principal?.roleName ?? "a member"}
       canManage={principal?.isSuperAdmin ?? false}
       activity={audit.map((event) => ({
         id: event.id,

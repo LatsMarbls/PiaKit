@@ -127,7 +127,7 @@ function AdminsTable({
   onRevoke: (admin: AdminRow) => void;
 }) {
   return (
-    <Panel className="overflow-hidden" radius={10}>
+    <Panel className="overflow-hidden table-reveal" radius={10}>
       <div className="flex h-7 items-center gap-2.5 border-b border-border bg-neutral-50 px-3 text-[10px] font-medium tracking-wider text-muted-foreground uppercase dark:bg-neutral-900">
         <span className="w-[240px] shrink-0 min-[1600px]:w-[32%]">Member</span>
         <span className="w-[100px] shrink-0 min-[1600px]:w-[14%]">Role</span>
@@ -603,6 +603,8 @@ export default function AdminsView({
   const [query, setQuery] = React.useState("");
   const [sort, setSort] = React.useState("name");
   const [filtersOpen, setFiltersOpen] = React.useState(false);
+  const [filterDraftRole, setFilterDraftRole] = React.useState("all");
+  const [filterDraftStatus, setFilterDraftStatus] = React.useState("all");
   const [inviteOpen, setInviteOpen] = React.useState(false);
   const [selected, setSelected] = React.useState<AdminRow | null>(null);
   const [page, setPage] = React.useState(1);
@@ -667,9 +669,17 @@ export default function AdminsView({
     }
   }
 
+  function openAdmin(admin: AdminRow) {
+    if (admin.pendingInviteId) {
+      setSelected(admin);
+      return;
+    }
+    router.push(`/admins/${admin.id}`);
+  }
+
   return (
     <ConsoleShell
-      variant="account"
+      variant="status"
       active="admins"
       breadcrumbs={[{ label: "Access control" }, { label: "Admin" }]}
     >
@@ -784,7 +794,6 @@ export default function AdminsView({
               >
                 <Archive className="size-3" />
                 Archived
-                <span className="text-[10px] text-muted-foreground">{counts.archived}</span>
               </button>
             </div>
           </div>
@@ -803,11 +812,15 @@ export default function AdminsView({
               variant="outline"
               height={30}
               className="gap-1.5"
-              onClick={() => setFiltersOpen((open) => !open)}
+              onClick={() => {
+                setFilterDraftRole(roleFilter);
+                setFilterDraftStatus(status);
+                setFiltersOpen(true);
+              }}
             >
               <SlidersHorizontal className="size-3" />
               Filters
-              {roleFilter !== "all" ? (
+              {roleFilter !== "all" || status !== "all" ? (
                 <span className="ml-0.5 flex size-4 items-center justify-center rounded-full bg-neutral-900 text-[9px] text-white dark:bg-neutral-100 dark:text-neutral-900">
                   1
                 </span>
@@ -854,36 +867,6 @@ export default function AdminsView({
             </div>
           </div>
 
-          {filtersOpen ? (
-            <Panel className="flex flex-wrap items-end gap-3 p-3">
-              <div className="space-y-1.5">
-                <LabelRow label="Role" />
-                <select
-                  value={roleFilter}
-                  onChange={(event) => setRoleFilter(event.target.value)}
-                  className="h-8 min-w-[180px] rounded-[7px] border border-border bg-card px-2.5 text-[12px]"
-                >
-                  <option value="all">All roles</option>
-                  {roles.map((role) => (
-                    <option key={role.id} value={role.id}>
-                      {role.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <Btn
-                variant="outline"
-                height={30}
-                onClick={() => {
-                  setRoleFilter("all");
-                  setStatus("all");
-                }}
-              >
-                Clear filters
-              </Btn>
-            </Panel>
-          ) : null}
-
           {visible.length === 0 ? (
             <Panel className="p-6 text-[12px] text-muted-foreground">
               No admins match this view.
@@ -892,7 +875,7 @@ export default function AdminsView({
             <AdminsTable
               rows={visible}
               canManage={canManage}
-              onView={setSelected}
+              onView={openAdmin}
               onReset={reset}
               onArchive={archive}
               onRevoke={revoke}
@@ -901,7 +884,7 @@ export default function AdminsView({
             <AdminsGrid
               rows={visible}
               canManage={canManage}
-              onView={setSelected}
+              onView={openAdmin}
               onReset={reset}
               onArchive={archive}
               onRevoke={revoke}
@@ -960,6 +943,68 @@ export default function AdminsView({
       )}
 
       <InviteDialog open={inviteOpen} onOpenChange={setInviteOpen} roles={roles} />
+      <Dialog open={filtersOpen} onOpenChange={setFiltersOpen}>
+        <DialogContent className="w-[420px] max-w-[calc(100vw-2rem)] gap-4 rounded-xl p-5 sm:max-w-[420px]">
+          <DialogTitle>Filters</DialogTitle>
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <LabelRow label="Role" />
+              <select
+                value={filterDraftRole}
+                onChange={(event) => setFilterDraftRole(event.target.value)}
+                className="h-8 w-full rounded-[7px] border border-border bg-card px-2.5 text-[12px]"
+              >
+                <option value="all">All roles</option>
+                {roles.map((role) => (
+                  <option key={role.id} value={role.id}>
+                    {role.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-1.5">
+              <LabelRow label="Status" />
+              <select
+                value={filterDraftStatus}
+                onChange={(event) => setFilterDraftStatus(event.target.value)}
+                className="h-8 w-full rounded-[7px] border border-border bg-card px-2.5 text-[12px]"
+              >
+                <option value="all">All statuses</option>
+                <option value="active">Active</option>
+                <option value="invited">Invited</option>
+                <option value="suspended">Suspended</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+          </div>
+          <div className="flex items-center justify-end gap-2">
+            <Btn
+              variant="outline"
+              height={30}
+              onClick={() => {
+                setFilterDraftRole("all");
+                setFilterDraftStatus("all");
+              }}
+            >
+              Reset
+            </Btn>
+            <Btn variant="outline" height={30} onClick={() => setFiltersOpen(false)}>
+              Cancel
+            </Btn>
+            <Btn
+              variant="primary"
+              height={30}
+              onClick={() => {
+                setRoleFilter(filterDraftRole);
+                setStatus(filterDraftStatus);
+                setFiltersOpen(false);
+              }}
+            >
+              Apply filters
+            </Btn>
+          </div>
+        </DialogContent>
+      </Dialog>
       <AdminViewDialog
         admin={selected}
         roles={roles}

@@ -80,6 +80,9 @@ export default function ChangePasswordPage() {
       newPassword: next,
       revokeOtherSessions: revokeOthers,
     });
+    if (!result.error && revokeOthers) {
+      await authClient.revokeOtherSessions();
+    }
     setSaving(false);
     if (result.error) {
       setError(result.error.message ?? "Unable to update your password.");
@@ -127,13 +130,6 @@ export default function ChangePasswordPage() {
               <div className="space-y-1.5">
                 <LabelRow label="Current password" />
                 <PasswordInput value={current} onChange={setCurrent} name="current-password" />
-                <p className="text-[11px] text-muted-foreground">
-                  Forgot it?{" "}
-                  <Link href="/forgot" className="font-medium text-brand hover:underline">
-                    Send a reset link
-                  </Link>{" "}
-                  to your email.
-                </p>
               </div>
 
               <div className="space-y-1.5">

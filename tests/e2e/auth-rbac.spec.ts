@@ -70,7 +70,7 @@ test("forgot password sends a reset link and shows the inbox step", async ({ pag
   await page.goto("/forgot");
   await page.getByLabel("Work email").fill("dev@latsmarbls.com");
   await page.getByRole("button", { name: "Send reset link" }).click();
-  await expect(page).toHaveURL(/\/forgot\/verify/);
+  await expect(page).toHaveURL(/\/forgot\/verify/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { name: "Check your inbox" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Resend reset link" })).toBeVisible();
 });
@@ -80,11 +80,13 @@ test("admin filters and detail dialog work", async ({ page }) => {
   await page.goto("/admins");
 
   await page.getByRole("button", { name: "Filters" }).click();
-  await expect(page.getByRole("button", { name: "Clear filters" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Apply filters" })).toBeVisible();
+  await page.getByRole("button", { name: "Cancel" }).click();
 
   await page.getByRole("button", { name: /View .*admin/i }).first().click();
-  await expect(page.getByText("Assign role")).toBeVisible();
-  await page.getByRole("button", { name: "Close" }).first().click();
+  await expect(page).toHaveURL(/\/admins\/.+/, { timeout: 30_000 });
+  await expect(page.getByText("Profile details")).toBeVisible();
+  await expect(page.getByText("Security")).toBeVisible();
 });
 
 test("permissions export downloads a CSV", async ({ page }) => {

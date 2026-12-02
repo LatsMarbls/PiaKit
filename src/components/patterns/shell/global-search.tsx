@@ -27,7 +27,7 @@ export function GlobalSearch({ className, compact = false }: GlobalSearchProps) 
 
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "p") {
         event.preventDefault();
         setOpen((value) => !value);
       }
@@ -54,7 +54,7 @@ export function GlobalSearch({ className, compact = false }: GlobalSearchProps) 
       >
         <Search className="size-3.5 shrink-0" />
         <span className="flex-1 truncate">Search</span>
-        <Kbd>⌘K</Kbd>
+        <Kbd>⌘P</Kbd>
       </button>
 
       <CommandDialog open={open} onOpenChange={setOpen} title="Search">

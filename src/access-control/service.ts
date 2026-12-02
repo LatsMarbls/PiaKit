@@ -1,4 +1,4 @@
-import { count, eq, inArray } from "drizzle-orm";
+import { count, eq, inArray, isNull } from "drizzle-orm";
 import type { AppDb } from "@/db";
 import { auditLogs, rolePermissions, roles, user } from "@/db/schema";
 import { allPermissionKeys, type PermissionKey } from "./catalog";
@@ -123,6 +123,32 @@ export async function updateRole(
   await db.batch(statements as unknown as Parameters<typeof db.batch>[0]);
 }
 
+export async function archiveRole(db: AppDb, actorId: string, roleId: string) {
+  const role = await getRole(db, roleId);
+  assertRoleEditable(role);
+
+  const [row] = await db
+    .select({ total: count() })
+    .from(user)
+    .where(eq(user.roleId, roleId));
+  const members = Number(row?.total ?? 0);
+
+  await db.batch([
+    db.update(roles).set({ archivedAt: new Date() }).where(eq(roles.id, roleId)),
+    ...(members > 0
+      ? [db.update(user).set({ roleId: null }).where(eq(user.roleId, roleId))]
+      : []),
+    db.insert(auditLogs).values({
+      id: crypto.randomUUID(),
+      actorId,
+      action: "role.archive",
+      targetType: "role",
+      targetId: roleId,
+      meta: JSON.stringify({ name: role.name, members }),
+    }),
+  ] as unknown as Parameters<typeof db.batch>[0]);
+}
+
 export async function deleteRole(
   db: AppDb,
   actorId: string,
@@ -204,7 +230,7 @@ export async function permissionsForRole(db: AppDb, roleId: string) {
 }
 
 export async function rolesWithCounts(db: AppDb) {
-  const allRoles = await db.select().from(roles);
+  const allRoles = await db.select().from(roles).where(isNull(roles.archivedAt));
   const counts = await db
     .select({ roleId: user.roleId, total: count() })
     .from(user)

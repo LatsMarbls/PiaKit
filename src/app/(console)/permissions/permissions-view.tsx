@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Download, Search } from "lucide-react";
+import { Download, KeySquare, Search, Table2 } from "lucide-react";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { Btn, PageTitle, Panel, StarterTabs } from "@/components/starter/ui";
 import {
@@ -91,8 +91,8 @@ export function PermissionsView({
 
       <StarterTabs
         items={[
-          { value: "permissions", label: "Permissions" },
-          { value: "matrix", label: "Matrix view" },
+          { value: "permissions", label: "Permissions", icon: KeySquare },
+          { value: "matrix", label: "Matrix view", icon: Table2 },
         ]}
         value="permissions"
         onChange={(value) => {
@@ -107,7 +107,7 @@ export function PermissionsView({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search permission or module…"
-            className="h-[30px] w-[260px] rounded-[7px] border border-border bg-card pr-2.5 pl-8 text-[12px] outline-none focus:border-ring"
+            className="h-8 w-[300px] rounded-[7px] border border-border bg-card pr-2.5 pl-8 text-[12px] outline-none focus:border-ring"
           />
         </div>
         {filters.map((item) => (
@@ -123,29 +123,28 @@ export function PermissionsView({
             )}
           >
             {item.id === "All" ? "All" : item.id === "Activity Log" ? "Activity" : item.id}
-            <span className="text-[10px] opacity-70">{item.count}</span>
           </button>
         ))}
-        <div className="flex-1" />
-        <span className="text-[11px] text-muted-foreground">
-          {rows.length} permissions across {columns.length} roles · {moduleNames.length} modules
-        </span>
       </div>
 
-      <Panel className="overflow-hidden">
+      <Panel className="overflow-hidden table-reveal">
         {groups.map((group) => (
           <div key={group.module} className="border-b border-border-subtle last:border-0">
-            <PermissionModuleHead module={group.module} count={group.count} />
+            <PermissionModuleHead module={group.module} />
             {group.items.map((permission) => (
               <div
                 key={permission.key}
                 className="flex h-10 items-center gap-4 border-t border-border-subtle px-4 hover:bg-neutral-50/70 dark:hover:bg-neutral-900/40"
               >
-                <div className="min-w-0 flex-1">
+                <div className="w-[300px] shrink-0">
                   <p className="text-[11px]">{permission.label}</p>
-                  <p className="text-[10px] text-muted-foreground">{permission.description}</p>
                 </div>
-                <PermissionRoleDots granted={permission.granted} />
+                <p className="min-w-0 flex-1 truncate text-[10px] text-muted-foreground">
+                  {permission.description}
+                </p>
+                <div className="flex w-[150px] shrink-0 justify-end">
+                  <PermissionRoleDots granted={permission.granted} />
+                </div>
               </div>
             ))}
           </div>

@@ -215,19 +215,21 @@ export function MemberRow({
 
 export function PermissionModuleHead({
   module,
-  count,
+  compact = false,
 }: {
   module: string;
-  count: number;
+  compact?: boolean;
 }) {
   const Icon = moduleIcon[module] ?? Activity;
   return (
-    <div className="flex items-center justify-between px-4 pt-3 pb-1">
-      <span className="flex items-center gap-1.5 text-[12px] font-medium">
-        <Icon className="size-3 text-muted-foreground" />
-        {module}
-      </span>
-      <span className="text-[10px] text-muted-foreground">{count} permissions</span>
+    <div
+      className={cn(
+        "flex items-center gap-1.5 px-4 text-[11px] font-medium",
+        compact ? "h-[26px]" : "h-[33px]"
+      )}
+    >
+      <Icon className="size-3 text-muted-foreground" />
+      {module}
     </div>
   );
 }

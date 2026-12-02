@@ -3,9 +3,9 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { History, Lock, Pencil, Plus, Search, Shield, Trash2 } from "lucide-react";
+import { Archive, History, Lock, Plus, Search, Shield, UserCog } from "lucide-react";
 import { ConsoleShell } from "@/components/starter/console-shell";
-import { deleteRoleAction } from "@/access-control/actions";
+import { archiveRoleAction } from "@/access-control/actions";
 import {
   IconBtn,
   PageTitle,
@@ -26,19 +26,16 @@ export type RoleListItem = {
 
 export function RolesView({
   roles,
-  actorRoleName,
   canManage,
   activity,
 }: {
   roles: RoleListItem[];
-  actorRoleName: string;
   canManage: boolean;
   activity: { id: string; when: string; actor: string; event: string; reference: string }[];
 }) {
   const [tab, setTab] = React.useState("roles");
   const [query, setQuery] = React.useState("");
   const router = useRouter();
-  const builtIn = roles.filter((role) => role.isLocked).length;
   const term = query.trim().toLowerCase();
   const filtered = roles.filter(
     (role) =>
@@ -72,7 +69,7 @@ export function RolesView({
 
       <StarterTabs
         items={[
-          { value: "roles", label: "Roles" },
+          { value: "roles", label: "Roles", icon: UserCog },
           { value: "activity", label: "Activity Log", icon: History },
         ]}
         value={tab}
@@ -81,13 +78,6 @@ export function RolesView({
 
       {tab === "roles" ? (
         <>
-          <p className="text-[11px] text-brand">
-            You&apos;re signed in as {actorRoleName}
-            {canManage
-              ? " — the only role allowed to create, edit or delete roles."
-              : "."}
-          </p>
-
           <div className="flex items-center gap-2">
             <div className="relative">
               <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground" />
@@ -98,13 +88,9 @@ export function RolesView({
                 className="h-[30px] w-[260px] rounded-[7px] border border-border bg-card pr-2.5 pl-8 text-[12px] outline-none focus:border-ring"
               />
             </div>
-            <div className="flex-1" />
-            <span className="text-[11px] text-muted-foreground">
-              {roles.length} roles · {builtIn} built-in
-            </span>
           </div>
 
-          <Panel className="overflow-hidden" radius={12}>
+          <Panel className="overflow-hidden table-reveal" radius={12}>
             <div className="flex h-8 items-center gap-2.5 border-b border-border bg-neutral-50 px-4 text-[10px] font-medium tracking-wider text-muted-foreground uppercase dark:bg-neutral-900">
               <span className="w-[250px] min-[1600px]:w-[20%]">Role</span>
               <span className="w-[508px] min-[1600px]:w-[46%]">Description</span>
@@ -146,21 +132,16 @@ export function RolesView({
                   ) : canManage ? (
                     <>
                       <IconBtn
-                        label={`Edit ${role.name}`}
-                        icon={Pencil}
-                        onClick={() => router.push(`/roles/${role.id}/edit`)}
-                      />
-                      <IconBtn
                         label={`View ${role.name}`}
                         icon={Shield}
                         onClick={() => router.push(`/roles/${role.id}`)}
                       />
                       <IconBtn
-                        label={`Delete ${role.name}`}
-                        icon={Trash2}
+                        label={`Archive ${role.name}`}
+                        icon={Archive}
                         onClick={async () => {
-                          if (!window.confirm(`Delete ${role.name}?`)) return;
-                          const result = await deleteRoleAction(role.id);
+                          if (!window.confirm(`Archive ${role.name}?`)) return;
+                          const result = await archiveRoleAction(role.id);
                           if (result.error) window.alert(result.error);
                           else router.refresh();
                         }}

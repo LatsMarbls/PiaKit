@@ -74,7 +74,7 @@ export function DataTable<T>({
   const rowPadding = density === "compact" ? "h-9" : "h-12";
 
   return (
-    <div className={cn("overflow-hidden rounded-xl border border-border bg-card", className)}>
+    <div className={cn("overflow-hidden rounded-xl border border-border bg-card table-reveal", className)}>
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left">
           <thead>
