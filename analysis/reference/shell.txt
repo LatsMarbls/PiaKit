@@ -1,0 +1,194 @@
+
+######## FRAME "Sidebar / Expanded" 280x720
+[FRAME] 280x720 "Sidebar / Expanded" layout=V gap= pad=/
+  [FRAME] 280x58 "Header" layout=H gap=8 pad=12/12
+    [FRAME] 28x28 "Brand mark" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "box"
+    [FRAME] 198x34 "Brand text" layout=V gap=2 pad=/
+      [TEXT] 67x17 "Name" "Acme Inc."
+      [TEXT] 59x15 "Plan" "Enterprise"
+    [FRAME] 14x14 "chevrons-up-down"
+  [FRAME] 280x32 "Search wrapper" layout=V gap= pad=12/
+    [FRAME] 256x32 "Search" r8 layout=H gap=8 pad=8/
+      [FRAME] 16x16 "search"
+      [TEXT] 189x17 "Placeholder" "Search"
+      [TEXT] 19x13 "Shortcut" "⌘K"
+  [FRAME] 280x572 "Nav" layout=V gap=12 pad=12/12
+    [FRAME] 256x163 "Group / Platform" layout=V gap=2 pad=/
+      [FRAME] 65x27 "Group label" layout=V gap= pad=8/8
+        [TEXT] 49x15 "Text" "Platform"
+      [FRAME] 256x32 "Nav item / Inbox" r8 layout=H gap=8 pad=8/
+        [FRAME] 16x16 "inbox"
+        [TEXT] 184x17 "Label" "Inbox"
+        [FRAME] 24x20 "Badge" r999 layout=V gap= pad=6/
+          [TEXT] 12x13 "Text" "12"
+      [FRAME] 256x32 "Nav item / Projects" r8 layout=H gap=8 pad=8/
+        [FRAME] 16x16 "folder"
+        [TEXT] 216x17 "Label" "Projects"
+      [FRAME] 256x32 "Nav item / Calendar" r8 layout=H gap=8 pad=8/
+        [FRAME] 16x16 "calendar"
+        [TEXT] 216x17 "Label" "Calendar"
+      [FRAME] 256x32 "Nav item / Team" r8 layout=H gap=8 pad=8/
+        [FRAME] 16x16 "users"
+        [TEXT] 216x17 "Label" "Team"
+    [FRAME] 256x129 "Group / Insights" layout=V gap=2 pad=/
+      [FRAME] 62x27 "Group label" layout=V gap= pad=8/8
+        [TEXT] 46x15 "Text" "Insights"
+      [FRAME] 256x32 "Nav item / Analytics" r8 layout=H gap=8 pad=8/
+        [FRAME] 16x16 "chart-bar"
+        [TEXT] 216x17 "Label" "Analytics"
+      [FRAME] 256x32 "Nav item / Reports" r8 layout=H gap=8 pad=8/
+        [FRAME] 16x16 "file-text"
+        [TEXT] 216x17 "Label" "Reports"
+      [FRAME] 256x32 "Nav item / Billing" r8 layout=H gap=8 pad=8/
+        [FRAME] 16x16 "credit-card"
+        [TEXT] 216x17 "Label" "Billing"
+    [FRAME] 256x95 "Group / Settings" layout=V gap=2 pad=/
+      [FRAME] 64x27 "Group label" layout=V gap= pad=8/8
+        [TEXT] 48x15 "Text" "Settings"
+      [FRAME] 256x32 "Nav item / Preferences" r8 layout=H gap=8 pad=8/
+        [FRAME] 16x16 "settings"
+        [TEXT] 216x17 "Label" "Preferences"
+      [FRAME] 256x32 "Nav item / Support" r8 layout=H gap=8 pad=8/
+        [FRAME] 16x16 "life-buoy"
+        [TEXT] 216x17 "Label" "Support"
+  [FRAME] 280x58 "Footer" layout=V gap= pad=/
+    [FRAME] 280x1 "Divider"
+    [FRAME] 280x57 "Account" layout=H gap=8 pad=12/12
+      [FRAME] 28x28 "Avatar" r999 layout=V gap= pad=/
+        [TEXT] 13x13 "Initials" "JL"
+      [FRAME] 198x33 "Identity" layout=V gap=2 pad=/
+        [TEXT] 57x16 "Name" "June Lee"
+        [TEXT] 95x15 "Email" "june@acme.com"
+      [FRAME] 14x14 "chevrons-up-down"
+
+######## FRAME "Sidebar / Collapsed rail" 64x720
+[FRAME] 64x720 "Sidebar / Collapsed rail" layout=V gap= pad=/
+  [FRAME] 64x52 "Header" layout=V gap= pad=/12
+    [FRAME] 28x28 "Brand mark" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "box"
+  [FRAME] 64x607 "Nav" layout=V gap=4 pad=8/4
+    [FRAME] 32x32 "Nav item / inbox" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "inbox"
+    [FRAME] 32x32 "Nav item / folder" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "folder"
+    [FRAME] 32x32 "Nav item / calendar" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "calendar"
+    [FRAME] 32x32 "Nav item / users" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "users"
+    [FRAME] 32x32 "Nav item / chart-bar" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "chart-bar"
+    [FRAME] 32x32 "Nav item / settings" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "settings"
+    [FRAME] 1x347 "Spacer"
+    [FRAME] 32x32 "Nav item / support" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "life-buoy"
+  [FRAME] 64x61 "Footer" layout=V gap=8 pad=/12
+    [FRAME] 64x1 "Divider"
+    [FRAME] 28x28 "Avatar" r999 layout=V gap= pad=/
+      [TEXT] 13x13 "Initials" "JL"
+
+######## FRAME "Sidebar / Nav item states" 280x267
+[FRAME] 280x267 "Sidebar / Nav item states" layout=V gap=8 pad=16/16
+  [TEXT] 73x15 "Caption" "Menu button"
+  [FRAME] 248x32 "Default" r8 layout=H gap=8 pad=8/
+    [FRAME] 16x16 "folder"
+    [TEXT] 208x17 "Label" "Default"
+  [FRAME] 248x32 "Hover" r8 layout=H gap=8 pad=8/
+    [FRAME] 16x16 "folder"
+    [TEXT] 208x17 "Label" "Hover"
+  [FRAME] 248x32 "Active" r8 layout=H gap=8 pad=8/
+    [FRAME] 16x16 "folder"
+    [TEXT] 181x17 "Label" "Active"
+    [FRAME] 19x20 "Badge" r999 layout=V gap= pad=6/
+      [TEXT] 7x13 "Text" "8"
+  [FRAME] 248x92 "Collapsible" layout=V gap=2 pad=/
+    [FRAME] 248x32 "Trigger" r8 layout=H gap=8 pad=8/
+      [FRAME] 16x16 "layers"
+      [TEXT] 186x17 "Label" "Collapsible"
+      [FRAME] 14x14 "chevron-right"
+    [FRAME] 248x58 "Sub items" layout=V gap=2 pad=36/
+      [FRAME] 212x28 "Sub item" r8 layout=H gap= pad=8/
+        [TEXT] 59x16 "Label" "Overview"
+      [FRAME] 212x28 "Sub item" r8 layout=H gap= pad=8/
+        [TEXT] 47x16 "Label" "Activity"
+
+######## FRAME "Top bar / App header" 1280x56
+[FRAME] 1280x56 "Top bar / App header" layout=H gap=16 pad=16/
+  [FRAME] 277x28 "Left" layout=H gap=12 pad=/
+    [FRAME] 28x28 "Icon button" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "panel-left"
+    [FRAME] 1x20 "Divider"
+    [FRAME] 224x16 "Breadcrumbs" layout=H gap=6 pad=/
+      [FRAME] 14x14 "house"
+      [FRAME] 14x14 "chevron-right"
+      [TEXT] 50x16 "Text" "Projects"
+      [FRAME] 14x14 "chevron-right"
+      [TEXT] 108x16 "Text" "Website redesign"
+  [FRAME] 576x1 "Spacer"
+  [FRAME] 363x32 "Right" layout=H gap=8 pad=/
+    [FRAME] 220x32 "Search field" r8 layout=H gap=8 pad=8/
+      [FRAME] 14x14 "search"
+      [TEXT] 155x16 "Text" "Search…"
+      [TEXT] 19x13 "Text" "⌘K"
+    [FRAME] 32x32 "Icon button / notifications" r8 layout=V gap= pad=/
+      [FRAME] 6x6 "Dot" r999
+      [FRAME] 16x16 "bell"
+    [FRAME] 32x32 "Icon button / help" r8 layout=V gap= pad=/
+      [FRAME] 16x16 "circle-help"
+    [FRAME] 1x20 "Divider"
+    [FRAME] 46x28 "Account" r8 layout=H gap=6 pad=/
+      [FRAME] 28x28 "Avatar" r999 layout=V gap= pad=/
+        [TEXT] 13x13 "Initials" "JL"
+      [FRAME] 12x12 "chevron-down"
+
+######## FRAME "Top bar / Page header with tabs" 1280x119
+[FRAME] 1280x119 "Top bar / Page header with tabs" layout=V gap= pad=/
+  [FRAME] 1280x76 "Row / Title" layout=H gap=16 pad=24/20
+    [FRAME] 999x40 "Heading" layout=V gap=2 pad=/
+      [TEXT] 131x22 "Title" "Team members"
+      [TEXT] 233x16 "Subtitle" "Manage who has access to Acme Inc."
+    [FRAME] 217x32 "Actions" layout=H gap=8 pad=/
+      [FRAME] 85x32 "Button / Import" r8 layout=H gap=6 pad=12/
+        [FRAME] 14x14 "download"
+        [TEXT] 41x16 "Text" "Import"
+      [FRAME] 124x32 "Button / Invite people" r8 layout=H gap=6 pad=12/
+        [FRAME] 14x14 "plus"
+        [TEXT] 80x16 "Text" "Invite people"
+  [FRAME] 1280x42 "Row / Tabs" layout=H gap= pad=24/
+    [FRAME] 1232x36 "Tabs" layout=H gap=24 pad=/
+      [FRAME] 78x36 "Tab / All members" layout=V gap= pad=/
+        [TEXT] 78x16 "Text" "All members"
+        [FRAME] 78x2 "Indicator" r2
+      [FRAME] 39x36 "Tab / Active" layout=V gap= pad=/
+        [TEXT] 39x16 "Text" "Active"
+        [FRAME] 39x2 "Indicator" r2
+      [FRAME] 51x36 "Tab / Pending" layout=V gap= pad=/
+        [TEXT] 51x16 "Text" "Pending"
+        [FRAME] 51x2 "Indicator" r2
+      [FRAME] 55x36 "Tab / Archived" layout=V gap= pad=/
+        [TEXT] 55x16 "Text" "Archived"
+        [FRAME] 55x2 "Indicator" r2
+  [FRAME] 1280x1 "Divider"
+
+######## FRAME "Top bar / Minimal" 1280x64
+[FRAME] 1280x64 "Top bar / Minimal" layout=H gap=24 pad=24/
+  [FRAME] 71x24 "Brand" layout=H gap=8 pad=/
+    [FRAME] 24x24 "Brand mark" r7 layout=V gap= pad=/
+      [FRAME] 14x14 "box"
+    [TEXT] 39x17 "Wordmark" "Acme"
+  [FRAME] 283x32 "Nav links" layout=H gap=4 pad=/
+    [FRAME] 69x32 "Link / Product" r6 layout=V gap= pad=10/
+      [TEXT] 49x16 "Text" "Product"
+    [FRAME] 52x32 "Link / Docs" r6 layout=V gap= pad=10/
+      [TEXT] 32x16 "Text" "Docs"
+    [FRAME] 63x32 "Link / Pricing" r6 layout=V gap= pad=10/
+      [TEXT] 43x16 "Text" "Pricing"
+    [FRAME] 87x32 "Link / Changelog" r6 layout=V gap= pad=10/
+      [TEXT] 67x16 "Text" "Changelog"
+  [FRAME] 637x1 "Spacer"
+  [FRAME] 169x32 "Right" layout=H gap=8 pad=/
+    [FRAME] 67x32 "Button / Sign in" r8 layout=H gap=6 pad=12/
+      [TEXT] 43x16 "Text" "Sign in"
+    [FRAME] 94x32 "Button / Get started" r8 layout=H gap=6 pad=12/
+      [TEXT] 70x16 "Text" "Get started"

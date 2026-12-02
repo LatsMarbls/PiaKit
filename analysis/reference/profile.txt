@@ -1,0 +1,639 @@
+
+######## FRAME "Profile / Account settings" 1280x720
+[FRAME] 1280x720 "Profile / Account settings" r12 layout=H gap=0 pad=0/0
+  [FRAME] 224x720 "Sidebar" layout=V gap=0 pad=0/0
+    [FRAME] 224x48 "Header" layout=H gap=7 pad=10/10
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap=0 pad=0/0
+        [FRAME] 13x13 "box"
+      [FRAME] 154x28 "Brand text" layout=V gap=1 pad=0/0
+        [TEXT] 58x15 "Name" "Acme Inc."
+        [TEXT] 49x12 "Plan" "Enterprise"
+      [FRAME] 12x12 "chevrons-up-down"
+    [FRAME] 224x36 "Search wrapper" layout=V gap=0 pad=10/0
+      [FRAME] 204x28 "Search" r7 layout=H gap=7 pad=7/0
+        [FRAME] 13x13 "search"
+        [TEXT] 170x15 "Text" "Search"
+    [FRAME] 224x636 "Nav" layout=V gap=2 pad=10/0
+      [FRAME] 69x21 "Group label" layout=V gap=0 pad=7/6
+        [TEXT] 55x12 "Text" "Workspace"
+      [FRAME] 204x28 "Nav / Customers" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "users"
+        [TEXT] 169x15 "Text" "Customers"
+      [FRAME] 204x28 "Nav / Projects" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "folder"
+        [TEXT] 169x15 "Text" "Projects"
+      [FRAME] 204x28 "Nav / Activity Log" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "clock"
+        [TEXT] 169x15 "Text" "Activity Log"
+      [FRAME] 204x28 "Nav / Reports" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "file-text"
+        [TEXT] 169x15 "Text" "Reports"
+  [FRAME] 1056x720 "Main" layout=V gap=0 pad=0/0
+    [FRAME] 1056x52 "Top bar" layout=H gap=10 pad=18/0
+      [FRAME] 15x15 "panel-left"
+      [FRAME] 1x16 "Divider"
+      [FRAME] 115x13 "Breadcrumbs" layout=H gap=5 pad=0/0
+        [TEXT] 59x13 "Text" "Workspace"
+        [FRAME] 12x12 "chevron-right"
+        [TEXT] 34x13 "Text" "Profile"
+      [FRAME] 606x1 "Spacer"
+      [FRAME] 160x28 "Search field" r7 layout=H gap=7 pad=7/0
+        [FRAME] 13x13 "search"
+        [TEXT] 103x13 "Text" "Search"
+        [TEXT] 16x11 "Text" "⌘K"
+      [FRAME] 15x15 "bell"
+      [FRAME] 26x26 "Avatar" r999 layout=V gap=0 pad=0/0
+        [TEXT] 11x11 "Initials" "JL"
+      [FRAME] 12x12 "chevron-down"
+    [FRAME] 1056x668 "Content" layout=V gap=16 pad=20/16
+      [FRAME] 1016x39 "Page header" layout=H gap=0 pad=0/0
+        [FRAME] 318x39 "Text" layout=V gap=3 pad=0/0
+          [TEXT] 58x23 "Title" "Profile"
+          [TEXT] 318x13 "Subtitle" "Manage your personal details and keep your account secure."
+        [FRAME] 188x12 "Meta" layout=H gap=6 pad=0/0
+          [FRAME] 12x12 "clock"
+          [TEXT] 170x12 "Text" "Signed in since Jun 18, 2024 · 09:41"
+      [FRAME] 1016x321 "Panel / Profile details" r10 layout=V gap=16 pad=20/20
+        [FRAME] 976x31 "Header" layout=H gap=0 pad=0/0
+          [FRAME] 273x31 "Text" layout=V gap=3 pad=0/0
+            [TEXT] 85x16 "Title" "Profile details"
+            [TEXT] 273x12 "Subtitle" "How your name and contact details appear to teammates."
+          [FRAME] 94x30 "Button / Edit profile" r7 layout=H gap=5 pad=10/0
+            [FRAME] 12x12 "pencil"
+            [TEXT] 57x13 "Text" "Edit profile"
+        [FRAME] 976x1 "Divider"
+        [FRAME] 976x172 "Body" layout=H gap=24 pad=0/0
+          [FRAME] 148x91 "Avatar block" layout=V gap=7 pad=0/0
+            [FRAME] 72x72 "Avatar" r999 layout=V gap=0 pad=0/0
+              [TEXT] 26x28 "Initials" "JL"
+            [TEXT] 140x12 "Hint" "Photo updated Jun 18, 2024"
+          [FRAME] 804x172 "Fields" layout=V gap=18 pad=0/0
+            [FRAME] 804x32 "Row / Name" layout=H gap=16 pad=0/0
+              [FRAME] 394x32 "Field / First name" layout=V gap=5 pad=0/0
+                [TEXT] 51x12 "Label" "First name"
+                [FRAME] 394x15 "Value row" layout=H gap=5 pad=0/0
+                  [TEXT] 29x15 "Value" "June"
+              [FRAME] 394x32 "Field / Last name" layout=V gap=5 pad=0/0
+                [TEXT] 50x12 "Label" "Last name"
+                [FRAME] 394x15 "Value row" layout=H gap=5 pad=0/0
+                  [TEXT] 21x15 "Value" "Lee"
+            [FRAME] 804x1 "Divider"
+            [FRAME] 804x32 "Row / Contact" layout=H gap=16 pad=0/0
+              [FRAME] 394x32 "Field / Email address" layout=V gap=5 pad=0/0
+                [TEXT] 67x12 "Label" "Email address"
+                [FRAME] 394x15 "Value row" layout=H gap=5 pad=0/0
+                  [TEXT] 97x15 "Value" "june@acme.com"
+                  [FRAME] 11x11 "badge-check"
+              [FRAME] 394x32 "Field / Mobile number" layout=V gap=5 pad=0/0
+                [TEXT] 72x12 "Label" "Mobile number"
+                [FRAME] 394x15 "Value row" layout=H gap=5 pad=0/0
+                  [TEXT] 104x15 "Value" "+1 (415) 555-0134"
+                  [FRAME] 11x11 "badge-check"
+            [FRAME] 804x1 "Divider"
+            [FRAME] 804x34 "Row / Meta" layout=H gap=16 pad=0/0
+              [FRAME] 257x32 "Field / Role" layout=V gap=5 pad=0/0
+                [TEXT] 21x12 "Label" "Role"
+                [FRAME] 257x15 "Value row" layout=H gap=5 pad=0/0
+                  [TEXT] 39x15 "Value" "Owner"
+              [FRAME] 257x32 "Field / Member since" layout=V gap=5 pad=0/0
+                [TEXT] 69x12 "Label" "Member since"
+                [FRAME] 257x15 "Value row" layout=H gap=5 pad=0/0
+                  [TEXT] 74x15 "Value" "Jan 12, 2024"
+              [FRAME] 257x34 "Field / Status" layout=V gap=5 pad=0/0
+                [TEXT] 73x12 "Label" "Account status"
+                [FRAME] 129x17 "Value row" layout=H gap=5 pad=0/0
+                  [FRAME] 45x16 "Badge / Active" r999 layout=H gap=0 pad=7/2
+                  [FRAME] 79x16 "Badge / Email verified" r999 layout=H gap=0 pad=7/2
+        [FRAME] 976x1 "Divider"
+        [FRAME] 976x12 "Footer" layout=H gap=6 pad=0/0
+          [FRAME] 11x11 "info"
+          [TEXT] 959x12 "Note" "Name and photo changes are visible to your workspace immediately."
+      [FRAME] 1016x250 "Panel / Security" r10 layout=V gap=0 pad=20/20
+        [FRAME] 976x45 "Header" layout=H gap=0 pad=0/0
+          [FRAME] 306x31 "Text" layout=V gap=3 pad=0/0
+            [TEXT] 52x16 "Title" "Security"
+            [TEXT] 306x12 "Subtitle" "Password, two-factor authentication and where you're signed in."
+          [FRAME] 50x12 "Score" layout=H gap=6 pad=0/0
+            [FRAME] 12x12 "shield-check"
+            [TEXT] 32x12 "Text" "Strong"
+        [FRAME] 976x1 "Divider"
+        [FRAME] 976x54 "Row / Password" layout=H gap=12 pad=0/12
+          [FRAME] 30x30 "Icon" r8 layout=V gap=0 pad=0/0
+            [FRAME] 14x14 "key-round"
+          [FRAME] 806x28 "Text" layout=V gap=3 pad=0/0
+            [TEXT] 52x13 "Title" "Password"
+            [TEXT] 198x12 "Subtitle" "Last changed Mar 4, 2024 · 4 months ago"
+          [FRAME] 116x30 "Action" layout=H gap=6 pad=0/0
+            [FRAME] 116x30 "Button / Change password" r7 layout=H gap=5 pad=10/0
+              [TEXT] 96x13 "Text" "Change password"
+        [FRAME] 976x1 "Divider"
+        [FRAME] 976x54 "Row / Multi-factor authentication" layout=H gap=12 pad=0/12
+          [FRAME] 30x30 "Icon" r8 layout=V gap=0 pad=0/0
+            [FRAME] 14x14 "smartphone"
+          [FRAME] 783x28 "Text" layout=V gap=3 pad=0/0
+            [TEXT] 141x13 "Title" "Multi-factor authentication"
+            [TEXT] 236x12 "Subtitle" "Authenticator app · code required at every sign-in"
+          [FRAME] 139x30 "Action" layout=H gap=6 pad=0/0
+            [FRAME] 139x30 "Status" layout=H gap=6 pad=0/0
+              [FRAME] 53x16 "Badge / Enabled" r999 layout=H gap=0 pad=7/2
+                [TEXT] 39x12 "Text" "Enabled"
+              [FRAME] 80x30 "Button / Manage" r7 layout=H gap=5 pad=10/0
+                [FRAME] 12x12 "settings"
+                [TEXT] 43x13 "Text" "Manage"
+        [FRAME] 976x1 "Divider"
+        [FRAME] 976x54 "Row / Session manager" layout=H gap=12 pad=0/12
+          [FRAME] 30x30 "Icon" r8 layout=V gap=0 pad=0/0
+            [FRAME] 14x14 "monitor-smartphone"
+          [FRAME] 793x28 "Text" layout=V gap=3 pad=0/0
+            [TEXT] 91x13 "Title" "Session manager"
+            [TEXT] 245x12 "Subtitle" "3 devices signed in · this device is macOS · Chrome"
+          [FRAME] 129x30 "Action" layout=H gap=6 pad=0/0
+            [FRAME] 129x30 "Button / Manage sessions" r7 layout=H gap=5 pad=10/0
+              [FRAME] 12x12 "log-out"
+              [TEXT] 92x13 "Text" "Manage sessions"
+  [FRAME] 252x156 "Account popover" r10 layout=V gap=2 pad=6/6
+    [FRAME] 240x42 "Account head" layout=H gap=8 pad=6/6
+      [FRAME] 28x28 "Avatar" r999 layout=V gap=0 pad=0/0
+        [TEXT] 12x12 "Initials" "JL"
+      [FRAME] 192x26 "Text" layout=V gap=1 pad=0/0
+        [TEXT] 49x13 "Name" "June Lee"
+        [TEXT] 79x12 "Email" "june@acme.com"
+    [FRAME] 240x1 "Divider"
+    [FRAME] 240x30 "Item / Profile" r6 layout=H gap=8 pad=8/0
+      [FRAME] 13x13 "user"
+      [TEXT] 183x13 "Label" "Profile"
+      [FRAME] 12x12 "check"
+    [FRAME] 240x30 "Item / Preferences" r6 layout=H gap=8 pad=8/0
+      [FRAME] 13x13 "palette"
+      [TEXT] 165x13 "Label" "Preferences"
+      [TEXT] 30x11 "Hint" "Theme"
+    [FRAME] 240x1 "Divider"
+    [FRAME] 240x30 "Item / Log out" r6 layout=H gap=8 pad=8/0
+      [FRAME] 13x13 "log-out"
+      [TEXT] 169x13 "Label" "Log out"
+      [TEXT] 26x11 "Hint" "⌘⇧Q"
+
+######## FRAME "Profile / Account settings" 1280x720
+[FRAME] 1280x720 "Profile / Account settings" r12 layout=H gap=0 pad=0/0
+  [FRAME] 224x720 "Sidebar" layout=V gap=0 pad=0/0
+    [FRAME] 224x48 "Header" layout=H gap=7 pad=10/10
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap=0 pad=0/0
+        [FRAME] 13x13 "box"
+      [FRAME] 154x28 "Brand text" layout=V gap=1 pad=0/0
+        [TEXT] 58x15 "Name" "Acme Inc."
+        [TEXT] 49x12 "Plan" "Enterprise"
+      [FRAME] 12x12 "chevrons-up-down"
+    [FRAME] 224x36 "Search wrapper" layout=V gap=0 pad=10/0
+      [FRAME] 204x28 "Search" r7 layout=H gap=7 pad=7/0
+        [FRAME] 13x13 "search"
+        [TEXT] 170x15 "Text" "Search"
+    [FRAME] 224x636 "Nav" layout=V gap=2 pad=10/0
+      [FRAME] 69x21 "Group label" layout=V gap=0 pad=7/6
+        [TEXT] 55x12 "Text" "Workspace"
+      [FRAME] 204x28 "Nav / Customers" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "users"
+        [TEXT] 169x15 "Text" "Customers"
+      [FRAME] 204x28 "Nav / Projects" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "folder"
+        [TEXT] 169x15 "Text" "Projects"
+      [FRAME] 204x28 "Nav / Activity Log" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "clock"
+        [TEXT] 169x15 "Text" "Activity Log"
+      [FRAME] 204x28 "Nav / Reports" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "file-text"
+        [TEXT] 169x15 "Text" "Reports"
+  [FRAME] 1056x720 "Main" layout=V gap=0 pad=0/0
+    [FRAME] 1056x52 "Top bar" layout=H gap=10 pad=18/0
+      [FRAME] 15x15 "panel-left"
+      [FRAME] 1x16 "Divider"
+      [FRAME] 115x13 "Breadcrumbs" layout=H gap=5 pad=0/0
+        [TEXT] 59x13 "Text" "Workspace"
+        [FRAME] 12x12 "chevron-right"
+        [TEXT] 34x13 "Text" "Profile"
+      [FRAME] 606x1 "Spacer"
+      [FRAME] 160x28 "Search field" r7 layout=H gap=7 pad=7/0
+        [FRAME] 13x13 "search"
+        [TEXT] 103x13 "Text" "Search"
+        [TEXT] 16x11 "Text" "⌘K"
+      [FRAME] 15x15 "bell"
+      [FRAME] 26x26 "Avatar" r999 layout=V gap=0 pad=0/0
+        [TEXT] 11x11 "Initials" "JL"
+      [FRAME] 12x12 "chevron-down"
+    [FRAME] 1056x668 "Content" layout=V gap=16 pad=20/16
+      [FRAME] 1016x39 "Page header" layout=H gap=0 pad=0/0
+        [FRAME] 274x39 "Text" layout=V gap=3 pad=0/0
+          [TEXT] 96x23 "Title" "Edit profile"
+          [TEXT] 274x13 "Subtitle" "Update your name, contact details and profile photo."
+        [FRAME] 188x12 "Meta" layout=H gap=6 pad=0/0
+          [FRAME] 12x12 "clock"
+          [TEXT] 170x12 "Text" "Signed in since Jun 18, 2024 · 09:41"
+      [FRAME] 1016x301 "Panel / Profile details" r10 layout=V gap=16 pad=20/20
+        [FRAME] 976x31 "Header" layout=H gap=0 pad=0/0
+          [FRAME] 273x31 "Text" layout=V gap=3 pad=0/0
+            [TEXT] 85x16 "Title" "Profile details"
+            [TEXT] 273x12 "Subtitle" "How your name and contact details appear to teammates."
+          [FRAME] 80x16 "Badge / Verified email" r999 layout=H gap=0 pad=7/2
+            [TEXT] 66x12 "Text" "Verified email"
+        [FRAME] 976x1 "Divider"
+        [FRAME] 976x134 "Body" layout=H gap=24 pad=0/0
+          [FRAME] 148x134 "Avatar block" layout=V gap=9 pad=0/0
+            [FRAME] 64x64 "Avatar" r999 layout=V gap=0 pad=0/0
+              [TEXT] 24x25 "Initials" "JL"
+            [FRAME] 111x30 "Actions" layout=H gap=6 pad=0/0
+              [FRAME] 75x30 "Button / Upload" r7 layout=H gap=5 pad=10/0
+                [FRAME] 12x12 "upload"
+                [TEXT] 38x13 "Text" "Upload"
+              [FRAME] 30x30 "Button / Remove photo" r7 layout=V gap=0 pad=0/0
+                [FRAME] 12x12 "trash-2"
+            [TEXT] 140x22 "Hint" "JPG or PNG, up to 2 MB. Square works best."
+          [FRAME] 804x129 "Fields" layout=V gap=14 pad=0/0
+            [FRAME] 804x49 "Row / Name" layout=H gap=12 pad=0/0
+              [FRAME] 396x49 "Field / First name" layout=V gap=5 pad=0/0
+                [TEXT] 51x12 "Label" "First name"
+                [FRAME] 396x32 "Input" r7 layout=H gap=6 pad=9/0
+                  [TEXT] 378x13 "Value" "June"
+              [FRAME] 396x49 "Field / Last name" layout=V gap=5 pad=0/0
+                [TEXT] 50x12 "Label" "Last name"
+                [FRAME] 396x32 "Input" r7 layout=H gap=6 pad=9/0
+                  [TEXT] 378x13 "Value" "Lee"
+            [FRAME] 804x66 "Row / Contact" layout=H gap=12 pad=0/0
+              [FRAME] 396x66 "Field / Email address" layout=V gap=5 pad=0/0
+                [TEXT] 67x12 "Label" "Email address"
+                [FRAME] 396x32 "Input" r7 layout=H gap=6 pad=9/0
+                  [TEXT] 360x13 "Value" "june@acme.com"
+                  [FRAME] 12x12 "check"
+                [TEXT] 120x12 "Hint" "Verified · used for sign-in"
+              [FRAME] 396x66 "Field / Mobile number" layout=V gap=5 pad=0/0
+                [TEXT] 72x12 "Label" "Mobile number"
+                [FRAME] 396x32 "Input" r7 layout=H gap=6 pad=9/0
+                  [TEXT] 360x13 "Value" "+1 (415) 555-0134"
+                  [FRAME] 12x12 "check"
+                [TEXT] 140x12 "Hint" "Verified · used for MFA codes"
+        [FRAME] 976x1 "Divider"
+        [FRAME] 976x30 "Footer" layout=H gap=8 pad=0/0
+          [TEXT] 805x12 "Note" "Last updated Jun 18, 2024 by June Lee"
+          [FRAME] 57x30 "Button / Cancel" r7 layout=H gap=5 pad=10/0
+            [TEXT] 37x13 "Text" "Cancel"
+          [FRAME] 98x30 "Button / Save changes" r7 layout=H gap=0 pad=12/0
+            [TEXT] 74x13 "Text" "Save changes"
+      [FRAME] 1016x250 "Panel / Security" r10 layout=V gap=0 pad=20/20
+        [FRAME] 976x45 "Header" layout=H gap=0 pad=0/0
+          [FRAME] 306x31 "Text" layout=V gap=3 pad=0/0
+            [TEXT] 52x16 "Title" "Security"
+            [TEXT] 306x12 "Subtitle" "Password, two-factor authentication and where you're signed in."
+          [FRAME] 50x12 "Score" layout=H gap=6 pad=0/0
+            [FRAME] 12x12 "shield-check"
+            [TEXT] 32x12 "Text" "Strong"
+        [FRAME] 976x1 "Divider"
+        [FRAME] 976x54 "Row / Password" layout=H gap=12 pad=0/12
+          [FRAME] 30x30 "Icon" r8 layout=V gap=0 pad=0/0
+            [FRAME] 14x14 "key-round"
+          [FRAME] 806x28 "Text" layout=V gap=3 pad=0/0
+            [TEXT] 52x13 "Title" "Password"
+            [TEXT] 198x12 "Subtitle" "Last changed Mar 4, 2024 · 4 months ago"
+          [FRAME] 116x30 "Action" layout=H gap=6 pad=0/0
+            [FRAME] 116x30 "Button / Change password" r7 layout=H gap=5 pad=10/0
+              [TEXT] 96x13 "Text" "Change password"
+        [FRAME] 976x1 "Divider"
+        [FRAME] 976x54 "Row / Multi-factor authentication" layout=H gap=12 pad=0/12
+          [FRAME] 30x30 "Icon" r8 layout=V gap=0 pad=0/0
+            [FRAME] 14x14 "smartphone"
+          [FRAME] 783x28 "Text" layout=V gap=3 pad=0/0
+            [TEXT] 141x13 "Title" "Multi-factor authentication"
+            [TEXT] 236x12 "Subtitle" "Authenticator app · code required at every sign-in"
+          [FRAME] 139x30 "Action" layout=H gap=6 pad=0/0
+            [FRAME] 139x30 "Status" layout=H gap=6 pad=0/0
+              [FRAME] 53x16 "Badge / Enabled" r999 layout=H gap=0 pad=7/2
+                [TEXT] 39x12 "Text" "Enabled"
+              [FRAME] 80x30 "Button / Manage" r7 layout=H gap=5 pad=10/0
+                [FRAME] 12x12 "settings"
+                [TEXT] 43x13 "Text" "Manage"
+        [FRAME] 976x1 "Divider"
+        [FRAME] 976x54 "Row / Session manager" layout=H gap=12 pad=0/12
+          [FRAME] 30x30 "Icon" r8 layout=V gap=0 pad=0/0
+            [FRAME] 14x14 "monitor-smartphone"
+          [FRAME] 793x28 "Text" layout=V gap=3 pad=0/0
+            [TEXT] 91x13 "Title" "Session manager"
+            [TEXT] 245x12 "Subtitle" "3 devices signed in · this device is macOS · Chrome"
+          [FRAME] 129x30 "Action" layout=H gap=6 pad=0/0
+            [FRAME] 129x30 "Button / Manage sessions" r7 layout=H gap=5 pad=10/0
+              [FRAME] 12x12 "log-out"
+              [TEXT] 92x13 "Text" "Manage sessions"
+
+######## FRAME "Profile / Change password" 1280x720
+[FRAME] 1280x720 "Profile / Change password" r12 layout=H gap=0 pad=0/0
+  [FRAME] 224x720 "Sidebar" layout=V gap=0 pad=0/0
+    [FRAME] 224x48 "Header" layout=H gap=7 pad=10/10
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap=0 pad=0/0
+        [FRAME] 13x13 "box"
+      [FRAME] 154x28 "Brand text" layout=V gap=1 pad=0/0
+        [TEXT] 58x15 "Name" "Acme Inc."
+        [TEXT] 49x12 "Plan" "Enterprise"
+      [FRAME] 12x12 "chevrons-up-down"
+    [FRAME] 224x36 "Search wrapper" layout=V gap=0 pad=10/0
+      [FRAME] 204x28 "Search" r7 layout=H gap=7 pad=7/0
+        [FRAME] 13x13 "search"
+        [TEXT] 170x15 "Text" "Search"
+    [FRAME] 224x636 "Nav" layout=V gap=2 pad=10/0
+      [FRAME] 69x21 "Group label" layout=V gap=0 pad=7/6
+        [TEXT] 55x12 "Text" "Workspace"
+      [FRAME] 204x28 "Nav / Customers" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "users"
+        [TEXT] 169x15 "Text" "Customers"
+      [FRAME] 204x28 "Nav / Projects" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "folder"
+        [TEXT] 169x15 "Text" "Projects"
+      [FRAME] 204x28 "Nav / Activity Log" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "clock"
+        [TEXT] 169x15 "Text" "Activity Log"
+      [FRAME] 204x28 "Nav / Reports" r7 layout=H gap=7 pad=7/0
+        [FRAME] 14x14 "file-text"
+        [TEXT] 169x15 "Text" "Reports"
+  [FRAME] 1056x720 "Main" layout=V gap=0 pad=0/0
+    [FRAME] 1056x52 "Top bar" layout=H gap=10 pad=18/0
+      [FRAME] 15x15 "panel-left"
+      [FRAME] 1x16 "Divider"
+      [FRAME] 189x13 "Breadcrumbs" layout=H gap=5 pad=0/0
+        [TEXT] 59x13 "Text" "Workspace"
+        [FRAME] 12x12 "chevron-right"
+        [TEXT] 34x13 "Text" "Profile"
+        [FRAME] 12x12 "chevron-right"
+        [TEXT] 52x13 "Text" "Password"
+      [FRAME] 532x1 "Spacer"
+      [FRAME] 160x28 "Search field" r7 layout=H gap=7 pad=7/0
+        [FRAME] 13x13 "search"
+        [TEXT] 103x13 "Text" "Search"
+        [TEXT] 16x11 "Text" "⌘K"
+      [FRAME] 15x15 "bell"
+      [FRAME] 26x26 "Avatar" r999 layout=V gap=0 pad=0/0
+        [TEXT] 11x11 "Initials" "JL"
+      [FRAME] 12x12 "chevron-down"
+    [FRAME] 1056x668 "Content" layout=V gap=16 pad=20/16
+      [FRAME] 1016x39 "Page header" layout=H gap=0 pad=0/0
+        [FRAME] 317x39 "Text" layout=V gap=3 pad=0/0
+          [FRAME] 162x23 "Title row" layout=H gap=8 pad=0/0
+            [TEXT] 162x23 "Title" "Change password"
+          [TEXT] 317x13 "Subtitle" "Choose a new password. You'll stay signed in on this device."
+        [FRAME] 143x12 "Meta" layout=H gap=6 pad=0/0
+          [FRAME] 12x12 "clock"
+          [TEXT] 125x12 "Text" "Last changed Mar 4, 2024"
+      [FRAME] 1016x511 "Split" layout=H gap=16 pad=0/0
+        [FRAME] 664x511 "Panel / Change password" r10 layout=V gap=16 pad=20/20
+          [FRAME] 233x31 "Header" layout=V gap=3 pad=0/0
+            [TEXT] 113x16 "Title" "Change password"
+            [TEXT] 233x12 "Subtitle" "Enter your current password, then set a new one."
+          [FRAME] 624x1 "Divider"
+          [FRAME] 624x344 "Fields" layout=V gap=14 pad=0/0
+            [FRAME] 624x66 "Field / Current password" layout=V gap=5 pad=0/0
+              [TEXT] 86x12 "Label" "Current password"
+              [FRAME] 624x32 "Input" r7 layout=H gap=6 pad=9/0
+                [TEXT] 588x13 "Value" "••••••••••••"
+                [FRAME] 12x12 "eye"
+              [TEXT] 220x12 "Hint" "Forgot it? Send a reset link to june@acme.com"
+            [FRAME] 624x49 "Field / New password" layout=V gap=5 pad=0/0
+              [TEXT] 71x12 "Label" "New password"
+              [FRAME] 624x32 "Input" r7 layout=H gap=6 pad=9/0
+                [TEXT] 588x13 "Value" "••••••••••••"
+                [FRAME] 12x12 "eye-off"
+            [FRAME] 624x21 "Strength" layout=V gap=6 pad=0/0
+              [FRAME] 624x3 "Bars" layout=H gap=4 pad=0/0
+                [FRAME] 153x3 "Segment 1" r2 layout=V gap=0 pad=0/0
+                [FRAME] 153x3 "Segment 2" r2 layout=V gap=0 pad=0/0
+                [FRAME] 153x3 "Segment 3" r2 layout=V gap=0 pad=0/0
+                [FRAME] 153x3 "Segment 4" r2 layout=V gap=0 pad=0/0
+              [TEXT] 105x12 "Label" "Strong · 12 characters"
+            [FRAME] 173x86 "Requirements" layout=V gap=6 pad=0/2
+              [TEXT] 121x12 "Title" "Your new password must"
+              [FRAME] 173x12 "Requirement / Be at least 12 characters long" layout=H gap=6 pad=0/0
+                [FRAME] 11x11 "check-circle-2"
+                [TEXT] 139x12 "Text" "Be at least 12 characters long"
+              [FRAME] 173x12 "Requirement / Mix upper and lower case letters" layout=H gap=6 pad=0/0
+                [FRAME] 11x11 "check-circle-2"
+                [TEXT] 155x12 "Text" "Mix upper and lower case letters"
+              [FRAME] 173x12 "Requirement / Include a number and a symbol" layout=H gap=6 pad=0/0
+                [FRAME] 11x11 "check-circle-2"
+                [TEXT] 149x12 "Text" "Include a number and a symbol"
+              [FRAME] 173x12 "Requirement / Not match your last 3 passwords" layout=H gap=6 pad=0/0
+                [FRAME] 11x11 "circle"
+                [TEXT] 156x12 "Text" "Not match your last 3 passwords"
+            [FRAME] 624x66 "Field / Confirm new password" layout=V gap=5 pad=0/0
+              [TEXT] 111x12 "Label" "Confirm new password"
+              [FRAME] 624x32 "Input" r7 layout=H gap=6 pad=9/0
+                [TEXT] 588x13 "Value" "••••••••••••"
+                [FRAME] 12x12 "check"
+              [TEXT] 84x12 "Hint" "Passwords match"
+          [FRAME] 624x1 "Divider"
+          [FRAME] 624x30 "Footer" layout=H gap=8 pad=0/0
+            [FRAME] 438x13 "Check" layout=H gap=6 pad=0/0
+              [FRAME] 13x13 "Box" r4 layout=V gap=0 pad=0/0
+                [FRAME] 9x9 "check"
+              [TEXT] 124x12 "Text" "Sign out all other sessions"
+            [FRAME] 53x30 "Button / Cancel" r7 layout=H gap=0 pad=8/0
+              [TEXT] 37x13 "Text" "Cancel"
+            [FRAME] 117x30 "Button / Update password" r7 layout=H gap=0 pad=12/0
+              [TEXT] 93x13 "Text" "Update password"
+        [FRAME] 336x111 "Side column" layout=V gap=16 pad=0/0
+          [FRAME] 336x111 "Panel / Tips" r10 layout=V gap=10 pad=16/16
+            [FRAME] 116x13 "Title row" layout=H gap=6 pad=0/0
+              [FRAME] 13x13 "shield-check"
+              [TEXT] 97x13 "Title" "Password hygiene"
+            [FRAME] 304x12 "Tip" layout=H gap=6 pad=0/0
+              [FRAME] 4x4 "Dot" r999 layout=V gap=0 pad=0/0
+              [TEXT] 294x12 "Text" "Use a password manager and a unique password."
+            [FRAME] 304x12 "Tip" layout=H gap=6 pad=0/0
+              [FRAME] 4x4 "Dot" r999 layout=V gap=0 pad=0/0
+              [TEXT] 294x12 "Text" "Never reuse a password from another site."
+            [FRAME] 304x12 "Tip" layout=H gap=6 pad=0/0
+              [FRAME] 4x4 "Dot" r999 layout=V gap=0 pad=0/0
+              [TEXT] 294x12 "Text" "Change it again if you notice unusual activity."
+
+######## FRAME "Row / MFA" 1280x466
+[FRAME] 1280x466 "Row / MFA" layout=H gap=24 pad=0/0
+  [FRAME] 476x435 "Tile / Set up MFA" layout=V gap=10 pad=0/0
+    [FRAME] 476x30 "Caption" layout=V gap=2 pad=0/0
+      [TEXT] 66x15 "Title" "Set up MFA"
+      [TEXT] 476x13 "Note" "QR + manual key, 6-digit verification"
+    [FRAME] 476x395 "Modal / Set up MFA" r12 layout=V gap=16 pad=20/20
+      [FRAME] 436x43 "Header" layout=H gap=12 pad=0/0
+        [FRAME] 32x32 "Icon" r999 layout=V gap=0 pad=0/0
+          [FRAME] 15x15 "shield-plus"
+        [FRAME] 367x43 "Text" layout=V gap=3 pad=0/0
+          [TEXT] 202x16 "Title" "Set up two-factor authentication"
+          [TEXT] 367x24 "Body" "Add a second step at sign-in. Open your authenticator app and scan the code below."
+        [FRAME] 13x13 "x"
+      [FRAME] 436x1 "Divider"
+      [FRAME] 436x126 "Body" layout=H gap=16 pad=0/0
+        [FRAME] 126x126 "QR" r6 layout=V gap=0 pad=0/0
+        [FRAME] 294x92 "Text" layout=V gap=8 pad=0/0
+          [FRAME] 294x40 "Step 1" layout=V gap=4 pad=0/0
+            [TEXT] 105x12 "Label" "1 · Scan with your app"
+            [TEXT] 294x24 "Body" "Use Google Authenticator, 1Password, Authy or any TOTP app."
+          [FRAME] 294x44 "Step 2" layout=V gap=4 pad=0/0
+            [TEXT] 139x12 "Label" "2 · Or enter this key manually"
+            [FRAME] 294x28 "Key" r7 layout=H gap=6 pad=8/0
+              [TEXT] 261x12 "Value" "JBSW–Y3DP–EHPK–3PXP"
+              [FRAME] 11x11 "copy"
+      [FRAME] 436x1 "Divider"
+      [FRAME] 436x57 "Verify" layout=V gap=7 pad=0/0
+        [TEXT] 189x12 "Label" "3 · Enter the 6-digit code from your app"
+        [FRAME] 340x38 "OTP" layout=H gap=8 pad=0/0
+          [FRAME] 32x38 "Digit 1" r7 layout=V gap=0 pad=0/0
+            [TEXT] 9x16 "Value" "4"
+          [FRAME] 32x38 "Digit 2" r7 layout=V gap=0 pad=0/0
+            [TEXT] 9x16 "Value" "9"
+          [FRAME] 32x38 "Digit 3" r7 layout=V gap=0 pad=0/0
+            [TEXT] 6x16 "Value" "1"
+          [FRAME] 32x38 "Digit 4" r7 layout=V gap=0 pad=0/0
+            [TEXT] 0x16 "Value" ""
+          [FRAME] 32x38 "Digit 5" r7 layout=V gap=0 pad=0/0
+            [TEXT] 0x16 "Value" ""
+          [FRAME] 32x38 "Digit 6" r7 layout=V gap=0 pad=0/0
+            [TEXT] 0x16 "Value" ""
+          [TEXT] 100x22 "Hint" "Code refreshes every 30s"
+      [FRAME] 436x1 "Divider"
+      [FRAME] 436x30 "Footer" layout=H gap=8 pad=0/0
+        [FRAME] 53x30 "Button / Cancel" r7 layout=H gap=0 pad=8/0
+          [TEXT] 37x13 "Text" "Cancel"
+        [FRAME] 133x30 "Button / Copy recovery codes" r7 layout=H gap=5 pad=10/0
+          [TEXT] 113x13 "Text" "Copy recovery codes"
+        [FRAME] 117x30 "Button / Verify and enable" r7 layout=H gap=0 pad=12/0
+          [TEXT] 93x13 "Text" "Verify and enable"
+  [FRAME] 476x466 "Tile / MFA active" layout=V gap=10 pad=0/0
+    [FRAME] 476x30 "Caption" layout=V gap=2 pad=0/0
+      [TEXT] 64x15 "Title" "MFA active"
+      [TEXT] 476x13 "Note" "enabled state, method, recovery codes"
+    [FRAME] 476x426 "Modal / MFA active" r12 layout=V gap=16 pad=20/20
+      [FRAME] 436x43 "Header" layout=H gap=12 pad=0/0
+        [FRAME] 32x32 "Icon" r999 layout=V gap=0 pad=0/0
+          [FRAME] 15x15 "shield-check"
+        [FRAME] 367x43 "Text" layout=V gap=3 pad=0/0
+          [TEXT] 195x16 "Title" "Two-factor authentication is on"
+          [TEXT] 367x24 "Body" "Your account is protected with an authenticator app. A 6-digit code is required at every sign-in."
+        [FRAME] 13x13 "x"
+      [FRAME] 436x28 "Status strip" r8 layout=H gap=8 pad=10/8
+        [FRAME] 12x12 "check-circle-2"
+        [TEXT] 306x12 "Text" "Enabled Mar 4, 2024 · 1 method"
+        [TEXT] 82x12 "Text" "Last used 2h ago"
+      [FRAME] 436x50 "Method" r8 layout=H gap=12 pad=10/10
+        [FRAME] 28x28 "Icon" r8 layout=V gap=0 pad=0/0
+          [FRAME] 13x13 "smartphone"
+        [FRAME] 301x27 "Text" layout=V gap=2 pad=0/0
+          [FRAME] 147x13 "Title row" layout=H gap=6 pad=0/0
+            [TEXT] 95x13 "Title" "Authenticator app"
+            [FRAME] 46x13 "Badge" r999 layout=H gap=0 pad=6/1
+              [TEXT] 34x11 "Text" "Primary"
+          [TEXT] 272x12 "Subtitle" "June's iPhone · Apple Authenticator · added Jan 12, 2024"
+        [FRAME] 63x30 "Button / Remove" r7 layout=H gap=5 pad=10/0
+          [TEXT] 43x13 "Text" "Remove"
+      [FRAME] 436x154 "Recovery" r8 layout=V gap=8 pad=12/12
+        [FRAME] 412x30 "Head" layout=H gap=0 pad=0/0
+          [FRAME] 210x27 "Text" layout=V gap=2 pad=0/0
+            [TEXT] 85x13 "Title" "Recovery codes"
+            [TEXT] 210x12 "Subtitle" "4 of 10 unused · store them somewhere safe"
+          [FRAME] 73x30 "Button / Download" r7 layout=H gap=5 pad=10/0
+            [TEXT] 53x13 "Text" "Download"
+        [FRAME] 412x54 "Codes" layout=H gap=6 pad=0/0
+          [FRAME] 92x24 "Code" r6 layout=V gap=0 pad=0/0
+            [TEXT] 63x12 "Value" "2F7K-9QLM"
+          [FRAME] 92x24 "Code" r6 layout=V gap=0 pad=0/0
+            [TEXT] 61x12 "Value" "X4PD-1Z8R"
+          [FRAME] 92x24 "Code" r6 layout=V gap=0 pad=0/0
+            [TEXT] 69x12 "Value" "H6TN-4WVS"
+          [FRAME] 92x24 "Code" r6 layout=V gap=0 pad=0/0
+            [TEXT] 62x12 "Value" "B9CE-7YJK"
+          [FRAME] 92x24 "Code" r6 layout=V gap=0 pad=0/0
+            [TEXT] 56x12 "Value" "••••-••••"
+          [FRAME] 92x24 "Code" r6 layout=V gap=0 pad=0/0
+            [TEXT] 56x12 "Value" "••••-••••"
+          [FRAME] 92x24 "Code" r6 layout=V gap=0 pad=0/0
+            [TEXT] 56x12 "Value" "••••-••••"
+          [FRAME] 92x24 "Code" r6 layout=V gap=0 pad=0/0
+            [TEXT] 56x12 "Value" "••••-••••"
+        [FRAME] 412x30 "Foot" layout=H gap=6 pad=0/0
+          [FRAME] 11x11 "info"
+          [TEXT] 277x11 "Text" "Each code works once if you lose your phone."
+          [FRAME] 112x30 "Button / Regenerate codes" r7 layout=H gap=0 pad=8/0
+            [TEXT] 96x13 "Text" "Regenerate codes"
+      [FRAME] 436x1 "Divider"
+      [FRAME] 436x30 "Footer" layout=H gap=8 pad=0/0
+        [FRAME] 99x30 "Button / Disable MFA" r7 layout=H gap=5 pad=10/0
+          [FRAME] 12x12 "shield-off"
+          [TEXT] 62x13 "Text" "Disable 2FA"
+        [FRAME] 208x1 "Spacer"
+        [FRAME] 53x30 "Button / Cancel" r7 layout=H gap=0 pad=8/0
+          [TEXT] 37x13 "Text" "Cancel"
+        [FRAME] 52x30 "Button / Done" r7 layout=H gap=0 pad=12/0
+          [TEXT] 28x13 "Text" "Done"
+
+######## FRAME "Tile / Session manager" 600x483
+[FRAME] 600x483 "Tile / Session manager" layout=V gap=10 pad=0/0
+  [FRAME] 600x30 "Caption" layout=V gap=2 pad=0/0
+    [TEXT] 100x15 "Title" "Session manager"
+    [TEXT] 600x13 "Note" "current vs. other devices, revoke per session or all at once"
+  [FRAME] 600x443 "Modal / Session manager" r12 layout=V gap=16 pad=20/20
+    [FRAME] 560x32 "Header" layout=H gap=12 pad=0/0
+      [FRAME] 32x32 "Icon" r999 layout=V gap=0 pad=0/0
+        [FRAME] 15x15 "monitor-smartphone"
+      [FRAME] 491x31 "Text" layout=V gap=3 pad=0/0
+        [TEXT] 98x16 "Title" "Active sessions"
+        [TEXT] 491x12 "Body" "You're signed in on 4 devices. Revoke any session you don't recognise — it signs out immediately."
+      [FRAME] 13x13 "x"
+    [FRAME] 560x1 "Divider"
+    [FRAME] 560x248 "List" layout=V gap=6 pad=0/0
+      [FRAME] 560x14 "Section label" layout=H gap=0 pad=0/0
+        [TEXT] 76x12 "Text" "Current session"
+        [TEXT] 57x11 "Text" "IP 24.61.118.4"
+      [FRAME] 560x48 "Session / macOS · Chrome 125" r8 layout=H gap=12 pad=12/10
+        [FRAME] 28x28 "Icon" r8 layout=V gap=0 pad=0/0
+          [FRAME] 13x13 "laptop"
+        [FRAME] 429x27 "Text" layout=V gap=2 pad=0/0
+          [FRAME] 178x13 "Name row" layout=H gap=6 pad=0/0
+            [TEXT] 110x13 "Name" "macOS · Chrome 125"
+            [FRAME] 62x13 "Badge" r999 layout=H gap=0 pad=6/1
+              [TEXT] 50x11 "Text" "This device"
+          [TEXT] 146x12 "Meta" "San Francisco, US · active now"
+        [TEXT] 55x12 "Label" "This device"
+      [TEXT] 72x12 "Label" "Other sessions"
+      [FRAME] 560x48 "Session / iOS · Safari · iPhone 15" r8 layout=H gap=12 pad=12/10
+        [FRAME] 28x28 "Icon" r8 layout=V gap=0 pad=0/0
+          [FRAME] 13x13 "smartphone"
+        [FRAME] 418x27 "Text" layout=V gap=2 pad=0/0
+          [FRAME] 118x13 "Name row" layout=H gap=6 pad=0/0
+            [TEXT] 118x13 "Name" "iOS · Safari · iPhone 15"
+          [TEXT] 152x12 "Meta" "San Francisco, US · 2 hours ago"
+        [FRAME] 66x26 "Button / Revoke iOS · Safari · iPhone 15" r6 layout=H gap=4 pad=8/0
+          [FRAME] 11x11 "log-out"
+          [TEXT] 35x12 "Text" "Revoke"
+      [FRAME] 560x48 "Session / iPadOS · Safari · iPad Air" r8 layout=H gap=12 pad=12/10
+        [FRAME] 28x28 "Icon" r8 layout=V gap=0 pad=0/0
+          [FRAME] 13x13 "tablet"
+        [FRAME] 418x27 "Text" layout=V gap=2 pad=0/0
+          [FRAME] 129x13 "Name row" layout=H gap=6 pad=0/0
+            [TEXT] 129x13 "Name" "iPadOS · Safari · iPad Air"
+          [TEXT] 145x12 "Meta" "Oakland, US · yesterday, 18:04"
+        [FRAME] 66x26 "Button / Revoke iPadOS · Safari · iPad Air" r6 layout=H gap=4 pad=8/0
+          [FRAME] 11x11 "log-out"
+          [TEXT] 35x12 "Text" "Revoke"
+      [FRAME] 560x48 "Session / Windows · Firefox 126" r8 layout=H gap=12 pad=12/10
+        [FRAME] 28x28 "Icon" r8 layout=V gap=0 pad=0/0
+          [FRAME] 13x13 "monitor"
+        [FRAME] 418x27 "Text" layout=V gap=2 pad=0/0
+          [FRAME] 116x13 "Name row" layout=H gap=6 pad=0/0
+            [TEXT] 116x13 "Name" "Windows · Firefox 126"
+          [TEXT] 151x12 "Meta" "Austin, US · Jun 14, 2024 · 11:32"
+        [FRAME] 66x26 "Button / Revoke Windows · Firefox 126" r6 layout=H gap=4 pad=8/0
+          [FRAME] 11x11 "log-out"
+          [TEXT] 35x12 "Text" "Revoke"
+    [FRAME] 560x1 "Divider"
+    [FRAME] 560x30 "Footer" layout=H gap=8 pad=0/0
+      [FRAME] 175x30 "Button / Sign out all other sessions" r7 layout=H gap=5 pad=10/0
+        [FRAME] 12x12 "log-out"
+        [TEXT] 138x13 "Text" "Sign out all other sessions"
+      [FRAME] 263x1 "Spacer"
+      [FRAME] 46x30 "Button / Close" r7 layout=H gap=0 pad=8/0
+        [TEXT] 30x13 "Text" "Close"
+      [FRAME] 52x30 "Button / Done" r7 layout=H gap=0 pad=12/0
+        [TEXT] 28x13 "Text" "Done"
+    [FRAME] 560x11 "Note" layout=H gap=6 pad=0/0
+      [FRAME] 11x11 "info"
+      [TEXT] 286x11 "Text" "Changing your password signs out all other sessions automatically."

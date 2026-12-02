@@ -1,0 +1,184 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "latsmarbls",
+  "homepage": "https://github.com/",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:file",
+      "description": "LatsMarbls tokens: colours, type, radii, density, dark mode.",
+      "files": [
+        {
+          "path": "src/app/globals.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "starter-shell",
+      "type": "registry:block",
+      "description": "248px console sidebar, 60px top bar, account popover, principal context.",
+      "files": [
+        {
+          "path": "src/components/starter/console-shell.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/starter/account-popover.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/starter/ui.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/ui/status-badge.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/access-control/principal-context.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "security-card",
+      "type": "registry:block",
+      "description": "Password / MFA / active sessions panel with enabled and setup dialogs.",
+      "files": [
+        {
+          "path": "src/components/starter/security-card.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/starter/mfa-dialog.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/starter/session-dialog.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/starter/ui.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/ui/status-badge.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "profile-sections",
+      "type": "registry:block",
+      "description": "Profile details plus security panels.",
+      "files": [
+        {
+          "path": "src/components/starter/profile-sections.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/starter/security-card.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/starter/mfa-dialog.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/starter/session-dialog.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/starter/ui.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/ui/status-badge.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "description": "Selectable data table with loading and empty states.",
+      "files": [
+        {
+          "path": "src/components/patterns/data/data-table.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/data/empty-state.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "index-template",
+      "type": "registry:block",
+      "description": "Index page shell: header, tabs, status tabs, toolbar, table, pagination.",
+      "files": [
+        {
+          "path": "src/components/patterns/templates/index-template.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/page/page-header.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/page/tabs-bar.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/page/status-tabs.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/page/toolbar.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/page/pagination-strip.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/data/data-table.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/data/empty-state.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "detail-template",
+      "type": "registry:block",
+      "description": "Record detail shell with stats, split panels and activity feed.",
+      "files": [
+        {
+          "path": "src/components/patterns/templates/detail-template.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/data/record-header.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/data/panel.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/data/stat-card.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "src/components/patterns/data/activity-feed.tsx",
+          "type": "registry:block"
+        }
+      ]
+    }
+  ]
+}

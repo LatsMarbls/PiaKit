@@ -1,0 +1,3346 @@
+[
+ [
+  "Text",
+  121
+ ],
+ [
+  "Cell",
+  113
+ ],
+ [
+  "Avatar",
+  100
+ ],
+ [
+  "Spacer",
+  77
+ ],
+ [
+  "Divider",
+  75
+ ],
+ [
+  "check",
+  60
+ ],
+ [
+  "Label row",
+  56
+ ],
+ [
+  "Actions",
+  49
+ ],
+ [
+  "Status",
+  48
+ ],
+ [
+  "Head",
+  47
+ ],
+ [
+  "Group label",
+  45
+ ],
+ [
+  "Footer",
+  44
+ ],
+ [
+  "minus",
+  44
+ ],
+ [
+  "Icon",
+  43
+ ],
+ [
+  "search",
+  41
+ ],
+ [
+  "Input",
+  40
+ ],
+ [
+  "eye",
+  38
+ ],
+ [
+  "Brand mark",
+  36
+ ],
+ [
+  "box",
+  36
+ ],
+ [
+  "Box",
+  36
+ ],
+ [
+  "Identity",
+  36
+ ],
+ [
+  "Off",
+  36
+ ],
+ [
+  "Meta",
+  34
+ ],
+ [
+  "archive",
+  34
+ ],
+ [
+  "chevrons-up-down",
+  32
+ ],
+ [
+  "chevron-right",
+  32
+ ],
+ [
+  "Dot",
+  31
+ ],
+ [
+  "Nav",
+  30
+ ],
+ [
+  "Name",
+  30
+ ],
+ [
+  "Header",
+  29
+ ],
+ [
+  "Indicator",
+  29
+ ],
+ [
+  "pencil",
+  28
+ ],
+ [
+  "Frame",
+  26
+ ],
+ [
+  "Body",
+  25
+ ],
+ [
+  "Caption",
+  25
+ ],
+ [
+  "On",
+  24
+ ],
+ [
+  "history",
+  23
+ ],
+ [
+  "Main",
+  23
+ ],
+ [
+  "users",
+  23
+ ],
+ [
+  "user-cog",
+  22
+ ],
+ [
+  "Search",
+  21
+ ],
+ [
+  "bell",
+  21
+ ],
+ [
+  "Search field",
+  21
+ ],
+ [
+  "Top",
+  21
+ ],
+ [
+  "shield-check",
+  20
+ ],
+ [
+  "Sidebar",
+  20
+ ],
+ [
+  "Breadcrumbs",
+  20
+ ],
+ [
+  "Top bar",
+  19
+ ],
+ [
+  "Desc",
+  19
+ ],
+ [
+  "Left",
+  18
+ ],
+ [
+  "shield",
+  17
+ ],
+ [
+  "Page header",
+  17
+ ],
+ [
+  "Role",
+  17
+ ],
+ [
+  "Fields",
+  16
+ ],
+ [
+  "key-round",
+  16
+ ],
+ [
+  "Roles",
+  16
+ ],
+ [
+  "folder",
+  16
+ ],
+ [
+  "t",
+  16
+ ],
+ [
+  "Role dot / Super Admin",
+  15
+ ],
+ [
+  "Plan tag",
+  15
+ ],
+ [
+  "Action / View",
+  15
+ ],
+ [
+  "Action / Edit",
+  15
+ ],
+ [
+  "Action / Archive",
+  15
+ ],
+ [
+  "Brand",
+  14
+ ],
+ [
+  "key-square",
+  14
+ ],
+ [
+  "Content",
+  14
+ ],
+ [
+  "check-circle-2",
+  13
+ ],
+ [
+  "Brand text",
+  13
+ ],
+ [
+  "Search wrapper",
+  13
+ ],
+ [
+  "Badge / Active",
+  13
+ ],
+ [
+  "file-text",
+  13
+ ],
+ [
+  "Num",
+  12
+ ],
+ [
+  "Bar",
+  12
+ ],
+ [
+  "panel-left",
+  12
+ ],
+ [
+  "Wordmark",
+  11
+ ],
+ [
+  "Foot",
+  11
+ ],
+ [
+  "Form",
+  11
+ ],
+ [
+  "circle",
+  11
+ ],
+ [
+  "Code",
+  11
+ ],
+ [
+  "Value row",
+  11
+ ],
+ [
+  "Account",
+  11
+ ],
+ [
+  "settings",
+  11
+ ],
+ [
+  "clock",
+  11
+ ],
+ [
+  "Form panel",
+  10
+ ],
+ [
+  "Nav: Admin",
+  10
+ ],
+ [
+  "Nav: Roles",
+  10
+ ],
+ [
+  "Nav: Permissions",
+  10
+ ],
+ [
+  "Notifications",
+  10
+ ],
+ [
+  "Profile menu",
+  10
+ ],
+ [
+  "Tabs / Main",
+  10
+ ],
+ [
+  "Name row",
+  10
+ ],
+ [
+  "Button: Cancel",
+  10
+ ],
+ [
+  "arrow-up-right",
+  10
+ ],
+ [
+  "Line",
+  10
+ ],
+ [
+  "Chip",
+  10
+ ],
+ [
+  "smartphone",
+  9
+ ],
+ [
+  "mail",
+  9
+ ],
+ [
+  "arrow-right",
+  9
+ ],
+ [
+  "Badge",
+  9
+ ],
+ [
+  "Nav: Activity Logs",
+  9
+ ],
+ [
+  "ellipsis-vertical",
+  9
+ ],
+ [
+  "Button: Reset",
+  9
+ ],
+ [
+  "Btn",
+  9
+ ],
+ [
+  "Header block",
+  8
+ ],
+ [
+  "Badge dot",
+  8
+ ],
+ [
+  "log-out",
+  8
+ ],
+ [
+  "Heading",
+  8
+ ],
+ [
+  "Segment",
+  8
+ ],
+ [
+  "Button: Archive",
+  8
+ ],
+ [
+  "plus",
+  8
+ ],
+ [
+  "Name/email",
+  8
+ ],
+ [
+  "ellipsis",
+  8
+ ],
+ [
+  "Nav: Customers",
+  8
+ ],
+ [
+  "Nav: Projects",
+  8
+ ],
+ [
+  "Nav: Activity Log",
+  8
+ ],
+ [
+  "Nav: Reports",
+  8
+ ],
+ [
+  "Checkbox",
+  8
+ ],
+ [
+  "Item",
+  8
+ ],
+ [
+  "r1",
+  8
+ ],
+ [
+  "r2",
+  8
+ ],
+ [
+  "Brand panel",
+  7
+ ],
+ [
+  "info",
+  7
+ ],
+ [
+  "Toolbar",
+  7
+ ],
+ [
+  "chevron-down",
+  7
+ ],
+ [
+  "Tab: Activity Log",
+  7
+ ],
+ [
+  "Role dot / Admin",
+  7
+ ],
+ [
+  "Samples",
+  7
+ ],
+ [
+  "Feature",
+  6
+ ],
+ [
+  "Badges",
+  6
+ ],
+ [
+  "Button: View",
+  6
+ ],
+ [
+  "Crumb / Access control",
+  6
+ ],
+ [
+  "credit-card",
+  6
+ ],
+ [
+  "Delta",
+  6
+ ],
+ [
+  "Col",
+  6
+ ],
+ [
+  "Action",
+  6
+ ],
+ [
+  "Tip",
+  6
+ ],
+ [
+  "Card",
+  6
+ ],
+ [
+  "Swatch",
+  6
+ ],
+ [
+  "Group header",
+  5
+ ],
+ [
+  "Field: Work email",
+  5
+ ],
+ [
+  "Field: Password",
+  5
+ ],
+ [
+  "Row",
+  5
+ ],
+ [
+  "Button: Sign in",
+  5
+ ],
+ [
+  "Note",
+  5
+ ],
+ [
+  "lock",
+  5
+ ],
+ [
+  "eye-off",
+  5
+ ],
+ [
+  "Steps",
+  5
+ ],
+ [
+  "Field: First name",
+  5
+ ],
+ [
+  "Field: Last name",
+  5
+ ],
+ [
+  "Field: Email address",
+  5
+ ],
+ [
+  "Sort split",
+  5
+ ],
+ [
+  "Sort / main",
+  5
+ ],
+ [
+  "Sort / chevron",
+  5
+ ],
+ [
+  "layout-grid",
+  5
+ ],
+ [
+  "Table",
+  5
+ ],
+ [
+  "Member",
+  5
+ ],
+ [
+  "MFA",
+  5
+ ],
+ [
+  "Last active",
+  5
+ ],
+ [
+  "Row action / View",
+  5
+ ],
+ [
+  "Row action / Send reset",
+  5
+ ],
+ [
+  "Row action / Archive",
+  5
+ ],
+ [
+  "Badge / Admin",
+  5
+ ],
+ [
+  "shield-off",
+  5
+ ],
+ [
+  "Pagination",
+  5
+ ],
+ [
+  "Page / 1",
+  5
+ ],
+ [
+  "Page / 2",
+  5
+ ],
+ [
+  "Page / 3",
+  5
+ ],
+ [
+  "x",
+  5
+ ],
+ [
+  "trash-2",
+  5
+ ],
+ [
+  "Split",
+  5
+ ],
+ [
+  "Panel head",
+  5
+ ],
+ [
+  "download",
+  5
+ ],
+ [
+  "Module head",
+  5
+ ],
+ [
+  "Module row",
+  5
+ ],
+ [
+  "Active",
+  5
+ ],
+ [
+  "Nav: Preferences",
+  5
+ ],
+ [
+  "Divider row",
+  5
+ ],
+ [
+  "Field: New password",
+  4
+ ],
+ [
+  "Strength",
+  4
+ ],
+ [
+  "Bars",
+  4
+ ],
+ [
+  "Segment 1",
+  4
+ ],
+ [
+  "Segment 2",
+  4
+ ],
+ [
+  "Segment 3",
+  4
+ ],
+ [
+  "Segment 4",
+  4
+ ],
+ [
+  "Requirements",
+  4
+ ],
+ [
+  "Back",
+  4
+ ],
+ [
+  "arrow-left",
+  4
+ ],
+ [
+  "OTP",
+  4
+ ],
+ [
+  "Digit 1",
+  4
+ ],
+ [
+  "Digit 2",
+  4
+ ],
+ [
+  "Digit 3",
+  4
+ ],
+ [
+  "Digit 4",
+  4
+ ],
+ [
+  "Digit 5",
+  4
+ ],
+ [
+  "Digit 6",
+  4
+ ],
+ [
+  "copy",
+  4
+ ],
+ [
+  "Recovery",
+  4
+ ],
+ [
+  "Step / 1",
+  4
+ ],
+ [
+  "Step / 2",
+  4
+ ],
+ [
+  "Step / 3",
+  4
+ ],
+ [
+  "Row: Name",
+  4
+ ],
+ [
+  "badge-check",
+  4
+ ],
+ [
+  "Field: Mobile number",
+  4
+ ],
+ [
+  "monitor-smartphone",
+  4
+ ],
+ [
+  "Status row",
+  4
+ ],
+ [
+  "Status tabs",
+  4
+ ],
+ [
+  "Status: All",
+  4
+ ],
+ [
+  "Status: Active",
+  4
+ ],
+ [
+  "Status: Archive tab",
+  4
+ ],
+ [
+  "Button: Filters",
+  4
+ ],
+ [
+  "sliders-horizontal",
+  4
+ ],
+ [
+  "View toggle",
+  4
+ ],
+ [
+  "list",
+  4
+ ],
+ [
+  "Row: June Lee",
+  4
+ ],
+ [
+  "Badge / Invited",
+  4
+ ],
+ [
+  "Crumb / Roles",
+  4
+ ],
+ [
+  "Perms",
+  4
+ ],
+ [
+  "Members",
+  4
+ ],
+ [
+  "Tab: Permissions",
+  4
+ ],
+ [
+  "Grid",
+  4
+ ],
+ [
+  "inbox",
+  4
+ ],
+ [
+  "calendar",
+  4
+ ],
+ [
+  "chart-bar",
+  4
+ ],
+ [
+  "Right",
+  4
+ ],
+ [
+  "Groups",
+  4
+ ],
+ [
+  "Row divider",
+  4
+ ],
+ [
+  "Status cell",
+  4
+ ],
+ [
+  "Plan cell",
+  4
+ ],
+ [
+  "Since cell",
+  4
+ ],
+ [
+  "Icon button / View",
+  4
+ ],
+ [
+  "Icon button / Edit",
+  4
+ ],
+ [
+  "Icon button / Archive",
+  4
+ ],
+ [
+  "Activity item",
+  4
+ ],
+ [
+  "Button: Google",
+  4
+ ],
+ [
+  "chrome",
+  4
+ ],
+ [
+  "Preview",
+  4
+ ],
+ [
+  "Chrome",
+  4
+ ],
+ [
+  "Radio",
+  4
+ ],
+ [
+  "Dots",
+  4
+ ],
+ [
+  "Address",
+  4
+ ],
+ [
+  "d1",
+  4
+ ],
+ [
+  "d2",
+  4
+ ],
+ [
+  "d3",
+  4
+ ],
+ [
+  "Card 2",
+  4
+ ],
+ [
+  "mark",
+  4
+ ],
+ [
+  "h",
+  4
+ ],
+ [
+  "btn",
+  4
+ ],
+ [
+  "r3",
+  4
+ ],
+ [
+  "Pitch",
+  3
+ ],
+ [
+  "Links",
+  3
+ ],
+ [
+  "Requirement / At least 12 characters",
+  3
+ ],
+ [
+  "Requirement / Upper and lower case letters",
+  3
+ ],
+ [
+  "Requirement / A number and a symbol",
+  3
+ ],
+ [
+  "Requirement / Not one of your last 3 passwords",
+  3
+ ],
+ [
+  "mail-check",
+  3
+ ],
+ [
+  "Link row",
+  3
+ ],
+ [
+  "Alt",
+  3
+ ],
+ [
+  "Stepper",
+  3
+ ],
+ [
+  "Step / Email",
+  3
+ ],
+ [
+  "Step / Code",
+  3
+ ],
+ [
+  "Step / New password",
+  3
+ ],
+ [
+  "Field: Confirm new password",
+  3
+ ],
+ [
+  "Panel: Profile details",
+  3
+ ],
+ [
+  "Avatar block",
+  3
+ ],
+ [
+  "Row: Contact",
+  3
+ ],
+ [
+  "Panel: Security",
+  3
+ ],
+ [
+  "Row: Password",
+  3
+ ],
+ [
+  "Button: Change password",
+  3
+ ],
+ [
+  "Badge / Enabled",
+  3
+ ],
+ [
+  "Button: Manage",
+  3
+ ],
+ [
+  "Button: Manage sessions",
+  3
+ ],
+ [
+  "user-plus",
+  3
+ ],
+ [
+  "Rows",
+  3
+ ],
+ [
+  "Caret",
+  3
+ ],
+ [
+  "Notice",
+  3
+ ],
+ [
+  "Btns",
+  3
+ ],
+ [
+  "Crumb / Admin",
+  3
+ ],
+ [
+  "Show page / Role",
+  3
+ ],
+ [
+  "Group: Members",
+  3
+ ],
+ [
+  "Perm / Members View",
+  3
+ ],
+ [
+  "Perm / Members Invite",
+  3
+ ],
+ [
+  "Perm / Members Archive",
+  3
+ ],
+ [
+  "Perm / Members Reset password",
+  3
+ ],
+ [
+  "Group: Roles",
+  3
+ ],
+ [
+  "Perm / Roles View",
+  3
+ ],
+ [
+  "Perm / Roles Create",
+  3
+ ],
+ [
+  "Perm / Roles Edit",
+  3
+ ],
+ [
+  "Perm / Roles Delete",
+  3
+ ],
+ [
+  "Perm / Roles Assign",
+  3
+ ],
+ [
+  "Group: Billing",
+  3
+ ],
+ [
+  "Perm / Billing View",
+  3
+ ],
+ [
+  "Perm / Billing Manage",
+  3
+ ],
+ [
+  "Group: Security",
+  3
+ ],
+ [
+  "Perm / Security Require MFA",
+  3
+ ],
+ [
+  "Perm / Security Revoke sessions",
+  3
+ ],
+ [
+  "Group: Activity Log",
+  3
+ ],
+ [
+  "Perm / Activity Log View",
+  3
+ ],
+ [
+  "Perm / Activity Log Export",
+  3
+ ],
+ [
+  "List",
+  3
+ ],
+ [
+  ".Component Page Header",
+  3
+ ],
+ [
+  "Component",
+  3
+ ],
+ [
+  "Group: Platform",
+  3
+ ],
+ [
+  "Nav item: Inbox",
+  3
+ ],
+ [
+  "Nav item: Projects",
+  3
+ ],
+ [
+  "Nav item: Calendar",
+  3
+ ],
+ [
+  "Nav item: Team",
+  3
+ ],
+ [
+  "Group: Insights",
+  3
+ ],
+ [
+  "Nav item: Analytics",
+  3
+ ],
+ [
+  "Nav item: Reports",
+  3
+ ],
+ [
+  "Group: Settings",
+  3
+ ],
+ [
+  "Nav item: Preferences",
+  3
+ ],
+ [
+  "Button: Import",
+  3
+ ],
+ [
+  "Stats",
+  3
+ ],
+ [
+  "Row: Owen Park",
+  3
+ ],
+ [
+  "Row: Mia Silva",
+  3
+ ],
+ [
+  "Row: Ravi Shah",
+  3
+ ],
+ [
+  "Button: Create",
+  3
+ ],
+ [
+  "Controls",
+  3
+ ],
+ [
+  "Field: Email",
+  3
+ ],
+ [
+  "Title row",
+  3
+ ],
+ [
+  "Button: SSO",
+  3
+ ],
+ [
+  "building-2",
+  3
+ ],
+ [
+  "Backdrop",
+  3
+ ],
+ [
+  "Social row",
+  3
+ ],
+ [
+  "Col A",
+  3
+ ],
+ [
+  "Col B",
+  3
+ ],
+ [
+  "Features",
+  2
+ ],
+ [
+  "Button: Verify code",
+  2
+ ],
+ [
+  "Button: Reset password and sign in",
+  2
+ ],
+ [
+  "settings-2",
+  2
+ ],
+ [
+  "Button: Edit profile",
+  2
+ ],
+ [
+  "Button: Invite a member",
+  2
+ ],
+ [
+  "Tab: Admins",
+  2
+ ],
+ [
+  "Tab: Activity Logs",
+  2
+ ],
+ [
+  "Status: Invited",
+  2
+ ],
+ [
+  "Status: Suspended",
+  2
+ ],
+ [
+  "arrow-up-down",
+  2
+ ],
+ [
+  "Table head",
+  2
+ ],
+ [
+  "Col: ROLE",
+  2
+ ],
+ [
+  "Col: STATUS",
+  2
+ ],
+ [
+  "Col: ACTIONS",
+  2
+ ],
+ [
+  "Badge / Owner",
+  2
+ ],
+ [
+  "Badge / Support",
+  2
+ ],
+ [
+  "Badge / Viewer",
+  2
+ ],
+ [
+  "Badge / Suspended",
+  2
+ ],
+ [
+  "Pages",
+  2
+ ],
+ [
+  "Button: Previous",
+  2
+ ],
+ [
+  "chevron-left",
+  2
+ ],
+ [
+  "Button: Next",
+  2
+ ],
+ [
+  "Stage",
+  2
+ ],
+ [
+  "Field: Role",
+  2
+ ],
+ [
+  "Card grid",
+  2
+ ],
+ [
+  "Card: June Lee",
+  2
+ ],
+ [
+  "Card: Priya Nair",
+  2
+ ],
+ [
+  "Button: Create role",
+  2
+ ],
+ [
+  "Callout",
+  2
+ ],
+ [
+  "crown",
+  2
+ ],
+ [
+  "Badge / Custom role",
+  2
+ ],
+ [
+  "Tab: Members",
+  2
+ ],
+ [
+  "Members panel",
+  2
+ ],
+ [
+  "Member / June Lee",
+  2
+ ],
+ [
+  "Badge / MFA on",
+  2
+ ],
+ [
+  "Member / Maya Rahman",
+  2
+ ],
+ [
+  "Member / Tomas Silva",
+  2
+ ],
+ [
+  "Crumb / Permissions",
+  2
+ ],
+ [
+  "Tab: Matrix view",
+  2
+ ],
+ [
+  "table",
+  2
+ ],
+ [
+  "Module / Members",
+  2
+ ],
+ [
+  "Row: Members View",
+  2
+ ],
+ [
+  "Row: Members Invite",
+  2
+ ],
+ [
+  "Row: Members Archive",
+  2
+ ],
+ [
+  "Row: Members Reset password",
+  2
+ ],
+ [
+  "Module / Roles",
+  2
+ ],
+ [
+  "Row: Roles View",
+  2
+ ],
+ [
+  "Row: Roles Create",
+  2
+ ],
+ [
+  "Row: Roles Edit",
+  2
+ ],
+ [
+  "Row: Roles Delete",
+  2
+ ],
+ [
+  "Row: Roles Assign",
+  2
+ ],
+ [
+  "Module / Billing",
+  2
+ ],
+ [
+  "Row: Billing View",
+  2
+ ],
+ [
+  "Row: Billing Manage",
+  2
+ ],
+ [
+  "Module / Security",
+  2
+ ],
+ [
+  "Row: Security Require MFA",
+  2
+ ],
+ [
+  "Row: Security Revoke sessions",
+  2
+ ],
+ [
+  "Module / Activity Log",
+  2
+ ],
+ [
+  "Row: Activity Log View",
+  2
+ ],
+ [
+  "Row: Activity Log Export",
+  2
+ ],
+ [
+  "Components",
+  2
+ ],
+ [
+  "Label",
+  2
+ ],
+ [
+  "Docs Button",
+  2
+ ],
+ [
+  "life-buoy",
+  2
+ ],
+ [
+  "Sub item",
+  2
+ ],
+ [
+  "Icon button",
+  2
+ ],
+ [
+  "Icon button / help",
+  2
+ ],
+ [
+  "circle-help",
+  2
+ ],
+ [
+  "Icon button / bell",
+  2
+ ],
+ [
+  "Button: Invite",
+  2
+ ],
+ [
+  "Stat / Total members",
+  2
+ ],
+ [
+  "Stat / Active now",
+  2
+ ],
+ [
+  "zap",
+  2
+ ],
+ [
+  "Stat / Pending invites",
+  2
+ ],
+ [
+  "Button: Export",
+  2
+ ],
+ [
+  "Tab: Customer",
+  2
+ ],
+ [
+  "Status: Pending",
+  2
+ ],
+ [
+  "Page / <path d=\"m15 18-6-6 6-6\"/>",
+  2
+ ],
+ [
+  "Page / 129",
+  2
+ ],
+ [
+  "Page / <path d=\"m9 18 6-6-6-6\"/>",
+  2
+ ],
+ [
+  "Record header",
+  2
+ ],
+ [
+  "Button: Edit",
+  2
+ ],
+ [
+  "Tabs / Detail",
+  2
+ ],
+ [
+  "Tab: Information",
+  2
+ ],
+ [
+  "Field: Company",
+  2
+ ],
+ [
+  "Field: Plan",
+  2
+ ],
+ [
+  "Field: Billing account",
+  2
+ ],
+ [
+  "Field: Customer ID",
+  2
+ ],
+ [
+  "Side column",
+  2
+ ],
+ [
+  "Chips",
+  2
+ ],
+ [
+  "Page / arrow",
+  2
+ ],
+ [
+  "Profile / Account settings",
+  2
+ ],
+ [
+  "Score",
+  2
+ ],
+ [
+  "Row: Multi-factor authentication",
+  2
+ ],
+ [
+  "Row: Session manager",
+  2
+ ],
+ [
+  "Button: Save changes",
+  2
+ ],
+ [
+  "Button: Done",
+  2
+ ],
+ [
+  "Quote",
+  2
+ ],
+ [
+  "Check / Keep me signed in",
+  2
+ ],
+ [
+  "sparkles",
+  2
+ ],
+ [
+  "Aside panel",
+  2
+ ],
+ [
+  "Permissions panel",
+  2
+ ],
+ [
+  "Head actions",
+  2
+ ],
+ [
+  "Field: Role name",
+  2
+ ],
+ [
+  "Starter Kit",
+  1
+ ],
+ [
+  "Auth screens",
+  1
+ ],
+ [
+  "Auth / 01 Login — split",
+  1
+ ],
+ [
+  "Login / Split",
+  1
+ ],
+ [
+  "Checkbox row",
+  1
+ ],
+ [
+  "Auth / 06 Accept invite — set password",
+  1
+ ],
+ [
+  "Accept invite / Set password",
+  1
+ ],
+ [
+  "Welcome",
+  1
+ ],
+ [
+  "Invited by",
+  1
+ ],
+ [
+  "Invitee",
+  1
+ ],
+ [
+  "Field: Confirm password",
+  1
+ ],
+ [
+  "Button: Create account",
+  1
+ ],
+ [
+  "Auth / 02 Login — MFA code",
+  1
+ ],
+ [
+  "Login / MFA",
+  1
+ ],
+ [
+  "Button: Verify and continue",
+  1
+ ],
+ [
+  "Auth / 03 Forgot password — send email",
+  1
+ ],
+ [
+  "Forgot / Send email",
+  1
+ ],
+ [
+  "Button: Send verification code",
+  1
+ ],
+ [
+  "Auth / 04 Forgot password — verify code",
+  1
+ ],
+ [
+  "Forgot / Verify code",
+  1
+ ],
+ [
+  "Button: Change email address",
+  1
+ ],
+ [
+  "Auth / 05 Forgot password — reset",
+  1
+ ],
+ [
+  "Forgot / Reset password",
+  1
+ ],
+ [
+  "Group: Console",
+  1
+ ],
+ [
+  "Console / 01 Profile",
+  1
+ ],
+ [
+  "Console",
+  1
+ ],
+ [
+  "Nav: Activity log",
+  1
+ ],
+ [
+  "Nav: Settings",
+  1
+ ],
+ [
+  "Badge / Strong",
+  1
+ ],
+ [
+  "Row: Two-factor authentication",
+  1
+ ],
+ [
+  "Row: Active sessions",
+  1
+ ],
+ [
+  "Console / 03 Admins index",
+  1
+ ],
+ [
+  "Index page / Admins",
+  1
+ ],
+ [
+  "Col: MEMBER",
+  1
+ ],
+ [
+  "Col: MFA",
+  1
+ ],
+ [
+  "Col: LAST ACTIVE",
+  1
+ ],
+ [
+  "Row: Maya Rahman",
+  1
+ ],
+ [
+  "Row: Tomas Silva",
+  1
+ ],
+ [
+  "Row: Priya Nair",
+  1
+ ],
+ [
+  "Row: Kai Osei",
+  1
+ ],
+ [
+  "Sample: Invite modal",
+  1
+ ],
+ [
+  "Modal: Invite a member",
+  1
+ ],
+ [
+  "phone",
+  1
+ ],
+ [
+  "Select",
+  1
+ ],
+ [
+  "Button: Send invite",
+  1
+ ],
+ [
+  "send",
+  1
+ ],
+ [
+  "Console / 04 Admins index — grid",
+  1
+ ],
+ [
+  "Index page / Admins grid",
+  1
+ ],
+ [
+  "Card: Maya Rahman",
+  1
+ ],
+ [
+  "Card: Tomas Silva",
+  1
+ ],
+ [
+  "Card: Kai Osei",
+  1
+ ],
+ [
+  "Card: Ada Duarte",
+  1
+ ],
+ [
+  "Group: Access control",
+  1
+ ],
+ [
+  "Console / 05 Roles index",
+  1
+ ],
+ [
+  "Index page / Roles",
+  1
+ ],
+ [
+  "Tab: Roles",
+  1
+ ],
+ [
+  "Col: DESCRIPTION",
+  1
+ ],
+ [
+  "Col: PERMISSIONS",
+  1
+ ],
+ [
+  "Col: MEMBERS",
+  1
+ ],
+ [
+  "Row: Super Admin",
+  1
+ ],
+ [
+  "Badge / Built-in",
+  1
+ ],
+ [
+  "Row: Admin",
+  1
+ ],
+ [
+  "Row: Support",
+  1
+ ],
+ [
+  "Row: Viewer",
+  1
+ ],
+ [
+  "Console / 06 Role — show",
+  1
+ ],
+ [
+  "Role / Show",
+  1
+ ],
+ [
+  "Button: Edit role",
+  1
+ ],
+ [
+  "Badge / MFA off",
+  1
+ ],
+ [
+  "Hint",
+  1
+ ],
+ [
+  "Perms panel",
+  1
+ ],
+ [
+  "Badge / View only",
+  1
+ ],
+ [
+  "Console / 09 Permissions",
+  1
+ ],
+ [
+  "Permissions",
+  1
+ ],
+ [
+  "Index page / Permissions",
+  1
+ ],
+ [
+  "Button: Export list",
+  1
+ ],
+ [
+  "Module chips",
+  1
+ ],
+ [
+  "Chip / All 15",
+  1
+ ],
+ [
+  "Chip / Members 4",
+  1
+ ],
+ [
+  "Chip / Roles 5",
+  1
+ ],
+ [
+  "Chip / Billing 2",
+  1
+ ],
+ [
+  "Chip / Security 2",
+  1
+ ],
+ [
+  "Chip / Activity 2",
+  1
+ ],
+ [
+  "Role dot / Support",
+  1
+ ],
+ [
+  "More",
+  1
+ ],
+ [
+  "Console / 10 Permission matrix",
+  1
+ ],
+ [
+  "Permission matrix",
+  1
+ ],
+ [
+  "Crumb / Matrix",
+  1
+ ],
+ [
+  "Index page / Permission matrix",
+  1
+ ],
+ [
+  "Button: Export matrix",
+  1
+ ],
+ [
+  "Matrix",
+  1
+ ],
+ [
+  "Col: PERMISSION",
+  1
+ ],
+ [
+  "Col: Super Admin",
+  1
+ ],
+ [
+  "Col: Admin",
+  1
+ ],
+ [
+  "Col: Support",
+  1
+ ],
+ [
+  "Col: Viewer",
+  1
+ ],
+ [
+  "Internal Components Factory (DO NOT REMOVE/EDIT)",
+  1
+ ],
+ [
+  "❖ .Slot Default Placeholder — Obra Autodocs",
+  1
+ ],
+ [
+  "Documentation",
+  1
+ ],
+ [
+  ".Slot Default Placeholder",
+  1
+ ],
+ [
+  "Aspect=Rectangular",
+  1
+ ],
+ [
+  "Aspect=Square",
+  1
+ ],
+ [
+  ".Component Page Footer",
+  1
+ ],
+ [
+  "Boilerplates",
+  1
+ ],
+ [
+  "Spinner",
+  1
+ ],
+ [
+  "Left icon",
+  1
+ ],
+ [
+  "Right icon",
+  1
+ ],
+ [
+  ".App Sidebar",
+  1
+ ],
+ [
+  "Sample: Expanded",
+  1
+ ],
+ [
+  "Sidebar: Expanded",
+  1
+ ],
+ [
+  "Nav item: Billing",
+  1
+ ],
+ [
+  "Nav item: Support",
+  1
+ ],
+ [
+  "Sample: Rail",
+  1
+ ],
+ [
+  "Sidebar: Collapsed rail",
+  1
+ ],
+ [
+  "Nav item: inbox",
+  1
+ ],
+ [
+  "Nav item: folder",
+  1
+ ],
+ [
+  "Nav item: calendar",
+  1
+ ],
+ [
+  "Nav item: users",
+  1
+ ],
+ [
+  "Nav item: chart-bar",
+  1
+ ],
+ [
+  "Nav item: settings",
+  1
+ ],
+ [
+  "Nav item: support",
+  1
+ ],
+ [
+  "Sample: States",
+  1
+ ],
+ [
+  "Sidebar: Nav item states",
+  1
+ ],
+ [
+  "Default",
+  1
+ ],
+ [
+  "Hover",
+  1
+ ],
+ [
+  "Collapsible",
+  1
+ ],
+ [
+  "Trigger",
+  1
+ ],
+ [
+  "layers",
+  1
+ ],
+ [
+  "Sub items",
+  1
+ ],
+ [
+  ".App Top Bar",
+  1
+ ],
+ [
+  "Sample: App header",
+  1
+ ],
+ [
+  "Top bar: App header",
+  1
+ ],
+ [
+  "house",
+  1
+ ],
+ [
+  "Icon button / notifications",
+  1
+ ],
+ [
+  "Sample: Page header",
+  1
+ ],
+ [
+  "Top bar: Page header with tabs",
+  1
+ ],
+ [
+  "Row: Title",
+  1
+ ],
+ [
+  "Button: Invite people",
+  1
+ ],
+ [
+  "Row: Tabs",
+  1
+ ],
+ [
+  "Tabs",
+  1
+ ],
+ [
+  "Tab: All members",
+  1
+ ],
+ [
+  "Tab: Active",
+  1
+ ],
+ [
+  "Tab: Pending",
+  1
+ ],
+ [
+  "Tab: Archived",
+  1
+ ],
+ [
+  "Sample: Minimal",
+  1
+ ],
+ [
+  "Top bar: Minimal",
+  1
+ ],
+ [
+  "Nav links",
+  1
+ ],
+ [
+  "Link / Product",
+  1
+ ],
+ [
+  "Link / Docs",
+  1
+ ],
+ [
+  "Link / Pricing",
+  1
+ ],
+ [
+  "Link / Changelog",
+  1
+ ],
+ [
+  "Button: Get started",
+  1
+ ],
+ [
+  ".App Shell",
+  1
+ ],
+ [
+  "Sample: Classic",
+  1
+ ],
+ [
+  "Shell / Sidebar + top bar (classic)",
+  1
+ ],
+ [
+  "Sample: Inset",
+  1
+ ],
+ [
+  "Shell / Header over sidebar (inset)",
+  1
+ ],
+ [
+  "Top bar: global",
+  1
+ ],
+ [
+  ".Index Page",
+  1
+ ],
+ [
+  "Sample: Index",
+  1
+ ],
+ [
+  "Index page / Customer tab",
+  1
+ ],
+ [
+  "Col: Status",
+  1
+ ],
+ [
+  "Col: Plan",
+  1
+ ],
+ [
+  "Col: Since",
+  1
+ ],
+ [
+  "Col: Actions",
+  1
+ ],
+ [
+  "Sample: Grid",
+  1
+ ],
+ [
+  "Index page / Grid view",
+  1
+ ],
+ [
+  "Card: Owen Park",
+  1
+ ],
+ [
+  "Card: Mia Silva",
+  1
+ ],
+ [
+  "Card: Ravi Shah",
+  1
+ ],
+ [
+  "Card: Elena Cruz",
+  1
+ ],
+ [
+  "Card: Tom Becker",
+  1
+ ],
+ [
+  "Card: Aiko Tanaka",
+  1
+ ],
+ [
+  "Card: Luis Moreno",
+  1
+ ],
+ [
+  "Card: Nora Haddad",
+  1
+ ],
+ [
+  "Card: Sam Okafor",
+  1
+ ],
+ [
+  "Card: Diego Ramos",
+  1
+ ],
+ [
+  "Card: Hana Kim",
+  1
+ ],
+ [
+  "Card: Ben Carter",
+  1
+ ],
+ [
+  "Card: Zoe Laurent",
+  1
+ ],
+ [
+  "Sample: Filters",
+  1
+ ],
+ [
+  "Modal: Filters & sort",
+  1
+ ],
+ [
+  "Section: Status",
+  1
+ ],
+ [
+  "Filter / Active",
+  1
+ ],
+ [
+  "Filter / Pending",
+  1
+ ],
+ [
+  "Filter / Archived",
+  1
+ ],
+ [
+  "Button: Apply",
+  1
+ ],
+ [
+  "Sample: Sort",
+  1
+ ],
+ [
+  "Menu: Sort",
+  1
+ ],
+ [
+  "Item: Newest first",
+  1
+ ],
+ [
+  "Item: Oldest first",
+  1
+ ],
+ [
+  "Item: Name A–Z",
+  1
+ ],
+ [
+  "Item: Name Z–A",
+  1
+ ],
+ [
+  "Item: Plan",
+  1
+ ],
+ [
+  "Item: Last active",
+  1
+ ],
+ [
+  ".Detail Page",
+  1
+ ],
+ [
+  "Sample: Show",
+  1
+ ],
+ [
+  "Show page / Record detail",
+  1
+ ],
+ [
+  "Stat / Total spend",
+  1
+ ],
+ [
+  "Stat / Projects",
+  1
+ ],
+ [
+  "Stat / Seats",
+  1
+ ],
+ [
+  "Stat / Last active",
+  1
+ ],
+ [
+  "Left column",
+  1
+ ],
+ [
+  "Panel: Details",
+  1
+ ],
+ [
+  "Field: Full name",
+  1
+ ],
+ [
+  "Panel: Projects",
+  1
+ ],
+ [
+  "Link",
+  1
+ ],
+ [
+  "Col: PROJECT",
+  1
+ ],
+ [
+  "Col: OPENED",
+  1
+ ],
+ [
+  "Row: Website redesign",
+  1
+ ],
+ [
+  "Row: Billing migration",
+  1
+ ],
+ [
+  "Row: SSO rollout",
+  1
+ ],
+ [
+  "Panel: Activity",
+  1
+ ],
+ [
+  "Feed",
+  1
+ ],
+ [
+  "Panel: Notes",
+  1
+ ],
+ [
+  "Sample: Activity Log",
+  1
+ ],
+ [
+  "Show page / Activity Log",
+  1
+ ],
+ [
+  "Activity toolbar",
+  1
+ ],
+ [
+  "Chip / All",
+  1
+ ],
+ [
+  "Chip / Billing",
+  1
+ ],
+ [
+  "Chip / Access",
+  1
+ ],
+ [
+  "Chip / Settings",
+  1
+ ],
+ [
+  "Panel: Activity log",
+  1
+ ],
+ [
+  "Col: WHEN",
+  1
+ ],
+ [
+  "Col: ACTOR",
+  1
+ ],
+ [
+  "Col: EVENT",
+  1
+ ],
+ [
+  "Col: REFERENCE",
+  1
+ ],
+ [
+  "Row: Jun 18, 09:41",
+  1
+ ],
+ [
+  "Row: Jun 17, 16:02",
+  1
+ ],
+ [
+  "Row: Jun 14, 11:20",
+  1
+ ],
+ [
+  "Row: Jun 12, 08:55",
+  1
+ ],
+ [
+  "Row: Jun 11, 14:31",
+  1
+ ],
+ [
+  "Row: Jun 09, 10:12",
+  1
+ ],
+ [
+  "Row: Jun 05, 17:48",
+  1
+ ],
+ [
+  "Row: Jun 02, 09:03",
+  1
+ ],
+ [
+  "Row: May 29, 13:15",
+  1
+ ],
+ [
+  "Row: May 27, 10:02",
+  1
+ ],
+ [
+  "Row: May 24, 18:44",
+  1
+ ],
+ [
+  "Page / 43",
+  1
+ ],
+ [
+  "Sample: Create",
+  1
+ ],
+ [
+  "Form page / Create customer",
+  1
+ ],
+ [
+  "Form header",
+  1
+ ],
+ [
+  "Back link",
+  1
+ ],
+ [
+  "Form card",
+  1
+ ],
+ [
+  "Section: Customer details",
+  1
+ ],
+ [
+  "Section: Plan & billing",
+  1
+ ],
+ [
+  "Field: Seats",
+  1
+ ],
+ [
+  "Section: Status & notes",
+  1
+ ],
+ [
+  "Field: Notes",
+  1
+ ],
+ [
+  "Textarea",
+  1
+ ],
+ [
+  "Form footer",
+  1
+ ],
+ [
+  "Button: Save draft",
+  1
+ ],
+ [
+  "Sample: Delete",
+  1
+ ],
+ [
+  "Modal: Delete customer",
+  1
+ ],
+ [
+  "Confirm field",
+  1
+ ],
+ [
+  "Button: Delete",
+  1
+ ],
+ [
+  ".Profile Page",
+  1
+ ],
+ [
+  "Sample: Profile (view)",
+  1
+ ],
+ [
+  "Row: Meta",
+  1
+ ],
+ [
+  "Field: Member since",
+  1
+ ],
+ [
+  "Field: Status",
+  1
+ ],
+ [
+  "Badge / Email verified",
+  1
+ ],
+ [
+  "Account popover",
+  1
+ ],
+ [
+  "Account head",
+  1
+ ],
+ [
+  "Item: Profile",
+  1
+ ],
+ [
+  "user",
+  1
+ ],
+ [
+  "Item: Preferences",
+  1
+ ],
+ [
+  "palette",
+  1
+ ],
+ [
+  "Item: Log out",
+  1
+ ],
+ [
+  "Sample: Profile (edit)",
+  1
+ ],
+ [
+  "Badge / Verified email",
+  1
+ ],
+ [
+  "Button: Upload",
+  1
+ ],
+ [
+  "upload",
+  1
+ ],
+ [
+  "Button: Remove photo",
+  1
+ ],
+ [
+  "Sample: Change password + security modals",
+  1
+ ],
+ [
+  "Sample: Change password",
+  1
+ ],
+ [
+  "Profile / Change password",
+  1
+ ],
+ [
+  "Panel: Change password",
+  1
+ ],
+ [
+  "Field: Current password",
+  1
+ ],
+ [
+  "Requirement / Be at least 12 characters long",
+  1
+ ],
+ [
+  "Requirement / Mix upper and lower case letters",
+  1
+ ],
+ [
+  "Requirement / Include a number and a symbol",
+  1
+ ],
+ [
+  "Requirement / Not match your last 3 passwords",
+  1
+ ],
+ [
+  "Check",
+  1
+ ],
+ [
+  "Button: Update password",
+  1
+ ],
+ [
+  "Panel: Tips",
+  1
+ ],
+ [
+  "Sample: Security modals",
+  1
+ ],
+ [
+  "Row: MFA",
+  1
+ ],
+ [
+  "Tile: Set up MFA",
+  1
+ ],
+ [
+  "Modal: Set up MFA",
+  1
+ ],
+ [
+  "shield-plus",
+  1
+ ],
+ [
+  "QR",
+  1
+ ],
+ [
+  "Step 1",
+  1
+ ],
+ [
+  "Step 2",
+  1
+ ],
+ [
+  "Key",
+  1
+ ],
+ [
+  "Verify",
+  1
+ ],
+ [
+  "Button: Copy recovery codes",
+  1
+ ],
+ [
+  "Button: Verify and enable",
+  1
+ ],
+ [
+  "Tile: MFA active",
+  1
+ ],
+ [
+  "Modal: MFA active",
+  1
+ ],
+ [
+  "Status strip",
+  1
+ ],
+ [
+  "Method",
+  1
+ ],
+ [
+  "Button: Remove",
+  1
+ ],
+ [
+  "Button: Download",
+  1
+ ],
+ [
+  "Codes",
+  1
+ ],
+ [
+  "Button: Regenerate codes",
+  1
+ ],
+ [
+  "Button: Disable MFA",
+  1
+ ],
+ [
+  "Tile: Session manager",
+  1
+ ],
+ [
+  "Modal: Session manager",
+  1
+ ],
+ [
+  "Section label",
+  1
+ ],
+ [
+  "Session / macOS · Chrome 125",
+  1
+ ],
+ [
+  "laptop",
+  1
+ ],
+ [
+  "Session / iOS · Safari · iPhone 15",
+  1
+ ],
+ [
+  "Button: Revoke iOS · Safari · iPhone 15",
+  1
+ ],
+ [
+  "Session / iPadOS · Safari · iPad Air",
+  1
+ ],
+ [
+  "tablet",
+  1
+ ],
+ [
+  "Button: Revoke iPadOS · Safari · iPad Air",
+  1
+ ],
+ [
+  "Session / Windows · Firefox 126",
+  1
+ ],
+ [
+  "monitor",
+  1
+ ],
+ [
+  "Button: Revoke Windows · Firefox 126",
+  1
+ ],
+ [
+  "Button: Sign out all other sessions",
+  1
+ ],
+ [
+  "Button: Close",
+  1
+ ],
+ [
+  ".Auth Page",
+  1
+ ],
+ [
+  "Group: Login",
+  1
+ ],
+ [
+  "Tile: login split",
+  1
+ ],
+ [
+  "Auth / Login · split brand",
+  1
+ ],
+ [
+  "Author",
+  1
+ ],
+ [
+  "Social",
+  1
+ ],
+ [
+  "Tile: login centered",
+  1
+ ],
+ [
+  "Auth / Login · centered card",
+  1
+ ],
+ [
+  "Stack",
+  1
+ ],
+ [
+  "at-sign",
+  1
+ ],
+ [
+  "Check / Remember this device",
+  1
+ ],
+ [
+  "Button: GitHub",
+  1
+ ],
+ [
+  "github",
+  1
+ ],
+ [
+  "Tile: login dark",
+  1
+ ],
+ [
+  "Auth / Login · dark",
+  1
+ ],
+ [
+  "Check / Keep me signed in for 30 days",
+  1
+ ],
+ [
+  "Button: Continue",
+  1
+ ],
+ [
+  "Tile: login showcase",
+  1
+ ],
+ [
+  "Auth / Login · showcase",
+  1
+ ],
+ [
+  "Button: Microsoft",
+  1
+ ],
+ [
+  "Col C",
+  1
+ ],
+ [
+  "Visual panel",
+  1
+ ],
+ [
+  "Tiles",
+  1
+ ],
+ [
+  "Tile: Customers",
+  1
+ ],
+ [
+  "Tile: Projects",
+  1
+ ],
+ [
+  "Tile: Reports",
+  1
+ ],
+ [
+  "Tile: MRR",
+  1
+ ],
+ [
+  "trending-up",
+  1
+ ],
+ [
+  "Group: Forgot password",
+  1
+ ],
+ [
+  "Tile: forgot send",
+  1
+ ],
+ [
+  "Auth / Forgot password · send email",
+  1
+ ],
+ [
+  "Button: Send reset code",
+  1
+ ],
+ [
+  "Tile: forgot otp",
+  1
+ ],
+ [
+  "Auth / Forgot password · verify code",
+  1
+ ],
+ [
+  "Button: Use SMS instead",
+  1
+ ],
+ [
+  "Button: Change email",
+  1
+ ],
+ [
+  "Tile: forgot reset",
+  1
+ ],
+ [
+  "Auth / Forgot password · set new password",
+  1
+ ],
+ [
+  "Step chip / Email",
+  1
+ ],
+ [
+  "Step chip / Code",
+  1
+ ],
+ [
+  "Step chip / New password",
+  1
+ ],
+ [
+  "Checklist",
+  1
+ ],
+ [
+  "fingerprint",
+  1
+ ],
+ [
+  "Console / 02 Preferences",
+  1
+ ],
+ [
+  "Console / 07 Role — edit",
+  1
+ ],
+ [
+  "Console / 08 Role — create",
+  1
+ ],
+ [
+  "Console / Preferences",
+  1
+ ],
+ [
+  "Role / Edit",
+  1
+ ],
+ [
+  "Role / Create",
+  1
+ ],
+ [
+  "Preferences page",
+  1
+ ],
+ [
+  "Panel: Theme",
+  1
+ ],
+ [
+  "Panel: Accent",
+  1
+ ],
+ [
+  "Panel: Tokens",
+  1
+ ],
+ [
+  "Crumb / Workspace",
+  1
+ ],
+ [
+  "Crumb / Preferences",
+  1
+ ],
+ [
+  "Themes",
+  1
+ ],
+ [
+  "Swatches",
+  1
+ ],
+ [
+  "swatch-book",
+  1
+ ],
+ [
+  "Tab: Details",
+  1
+ ],
+ [
+  "Summary panel",
+  1
+ ],
+ [
+  "Theme / Light",
+  1
+ ],
+ [
+  "Button: Save",
+  1
+ ],
+ [
+  "Accent / Neutral",
+  1
+ ],
+ [
+  "Accent / Blue",
+  1
+ ],
+ [
+  "Accent / Violet",
+  1
+ ],
+ [
+  "Accent / Emerald",
+  1
+ ],
+ [
+  "Accent / Rose",
+  1
+ ],
+ [
+  "Accent / Amber",
+  1
+ ],
+ [
+  "Theme / Dark",
+  1
+ ],
+ [
+  "Theme / Slate",
+  1
+ ],
+ [
+  "Theme / Zinc",
+  1
+ ],
+ [
+  "Danger zone",
+  1
+ ],
+ [
+  "Members empty",
+  1
+ ],
+ [
+  "Button: Assign",
+  1
+ ],
+ [
+  "Read only note",
+  1
+ ],
+ [
+  "Button: Delete role",
+  1
+ ],
+ [
+  "Row: Permissions",
+  1
+ ],
+ [
+  "Row: Modules",
+  1
+ ],
+ [
+  "Row: Members",
+  1
+ ],
+ [
+  "Badge / Editing",
+  1
+ ],
+ [
+  "Badge / 0",
+  1
+ ],
+ [
+  "Link / Clear all",
+  1
+ ],
+ [
+  "Badge / New role",
+  1
+ ],
+ [
+  "Badge / New",
+  1
+ ],
+ [
+  "Link / Select all",
+  1
+ ]
+]

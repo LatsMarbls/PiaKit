@@ -1,0 +1,766 @@
+
+######## FRAME "Index page / Customer tab" 1280x720
+[FRAME] 1280x720 "Index page / Customer tab" r12 layout=H gap= pad=/
+  [FRAME] 224x720 "Sidebar" layout=V gap= pad=/
+    [FRAME] 224x48 "Header" layout=H gap=7 pad=10/10
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap= pad=/
+        [FRAME] 13x13 "box"
+      [FRAME] 154x28 "Brand text" layout=V gap=1 pad=/
+        [TEXT] 58x15 "Name" "Acme Inc."
+        [TEXT] 49x12 "Plan" "Enterprise"
+      [FRAME] 12x12 "chevrons-up-down"
+    [FRAME] 224x36 "Search wrapper" layout=V gap= pad=10/
+      [FRAME] 204x28 "Search" r7 layout=H gap=7 pad=7/
+        [FRAME] 13x13 "search"
+        [TEXT] 170x15 "Text" "Search"
+    [FRAME] 224x589 "Nav" layout=V gap=2 pad=10/
+      [FRAME] 69x21 "Group label" layout=V gap= pad=7/6
+        [TEXT] 55x12 "Text" "Workspace"
+      [FRAME] 204x28 "Nav / Customers" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "users"
+        [TEXT] 169x15 "Text" "Customers"
+      [FRAME] 204x28 "Nav / Projects" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "folder"
+        [TEXT] 169x15 "Text" "Projects"
+      [FRAME] 204x28 "Nav / Activity Log" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "clock"
+        [TEXT] 169x15 "Text" "Activity Log"
+      [FRAME] 204x28 "Nav / Reports" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "file-text"
+        [TEXT] 169x15 "Text" "Reports"
+      [FRAME] 54x23 "Group label" layout=V gap= pad=7/8
+        [TEXT] 40x12 "Text" "Settings"
+      [FRAME] 204x28 "Nav / Preferences" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "settings"
+        [TEXT] 169x15 "Text" "Preferences"
+    [FRAME] 224x47 "Footer" layout=V gap= pad=/
+      [FRAME] 224x1 "Divider"
+      [FRAME] 224x46 "Account" layout=H gap=7 pad=10/10
+        [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+          [TEXT] 11x11 "Initials" "JL"
+        [TEXT] 152x13 "Name" "June Lee"
+        [FRAME] 12x12 "ellipsis-vertical"
+  [FRAME] 1056x720 "Main" layout=V gap= pad=/
+    [FRAME] 1056x52 "Top bar" layout=H gap=10 pad=18/
+      [FRAME] 15x15 "panel-left"
+      [FRAME] 1x16 "Divider"
+      [FRAME] 139x13 "Breadcrumbs" layout=H gap=5 pad=/
+        [TEXT] 59x13 "Text" "Workspace"
+        [FRAME] 12x12 "chevron-right"
+        [TEXT] 58x13 "Text" "Customers"
+      [FRAME] 604x1 "Spacer"
+      [FRAME] 160x28 "Search field" r7 layout=H gap=7 pad=7/
+        [FRAME] 13x13 "search"
+        [TEXT] 103x13 "Text" "Search"
+        [TEXT] 16x11 "Text" "⌘K"
+      [FRAME] 15x15 "bell"
+      [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+        [TEXT] 11x11 "Initials" "JL"
+    [FRAME] 1056x668 "Content" layout=V gap=14 pad=20/20
+      [FRAME] 1016x36 "Page header" layout=H gap=12 pad=/
+        [FRAME] 722x36 "Heading" layout=V gap=2 pad=/
+          [TEXT] 88x21 "Title" "Customers"
+          [TEXT] 487x13 "Subtitle" "Customer records with plan, status and last activity — search, filter and sort across every tab."
+        [FRAME] 282x30 "Actions" layout=H gap=7 pad=/
+          [FRAME] 70x28 "Button / Import" r7 layout=H gap=5 pad=9/
+            [FRAME] 12x12 "Frame"
+            [TEXT] 35x13 "Text" "Import"
+          [FRAME] 70x28 "Button / Export" r7 layout=H gap=5 pad=9/
+            [FRAME] 12x12 "download"
+            [TEXT] 35x13 "Text" "Export"
+          [FRAME] 128x30 "Button / Create" r7 layout=H gap=6 pad=11/
+            [FRAME] 12x12 "plus"
+            [TEXT] 88x13 "Text" "Create customer"
+      [FRAME] 1016x30 "Tabs / Main" layout=H gap=20 pad=/
+        [FRAME] 57x30 "Tab / Customer" layout=V gap=9 pad=/4
+          [FRAME] 57x15 "Label row" layout=H gap=5 pad=/
+            [TEXT] 57x15 "Text" "Customer"
+          [FRAME] 57x2 "Indicator" r2
+        [FRAME] 68x30 "Tab / Activity Log" layout=V gap=9 pad=/4
+          [FRAME] 68x15 "Label row" layout=H gap=5 pad=/
+            [TEXT] 68x15 "Text" "Activity Log"
+          [FRAME] 68x2 "Indicator" r2
+      [FRAME] 1016x28 "Status row" layout=H gap=8 pad=/
+        [FRAME] 312x28 "Status tabs" r8 layout=H gap=2 pad=2/2
+          [FRAME] 63x24 "Status / All" r6 layout=H gap=5 pad=9/
+            [TEXT] 14x13 "Text" "All"
+            [TEXT] 26x12 "Text" "1,284"
+          [FRAME] 79x24 "Status / Active" r6 layout=H gap=5 pad=9/
+            [TEXT] 33x13 "Text" "Active"
+            [TEXT] 23x12 "Text" "1,102"
+          [FRAME] 83x24 "Status / Pending" r6 layout=H gap=5 pad=9/
+            [TEXT] 43x13 "Text" "Pending"
+            [TEXT] 17x12 "Text" "158"
+          [FRAME] 1x14 "Divider"
+          [FRAME] 74x24 "Status / Archive tab" r6 layout=H gap=5 pad=9/
+            [FRAME] 11x11 "archive"
+            [TEXT] 40x13 "Text" "Archive"
+        [FRAME] 696x1 "Spacer"
+      [FRAME] 1016x30 "Toolbar" layout=H gap=8 pad=/
+        [FRAME] 240x30 "Search field" r7 layout=H gap=7 pad=9/
+          [FRAME] 13x13 "search"
+          [TEXT] 202x13 "Text" "Search customers…"
+        [FRAME] 93x30 "Button / Filters" r7 layout=H gap=6 pad=10/
+          [FRAME] 12x12 "sliders-horizontal"
+          [TEXT] 33x13 "Text" "Filters"
+          [FRAME] 16x16 "Badge" r999 layout=V gap= pad=5/
+            [TEXT] 6x11 "Text" "2"
+        [FRAME] 135x29 "Sort split" r7 layout=H gap= pad=/
+          [FRAME] 106x29 "Sort / main" layout=H gap=6 pad=10/
+            [FRAME] 12x12 "Frame"
+            [TEXT] 68x13 "Text" "Sort: Newest"
+          [RECTANGLE] 1x28 "Divider"
+          [FRAME] 28x29 "Sort / chevron" layout=V gap= pad=/
+            [FRAME] 12x12 "Frame"
+        [FRAME] 460x1 "Spacer"
+        [FRAME] 56x28 "View toggle" r7 layout=H gap= pad=/
+          [FRAME] 28x28 "Segment" layout=V gap= pad=/
+            [FRAME] 12x12 "list"
+          [FRAME] 28x28 "Segment" layout=V gap= pad=/
+            [FRAME] 12x12 "layout-grid"
+      [FRAME] 1016x224 "Table" r10 layout=V gap= pad=/
+        [FRAME] 1016x28 "Head" layout=H gap=12 pad=14/7
+          [FRAME] 14x14 "Checkbox" r4 layout=V gap= pad=/
+          [TEXT] 556x12 "Col / Customer" "CUSTOMER"
+          [FRAME] 86x12 "Col / Status" layout=V gap= pad=/
+            [TEXT] 39x12 "Text" "STATUS"
+          [FRAME] 90x12 "Col / Plan" layout=V gap= pad=/
+            [TEXT] 27x12 "Text" "PLAN"
+          [FRAME] 96x12 "Col / Since" layout=V gap= pad=/
+            [TEXT] 90x12 "Text" "CUSTOMER SINCE"
+          [FRAME] 86x12 "Col / Actions" layout=V gap= pad=/
+            [TEXT] 45x12 "Text" "ACTIONS"
+        [FRAME] 1016x1 "Row divider"
+        [FRAME] 1016x48 "Row / June Lee" layout=H gap=12 pad=14/10
+          [FRAME] 14x14 "Checkbox" r4 layout=V gap= pad=/
+          [FRAME] 556x28 "Identity" layout=H gap=9 pad=/
+            [FRAME] 28x28 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 11x11 "Initials" "JL"
+            [FRAME] 79x26 "Text" layout=V gap=1 pad=/
+              [TEXT] 49x13 "Name" "June Lee"
+              [TEXT] 79x12 "Email" "june@acme.com"
+          [FRAME] 86x18 "Status cell" layout=V gap= pad=/
+            [FRAME] 45x18 "Status" r999 layout=V gap= pad=7/
+              [TEXT] 31x12 "Text" "Active"
+          [FRAME] 90x12 "Plan cell" layout=V gap= pad=/
+            [TEXT] 49x12 "Text" "Enterprise"
+          [FRAME] 96x12 "Since cell" layout=V gap= pad=/
+            [TEXT] 61x12 "Text" "Jan 12, 2024"
+          [FRAME] 86x26 "Actions" layout=H gap=4 pad=/
+            [FRAME] 26x26 "Icon button / View" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "eye"
+            [FRAME] 26x26 "Icon button / Edit" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "pencil"
+            [FRAME] 26x26 "Icon button / Archive" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "archive"
+        [FRAME] 1016x1 "Row divider"
+        [FRAME] 1016x48 "Row / Owen Park" layout=H gap=12 pad=14/10
+          [FRAME] 14x14 "Checkbox" r4 layout=V gap= pad=/
+          [FRAME] 556x28 "Identity" layout=H gap=9 pad=/
+            [FRAME] 28x28 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 13x11 "Initials" "OP"
+            [FRAME] 85x26 "Text" layout=V gap=1 pad=/
+              [TEXT] 58x13 "Name" "Owen Park"
+              [TEXT] 85x12 "Email" "owen@acme.com"
+          [FRAME] 86x18 "Status cell" layout=V gap= pad=/
+            [FRAME] 54x18 "Status" r999 layout=V gap= pad=7/
+              [TEXT] 40x12 "Text" "Pending"
+          [FRAME] 90x12 "Plan cell" layout=V gap= pad=/
+            [TEXT] 26x12 "Text" "Team"
+          [FRAME] 96x12 "Since cell" layout=V gap= pad=/
+            [TEXT] 64x12 "Text" "Feb 03, 2024"
+          [FRAME] 86x26 "Actions" layout=H gap=4 pad=/
+            [FRAME] 26x26 "Icon button / View" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "eye"
+            [FRAME] 26x26 "Icon button / Edit" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "pencil"
+            [FRAME] 26x26 "Icon button / Archive" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "archive"
+        [FRAME] 1016x1 "Row divider"
+        [FRAME] 1016x48 "Row / Mia Silva" layout=H gap=12 pad=14/10
+          [FRAME] 14x14 "Checkbox" r4 layout=V gap= pad=/
+          [FRAME] 556x28 "Identity" layout=H gap=9 pad=/
+            [FRAME] 28x28 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 15x11 "Initials" "MS"
+            [FRAME] 76x26 "Text" layout=V gap=1 pad=/
+              [TEXT] 48x13 "Name" "Mia Silva"
+              [TEXT] 76x12 "Email" "mia@acme.com"
+          [FRAME] 86x18 "Status cell" layout=V gap= pad=/
+            [FRAME] 45x18 "Status" r999 layout=V gap= pad=7/
+              [TEXT] 31x12 "Text" "Active"
+          [FRAME] 90x12 "Plan cell" layout=V gap= pad=/
+            [TEXT] 16x12 "Text" "Pro"
+          [FRAME] 96x12 "Since cell" layout=V gap= pad=/
+            [TEXT] 62x12 "Text" "Mar 21, 2024"
+          [FRAME] 86x26 "Actions" layout=H gap=4 pad=/
+            [FRAME] 26x26 "Icon button / View" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "eye"
+            [FRAME] 26x26 "Icon button / Edit" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "pencil"
+            [FRAME] 26x26 "Icon button / Archive" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "archive"
+        [FRAME] 1016x1 "Row divider"
+        [FRAME] 1016x48 "Row / Ravi Shah" layout=H gap=12 pad=14/10
+          [FRAME] 14x14 "Checkbox" r4 layout=V gap= pad=/
+          [FRAME] 556x28 "Identity" layout=H gap=9 pad=/
+            [FRAME] 28x28 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 12x11 "Initials" "RS"
+            [FRAME] 77x26 "Text" layout=V gap=1 pad=/
+              [TEXT] 52x13 "Name" "Ravi Shah"
+              [TEXT] 77x12 "Email" "ravi@acme.com"
+          [FRAME] 86x18 "Status cell" layout=V gap= pad=/
+            [FRAME] 57x18 "Status" r999 layout=V gap= pad=7/
+              [TEXT] 43x12 "Text" "Archived"
+          [FRAME] 90x12 "Plan cell" layout=V gap= pad=/
+            [TEXT] 21x12 "Text" "Free"
+          [FRAME] 96x12 "Since cell" layout=V gap= pad=/
+            [TEXT] 63x12 "Text" "Apr 08, 2024"
+          [FRAME] 86x26 "Actions" layout=H gap=4 pad=/
+            [FRAME] 26x26 "Icon button / View" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "eye"
+            [FRAME] 26x26 "Icon button / Edit" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "pencil"
+            [FRAME] 26x26 "Icon button / Archive" r6 layout=V gap= pad=/
+              [FRAME] 12x12 "archive"
+      [FRAME] 1016x28 "Pagination" layout=H gap= pad=/
+        [TEXT] 111x13 "Range" "Showing 1–4 of 1,284"
+        [FRAME] 202x28 "Controls" layout=H gap=4 pad=/
+          [FRAME] 28x28 "Page / <path d=\"m15 18-6-6 6-6\"/>" r7 layout=H gap= pad=/
+            [FRAME] 12x12 "Frame"
+          [FRAME] 28x28 "Page / 1" r7 layout=H gap= pad=/
+            [TEXT] 5x13 "Text" "1"
+          [FRAME] 28x28 "Page / 2" r7 layout=H gap= pad=/
+            [TEXT] 7x13 "Text" "2"
+          [FRAME] 28x28 "Page / 3" r7 layout=H gap= pad=/
+            [TEXT] 7x13 "Text" "3"
+          [TEXT] 10x13 "Ellipsis" "…"
+          [FRAME] 28x28 "Page / 129" r7 layout=H gap= pad=/
+            [TEXT] 19x13 "Text" "129"
+          [FRAME] 28x28 "Page / <path d=\"m9 18 6-6-6-6\"/>" r7 layout=H gap= pad=/
+            [FRAME] 12x12 "Frame"
+
+######## FRAME "Index page / Grid view" 1280x720
+[FRAME] 1280x720 "Index page / Grid view" r12 layout=H gap= pad=/
+  [FRAME] 224x720 "Sidebar" layout=V gap= pad=/
+    [FRAME] 224x48 "Header" layout=H gap=7 pad=10/10
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap= pad=/
+        [FRAME] 13x13 "box"
+      [FRAME] 154x28 "Brand text" layout=V gap=1 pad=/
+        [TEXT] 58x15 "Name" "Acme Inc."
+        [TEXT] 49x12 "Plan" "Enterprise"
+      [FRAME] 12x12 "chevrons-up-down"
+    [FRAME] 224x36 "Search wrapper" layout=V gap= pad=10/
+      [FRAME] 204x28 "Search" r7 layout=H gap=7 pad=7/
+        [FRAME] 13x13 "search"
+        [TEXT] 170x15 "Text" "Search"
+    [FRAME] 224x589 "Nav" layout=V gap=2 pad=10/
+      [FRAME] 69x21 "Group label" layout=V gap= pad=7/6
+        [TEXT] 55x12 "Text" "Workspace"
+      [FRAME] 204x28 "Nav / Customers" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "users"
+        [TEXT] 169x15 "Text" "Customers"
+      [FRAME] 204x28 "Nav / Projects" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "folder"
+        [TEXT] 169x15 "Text" "Projects"
+      [FRAME] 204x28 "Nav / Activity Log" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "clock"
+        [TEXT] 169x15 "Text" "Activity Log"
+      [FRAME] 204x28 "Nav / Reports" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "file-text"
+        [TEXT] 169x15 "Text" "Reports"
+      [FRAME] 54x23 "Group label" layout=V gap= pad=7/8
+        [TEXT] 40x12 "Text" "Settings"
+      [FRAME] 204x28 "Nav / Preferences" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "settings"
+        [TEXT] 169x15 "Text" "Preferences"
+    [FRAME] 224x47 "Footer" layout=V gap= pad=/
+      [FRAME] 224x1 "Divider"
+      [FRAME] 224x46 "Account" layout=H gap=7 pad=10/10
+        [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+          [TEXT] 11x11 "Initials" "JL"
+        [TEXT] 152x13 "Name" "June Lee"
+        [FRAME] 12x12 "ellipsis-vertical"
+  [FRAME] 1056x720 "Main" layout=V gap= pad=/
+    [FRAME] 1056x52 "Top bar" layout=H gap=10 pad=18/
+      [FRAME] 15x15 "panel-left"
+      [FRAME] 1x16 "Divider"
+      [FRAME] 139x13 "Breadcrumbs" layout=H gap=5 pad=/
+        [TEXT] 59x13 "Text" "Workspace"
+        [FRAME] 12x12 "chevron-right"
+        [TEXT] 58x13 "Text" "Customers"
+      [FRAME] 604x1 "Spacer"
+      [FRAME] 160x28 "Search field" r7 layout=H gap=7 pad=7/
+        [FRAME] 13x13 "search"
+        [TEXT] 103x13 "Text" "Search"
+        [TEXT] 16x11 "Text" "⌘K"
+      [FRAME] 15x15 "bell"
+      [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+        [TEXT] 11x11 "Initials" "JL"
+    [FRAME] 1056x668 "Content" layout=V gap=14 pad=20/20
+      [FRAME] 1016x36 "Page header" layout=H gap=12 pad=/
+        [FRAME] 722x36 "Heading" layout=V gap=2 pad=/
+          [TEXT] 88x21 "Title" "Customers"
+          [TEXT] 487x13 "Subtitle" "Customer records with plan, status and last activity — search, filter and sort across every tab."
+        [FRAME] 282x30 "Actions" layout=H gap=7 pad=/
+          [FRAME] 70x28 "Button / Import" r7 layout=H gap=5 pad=9/
+            [FRAME] 12x12 "Frame"
+            [TEXT] 35x13 "Text" "Import"
+          [FRAME] 70x28 "Button / Export" r7 layout=H gap=5 pad=9/
+            [FRAME] 12x12 "download"
+            [TEXT] 35x13 "Text" "Export"
+          [FRAME] 128x30 "Button / Create" r7 layout=H gap=6 pad=11/
+            [FRAME] 12x12 "plus"
+            [TEXT] 88x13 "Text" "Create customer"
+      [FRAME] 1016x30 "Tabs / Main" layout=H gap=20 pad=/
+        [FRAME] 57x30 "Tab / Customer" layout=V gap=9 pad=/4
+          [FRAME] 57x15 "Label row" layout=H gap=5 pad=/
+            [TEXT] 57x15 "Text" "Customer"
+          [FRAME] 57x2 "Indicator" r2
+        [FRAME] 68x30 "Tab / Activity Log" layout=V gap=9 pad=/4
+          [FRAME] 68x15 "Label row" layout=H gap=5 pad=/
+            [TEXT] 68x15 "Text" "Activity Log"
+          [FRAME] 68x2 "Indicator" r2
+      [FRAME] 1016x28 "Status row" layout=H gap=8 pad=/
+        [FRAME] 312x28 "Status tabs" r8 layout=H gap=2 pad=2/2
+          [FRAME] 63x24 "Status / All" r6 layout=H gap=5 pad=9/
+            [TEXT] 14x13 "Text" "All"
+            [TEXT] 26x12 "Text" "1,284"
+          [FRAME] 79x24 "Status / Active" r6 layout=H gap=5 pad=9/
+            [TEXT] 33x13 "Text" "Active"
+            [TEXT] 23x12 "Text" "1,102"
+          [FRAME] 83x24 "Status / Pending" r6 layout=H gap=5 pad=9/
+            [TEXT] 43x13 "Text" "Pending"
+            [TEXT] 17x12 "Text" "158"
+          [FRAME] 1x14 "Divider"
+          [FRAME] 74x24 "Status / Archive tab" r6 layout=H gap=5 pad=9/
+            [FRAME] 11x11 "archive"
+            [TEXT] 40x13 "Text" "Archive"
+        [FRAME] 696x1 "Spacer"
+      [FRAME] 1016x30 "Toolbar" layout=H gap=8 pad=/
+        [FRAME] 240x30 "Search field" r7 layout=H gap=7 pad=9/
+          [FRAME] 13x13 "search"
+          [TEXT] 202x13 "Text" "Search customers…"
+        [FRAME] 93x30 "Button / Filters" r7 layout=H gap=6 pad=10/
+          [FRAME] 12x12 "sliders-horizontal"
+          [TEXT] 33x13 "Text" "Filters"
+          [FRAME] 16x16 "Badge" r999 layout=V gap= pad=5/
+            [TEXT] 6x11 "Text" "2"
+        [FRAME] 135x29 "Sort split" r7 layout=H gap= pad=/
+          [FRAME] 106x29 "Sort / main" layout=H gap=6 pad=10/
+            [FRAME] 12x12 "Frame"
+            [TEXT] 68x13 "Text" "Sort: Newest"
+          [RECTANGLE] 1x28 "Divider"
+          [FRAME] 28x29 "Sort / chevron" layout=V gap= pad=/
+            [FRAME] 12x12 "Frame"
+        [FRAME] 460x1 "Spacer"
+        [FRAME] 56x28 "View toggle" r7 layout=H gap= pad=/
+          [FRAME] 28x28 "Segment" layout=V gap= pad=/
+            [FRAME] 12x12 "list"
+          [FRAME] 28x28 "Segment" r6 layout=V gap= pad=/
+            [FRAME] 12x12 "layout-grid"
+      [FRAME] 1016x344 "Card grid" layout=H gap=10 pad=/
+        [FRAME] 195x108 "Card / June Lee" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 82x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 11x11 "Initials" "JL"
+                [TEXT] 49x13 "Name" "June Lee"
+              [FRAME] 40x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 28x11 "Text" "Active"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 57x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 45x11 "Text" "Enterprise"
+              [TEXT] 81x11 "Since" "Since Jan 12, 2024"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Owen Park" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 91x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 13x11 "Initials" "OP"
+                [TEXT] 58x13 "Name" "Owen Park"
+              [FRAME] 40x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 28x11 "Text" "Active"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 27x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 15x11 "Text" "Pro"
+              [TEXT] 84x11 "Since" "Since Mar 04, 2024"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Mia Silva" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 81x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 15x11 "Initials" "MS"
+                [TEXT] 48x13 "Name" "Mia Silva"
+              [FRAME] 48x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 36x11 "Text" "Pending"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 42x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 30x11 "Text" "Starter"
+              [TEXT] 81x11 "Since" "Since Feb 18, 2024"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Ravi Shah" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 85x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 12x11 "Initials" "RS"
+                [TEXT] 52x13 "Name" "Ravi Shah"
+              [FRAME] 40x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 28x11 "Text" "Active"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 57x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 45x11 "Text" "Enterprise"
+              [TEXT] 85x11 "Since" "Since Nov 30, 2023"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Elena Cruz" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 90x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 13x11 "Initials" "EC"
+                [TEXT] 57x13 "Name" "Elena Cruz"
+              [FRAME] 41x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 29x11 "Text" "Invited"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 27x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 15x11 "Text" "Pro"
+              [TEXT] 83x11 "Since" "Since Apr 22, 2024"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Tom Becker" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 96x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 12x11 "Initials" "TB"
+                [TEXT] 63x13 "Name" "Tom Becker"
+              [FRAME] 51x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 39x11 "Text" "Archived"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 31x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 19x11 "Text" "Free"
+              [TEXT] 84x11 "Since" "Since Sep 08, 2023"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Aiko Tanaka" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 97x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 12x11 "Initials" "AT"
+                [TEXT] 64x13 "Name" "Aiko Tanaka"
+              [FRAME] 40x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 28x11 "Text" "Active"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 42x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 30x11 "Text" "Starter"
+              [TEXT] 81x11 "Since" "Since Jun 15, 2024"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Luis Moreno" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 98x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 14x11 "Initials" "LM"
+                [TEXT] 65x13 "Name" "Luis Moreno"
+              [FRAME] 48x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 36x11 "Text" "Pending"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 27x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 15x11 "Text" "Pro"
+              [TEXT] 86x11 "Since" "Since May 02, 2024"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Nora Haddad" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 103x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 14x11 "Initials" "NH"
+                [TEXT] 70x13 "Name" "Nora Haddad"
+              [FRAME] 41x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 29x11 "Text" "Invited"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 57x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 45x11 "Text" "Enterprise"
+              [TEXT] 78x11 "Since" "Since Jul 19, 2024"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Sam Okafor" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 95x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 13x11 "Initials" "SO"
+                [TEXT] 62x13 "Name" "Sam Okafor"
+              [FRAME] 40x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 28x11 "Text" "Active"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 31x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 19x11 "Text" "Free"
+              [TEXT] 83x11 "Since" "Since Aug 27, 2023"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Priya Nair" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 85x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 13x11 "Initials" "PN"
+                [TEXT] 52x13 "Name" "Priya Nair"
+              [FRAME] 40x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 28x11 "Text" "Active"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 27x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 15x11 "Text" "Pro"
+              [TEXT] 79x11 "Since" "Since Oct 11, 2023"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Diego Ramos" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 103x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 13x11 "Initials" "DR"
+                [TEXT] 70x13 "Name" "Diego Ramos"
+              [FRAME] 48x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 36x11 "Text" "Pending"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 42x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 30x11 "Text" "Starter"
+              [TEXT] 84x11 "Since" "Since Dec 05, 2023"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Hana Kim" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 84x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 13x11 "Initials" "HK"
+                [TEXT] 51x13 "Name" "Hana Kim"
+              [FRAME] 51x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 39x11 "Text" "Archived"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 31x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 19x11 "Text" "Free"
+              [TEXT] 80x11 "Since" "Since Jul 22, 2023"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Ben Carter" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 90x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 13x11 "Initials" "BC"
+                [TEXT] 57x13 "Name" "Ben Carter"
+              [FRAME] 40x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 28x11 "Text" "Active"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 57x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 45x11 "Text" "Enterprise"
+              [TEXT] 84x11 "Since" "Since Mar 30, 2024"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+        [FRAME] 195x108 "Card / Zoe Laurent" r10 layout=V gap= pad=/
+          [RECTANGLE] 195x2 "Accent line"
+          [FRAME] 195x77 "Body" layout=V gap=12 pad=12/12
+            [FRAME] 171x26 "Top" layout=H gap=6 pad=/
+              [FRAME] 97x26 "Identity" layout=H gap=7 pad=/
+                [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 11x11 "Initials" "ZL"
+                [TEXT] 64x13 "Name" "Zoe Laurent"
+              [FRAME] 41x15 "Status" r999 layout=H gap= pad=6/2
+                [TEXT] 29x11 "Text" "Invited"
+            [FRAME] 171x15 "Meta" layout=H gap=8 pad=/
+              [FRAME] 27x15 "Plan tag" r4 layout=H gap= pad=6/2
+                [TEXT] 15x11 "Text" "Pro"
+              [TEXT] 83x11 "Since" "Since Jun 03, 2024"
+          [RECTANGLE] 195x1 "Divider"
+          [FRAME] 195x28 "Footer" layout=H gap= pad=12/8
+            [FRAME] 60x12 "Actions" layout=H gap=12 pad=/
+              [FRAME] 12x12 "Action / View" layout=H gap=4 pad=/
+                [FRAME] 12x12 "eye"
+              [FRAME] 12x12 "Action / Edit" layout=H gap=4 pad=/
+                [FRAME] 12x12 "pencil"
+              [FRAME] 12x12 "Action / Archive" layout=H gap=4 pad=/
+                [FRAME] 12x12 "archive"
+      [FRAME] 1016x28 "Pagination" layout=H gap= pad=/
+        [TEXT] 115x13 "Range" "Showing 1–15 of 1,284"
+        [FRAME] 202x28 "Controls" layout=H gap=4 pad=/
+          [FRAME] 28x28 "Page / <path d=\"m15 18-6-6 6-6\"/>" r7 layout=H gap= pad=/
+            [FRAME] 12x12 "Frame"
+          [FRAME] 28x28 "Page / 1" r7 layout=H gap= pad=/
+            [TEXT] 5x13 "Text" "1"
+          [FRAME] 28x28 "Page / 2" r7 layout=H gap= pad=/
+            [TEXT] 7x13 "Text" "2"
+          [FRAME] 28x28 "Page / 3" r7 layout=H gap= pad=/
+            [TEXT] 7x13 "Text" "3"
+          [TEXT] 10x13 "Ellipsis" "…"
+          [FRAME] 28x28 "Page / 129" r7 layout=H gap= pad=/
+            [TEXT] 19x13 "Text" "129"
+          [FRAME] 28x28 "Page / <path d=\"m9 18 6-6-6-6\"/>" r7 layout=H gap= pad=/
+            [FRAME] 12x12 "Frame"
+
+######## FRAME "Modal / Filters & sort" 340x185
+[FRAME] 340x185 "Modal / Filters & sort" r12 layout=V gap=12 pad=16/16
+  [FRAME] 308x16 "Header" layout=H gap=8 pad=/
+    [TEXT] 287x16 "Title" "Filters"
+    [FRAME] 13x13 "x"
+  [FRAME] 308x72 "Section / Status" layout=V gap=6 pad=/
+    [TEXT] 39x12 "Label" "STATUS"
+    [FRAME] 308x14 "Filter / Active" layout=H gap=8 pad=/
+      [FRAME] 14x14 "Checkbox" r4 layout=V gap= pad=/
+        [FRAME] 9x9 "check"
+      [TEXT] 271x13 "Text" "Active"
+    [FRAME] 308x14 "Filter / Pending" layout=H gap=8 pad=/
+      [FRAME] 14x14 "Checkbox" r4 layout=V gap= pad=/
+        [FRAME] 9x9 "check"
+      [TEXT] 277x13 "Text" "Pending"
+    [FRAME] 308x14 "Filter / Archived" layout=H gap=8 pad=/
+      [FRAME] 14x14 "Checkbox" r4 layout=V gap= pad=/
+      [TEXT] 287x13 "Text" "Archived"
+  [FRAME] 308x1 "Divider"
+  [FRAME] 308x28 "Footer" layout=H gap=8 pad=/
+    [FRAME] 50x28 "Button / Reset" r7 layout=H gap= pad=10/
+      [TEXT] 30x13 "Text" "Reset"
+    [FRAME] 124x1 "Spacer"
+    [FRAME] 57x28 "Button / Cancel" r7 layout=H gap= pad=10/
+      [TEXT] 37x13 "Text" "Cancel"
+    [FRAME] 53x28 "Button / Apply" r7 layout=H gap= pad=11/
+      [TEXT] 31x13 "Text" "Apply"
+
+######## FRAME "Menu / Sort" 200x165
+[FRAME] 200x165 "Menu / Sort" r8 layout=V gap=1 pad=4/4
+  [FRAME] 192x25 "Item / Newest first" r6 layout=H gap= pad=8/6
+    [TEXT] 64x13 "Label" "Newest first"
+  [FRAME] 192x25 "Item / Oldest first" r6 layout=H gap= pad=8/6
+    [TEXT] 58x13 "Label" "Oldest first"
+  [FRAME] 192x25 "Item / Name A–Z" r6 layout=H gap= pad=8/6
+    [TEXT] 54x13 "Label" "Name A–Z"
+  [FRAME] 192x25 "Item / Name Z–A" r6 layout=H gap= pad=8/6
+    [TEXT] 54x13 "Label" "Name Z–A"
+  [FRAME] 192x25 "Item / Plan" r6 layout=H gap= pad=8/6
+    [TEXT] 23x13 "Label" "Plan"
+  [RECTANGLE] 192x1 "Divider"
+  [FRAME] 192x25 "Item / Last active" r6 layout=H gap= pad=8/6
+    [TEXT] 56x13 "Label" "Last active"

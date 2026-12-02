@@ -1,0 +1,605 @@
+
+######## FRAME "Show page / Record detail" 1280x720
+[FRAME] 1280x720 "Show page / Record detail" r12 layout=H gap= pad=/
+  [FRAME] 224x720 "Sidebar" layout=V gap= pad=/
+    [FRAME] 224x48 "Header" layout=H gap=7 pad=10/10
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap= pad=/
+        [FRAME] 13x13 "box"
+      [FRAME] 154x28 "Brand text" layout=V gap=1 pad=/
+        [TEXT] 58x15 "Name" "Acme Inc."
+        [TEXT] 49x12 "Plan" "Enterprise"
+      [FRAME] 12x12 "chevrons-up-down"
+    [FRAME] 224x36 "Search wrapper" layout=V gap= pad=10/
+      [FRAME] 204x28 "Search" r7 layout=H gap=7 pad=7/
+        [FRAME] 13x13 "search"
+        [TEXT] 170x15 "Text" "Search"
+    [FRAME] 224x589 "Nav" layout=V gap=2 pad=10/
+      [FRAME] 69x21 "Group label" layout=V gap= pad=7/6
+        [TEXT] 55x12 "Text" "Workspace"
+      [FRAME] 204x28 "Nav / Customers" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "users"
+        [TEXT] 169x15 "Text" "Customers"
+      [FRAME] 204x28 "Nav / Projects" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "folder"
+        [TEXT] 169x15 "Text" "Projects"
+      [FRAME] 204x28 "Nav / Activity Log" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "clock"
+        [TEXT] 169x15 "Text" "Activity Log"
+      [FRAME] 204x28 "Nav / Reports" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "file-text"
+        [TEXT] 169x15 "Text" "Reports"
+      [FRAME] 54x23 "Group label" layout=V gap= pad=7/8
+        [TEXT] 40x12 "Text" "Settings"
+      [FRAME] 204x28 "Nav / Preferences" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "settings"
+        [TEXT] 169x15 "Text" "Preferences"
+    [FRAME] 224x47 "Footer" layout=V gap= pad=/
+      [FRAME] 224x1 "Divider"
+      [FRAME] 224x46 "Account" layout=H gap=7 pad=10/10
+        [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+          [TEXT] 11x11 "Initials" "JL"
+        [TEXT] 152x13 "Name" "June Lee"
+        [FRAME] 12x12 "ellipsis-vertical"
+  [FRAME] 1056x720 "Main" layout=V gap= pad=/
+    [FRAME] 1056x52 "Top bar" layout=H gap=10 pad=18/
+      [FRAME] 15x15 "panel-left"
+      [FRAME] 1x16 "Divider"
+      [FRAME] 139x13 "Breadcrumbs" layout=H gap=5 pad=/
+        [TEXT] 59x13 "Text" "Workspace"
+        [FRAME] 12x12 "chevron-right"
+        [TEXT] 58x13 "Text" "Customers"
+      [FRAME] 604x1 "Spacer"
+      [FRAME] 160x28 "Search field" r7 layout=H gap=7 pad=7/
+        [FRAME] 13x13 "search"
+        [TEXT] 103x13 "Text" "Search"
+        [TEXT] 16x11 "Text" "⌘K"
+      [FRAME] 15x15 "bell"
+      [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+        [TEXT] 11x11 "Initials" "JL"
+    [FRAME] 1056x677 "Content" layout=V gap=14 pad=20/14
+      [FRAME] 1016x44 "Record header" layout=H gap=16 pad=/
+        [FRAME] 367x44 "Identity" layout=H gap=12 pad=/
+          [FRAME] 44x44 "Avatar" r999 layout=V gap= pad=/
+            [TEXT] 16x17 "Initials" "JL"
+          [FRAME] 311x39 "Text" layout=V gap=3 pad=/
+            [FRAME] 135x23 "Name row" layout=H gap=8 pad=/
+              [TEXT] 82x23 "Name" "June Lee"
+              [FRAME] 45x16 "Status" r999 layout=H gap= pad=7/2
+                [TEXT] 31x12 "Text" "Active"
+            [TEXT] 311x13 "Subtitle" "june@acme.com · Enterprise · Customer since Jan 12, 2024"
+        [FRAME] 191x28 "Actions" layout=H gap=7 pad=/
+          [FRAME] 76x28 "Button / Archive" r7 layout=H gap=5 pad=9/
+            [FRAME] 12x12 "Frame"
+            [TEXT] 41x13 "Text" "Archive"
+          [FRAME] 108x28 "Button / Edit" r7 layout=H gap=5 pad=9/
+            [FRAME] 12x12 "Frame"
+            [TEXT] 73x13 "Text" "Edit customer"
+      [FRAME] 1016x30 "Tabs / Detail" layout=H gap=20 pad=/
+        [FRAME] 66x30 "Tab / Information" layout=V gap=9 pad=/4
+          [FRAME] 66x15 "Label row" layout=H gap=5 pad=/
+            [TEXT] 66x15 "Text" "Information"
+          [FRAME] 66x2 "Indicator" r2 layout=V gap= pad=/
+        [FRAME] 68x30 "Tab / Activity Log" layout=V gap=9 pad=/4
+          [FRAME] 68x15 "Label row" layout=H gap=5 pad=/
+            [TEXT] 68x15 "Text" "Activity Log"
+          [FRAME] 68x2 "Indicator" r2 layout=V gap= pad=/
+      [FRAME] 1016x77 "Stats" r10 layout=H gap= pad=/
+        [FRAME] 254x77 "Stat / Total spend" layout=V gap=4 pad=16/12
+          [TEXT] 56x12 "Label" "Total spend"
+          [TEXT] 70x21 "Value" "$48,200"
+          [TEXT] 96x12 "Note" "Lifetime, all invoices"
+        [FRAME] 254x77 "Stat / Projects" layout=V gap=4 pad=16/12
+          [TEXT] 39x12 "Label" "Projects"
+          [TEXT] 18x21 "Value" "12"
+          [TEXT] 38x12 "Note" "4 active"
+        [FRAME] 254x77 "Stat / Seats" layout=V gap=4 pad=16/12
+          [TEXT] 27x12 "Label" "Seats"
+          [TEXT] 22x21 "Value" "24"
+          [TEXT] 51x12 "Note" "of 30 used"
+        [FRAME] 254x77 "Stat / Last active" layout=V gap=4 pad=16/12
+          [TEXT] 52x12 "Label" "Last active"
+          [TEXT] 56x21 "Value" "2h ago"
+          [TEXT] 96x12 "Note" "Jun 18, 2024 · 09:41"
+      [FRAME] 1016x458 "Split" layout=H gap=16 pad=/
+        [FRAME] 620x458 "Left column" layout=V gap=16 pad=/
+          [FRAME] 620x223 "Panel / Details" r10 layout=V gap=14 pad=16/16
+            [TEXT] 40x15 "Title" "Details"
+            [FRAME] 588x162 "Fields" layout=V gap= pad=/
+              [FRAME] 588x27 "Field / Full name" layout=H gap= pad=/7
+                [TEXT] 50x13 "Label" "Full name"
+                [TEXT] 49x13 "Value" "June Lee"
+              [FRAME] 588x27 "Field / Email" layout=H gap= pad=/7
+                [TEXT] 28x13 "Label" "Email"
+                [TEXT] 89x13 "Value" "june@acme.com"
+              [FRAME] 588x27 "Field / Company" layout=H gap= pad=/7
+                [TEXT] 50x13 "Label" "Company"
+                [TEXT] 53x13 "Value" "Acme Inc."
+              [FRAME] 588x27 "Field / Plan" layout=H gap= pad=/7
+                [TEXT] 23x13 "Label" "Plan"
+                [TEXT] 55x13 "Value" "Enterprise"
+              [FRAME] 588x27 "Field / Billing account" layout=H gap= pad=/7
+                [TEXT] 77x13 "Label" "Billing account"
+                [TEXT] 66x13 "Value" "acct_1P4xZ2"
+              [FRAME] 588x27 "Field / Customer ID" layout=H gap= pad=/7
+                [TEXT] 65x13 "Label" "Customer ID"
+                [TEXT] 80x13 "Value" "cus_QN7dRk42"
+          [FRAME] 620x219 "Panel / Projects" r10 layout=V gap=12 pad=16/16
+            [FRAME] 588x15 "Header" layout=H gap= pad=/
+              [TEXT] 47x15 "Title" "Projects"
+              [FRAME] 51x12 "Link" layout=H gap=3 pad=/
+                [TEXT] 37x12 "Text" "View all"
+                [FRAME] 11x11 "Frame"
+            [FRAME] 588x18 "Head" layout=H gap= pad=/
+              [FRAME] 300x11 "Col / PROJECT" layout=H gap= pad=/
+                [TEXT] 42x11 "Text" "PROJECT"
+              [FRAME] 120x11 "Col / STATUS" layout=H gap= pad=/
+                [TEXT] 35x11 "Text" "STATUS"
+              [FRAME] 168x11 "Col / OPENED" layout=H gap= pad=/
+                [TEXT] 37x11 "Text" "OPENED"
+            [RECTANGLE] 588x1 "Divider"
+            [FRAME] 588x31 "Row / Website redesign" layout=H gap= pad=/8
+              [FRAME] 300x13 "Cell" layout=H gap= pad=/
+                [TEXT] 92x13 "Text" "Website redesign"
+              [FRAME] 120x15 "Cell" layout=H gap= pad=/
+                [FRAME] 40x15 "Status" r999 layout=H gap= pad=6/2
+                  [TEXT] 28x11 "Text" "Active"
+              [FRAME] 168x12 "Cell" layout=H gap= pad=/
+                [TEXT] 65x12 "Text" "Mar 02, 2024"
+            [FRAME] 588x31 "Row / Billing migration" layout=H gap= pad=/8
+              [FRAME] 300x13 "Cell" layout=H gap= pad=/
+                [TEXT] 85x13 "Text" "Billing migration"
+              [FRAME] 120x15 "Cell" layout=H gap= pad=/
+                [FRAME] 48x15 "Status" r999 layout=H gap= pad=6/2
+                  [TEXT] 36x11 "Text" "Pending"
+              [FRAME] 168x12 "Cell" layout=H gap= pad=/
+                [TEXT] 61x12 "Text" "Apr 18, 2024"
+            [FRAME] 588x31 "Row / SSO rollout" layout=H gap= pad=/8
+              [FRAME] 300x13 "Cell" layout=H gap= pad=/
+                [TEXT] 59x13 "Text" "SSO rollout"
+              [FRAME] 120x15 "Cell" layout=H gap= pad=/
+                [FRAME] 35x15 "Status" r999 layout=H gap= pad=6/2
+                  [TEXT] 23x11 "Text" "Done"
+              [FRAME] 168x12 "Cell" layout=H gap= pad=/
+                [TEXT] 64x12 "Text" "May 21, 2024"
+        [FRAME] 380x294 "Side column" layout=V gap=16 pad=/
+          [FRAME] 380x193 "Panel / Activity" r10 layout=V gap=14 pad=16/16
+            [TEXT] 86x15 "Title" "Recent activity"
+            [FRAME] 348x132 "Feed" layout=V gap=12 pad=/
+              [FRAME] 348x24 "Activity item" layout=H gap=9 pad=/
+                [FRAME] 22x22 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 10x10 "Initials" "JL"
+                [FRAME] 111x24 "Text" layout=V gap=1 pad=/
+                  [TEXT] 111x12 "Action" "Upgraded to Enterprise"
+                  [TEXT] 30x11 "Time" "2h ago"
+              [FRAME] 348x24 "Activity item" layout=H gap=9 pad=/
+                [FRAME] 22x22 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 13x10 "Initials" "MS"
+                [FRAME] 122x24 "Text" layout=V gap=1 pad=/
+                  [TEXT] 122x12 "Action" "Added Mia Silva as admin"
+                  [TEXT] 43x11 "Time" "Yesterday"
+              [FRAME] 348x24 "Activity item" layout=H gap=9 pad=/
+                [FRAME] 22x22 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 12x10 "Initials" "OP"
+                [FRAME] 137x24 "Text" layout=V gap=1 pad=/
+                  [TEXT] 137x12 "Action" "Paid invoice #1042 — $1,240"
+                  [TEXT] 28x11 "Time" "Jun 14"
+              [FRAME] 348x24 "Activity item" layout=H gap=9 pad=/
+                [FRAME] 22x22 "Avatar" r999 layout=V gap= pad=/
+                  [TEXT] 11x10 "Initials" "RS"
+                [FRAME] 125x24 "Text" layout=V gap=1 pad=/
+                  [TEXT] 125x12 "Action" "Requested a seat increase"
+                  [TEXT] 26x11 "Time" "Jun 11"
+          [FRAME] 380x85 "Panel / Notes" r10 layout=V gap=14 pad=16/16
+            [TEXT] 34x15 "Title" "Notes"
+            [TEXT] 348x24 "Body" "Renewal call booked for Jul 2. Wants SSO enabled before the next billing cycle."
+
+######## FRAME "Show page / Activity Log" 1280x720
+[FRAME] 1280x720 "Show page / Activity Log" r12 layout=H gap= pad=/
+  [FRAME] 224x720 "Sidebar" layout=V gap= pad=/
+    [FRAME] 224x48 "Header" layout=H gap=7 pad=10/10
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap= pad=/
+        [FRAME] 13x13 "box"
+      [FRAME] 154x28 "Brand text" layout=V gap=1 pad=/
+        [TEXT] 58x15 "Name" "Acme Inc."
+        [TEXT] 49x12 "Plan" "Enterprise"
+      [FRAME] 12x12 "chevrons-up-down"
+    [FRAME] 224x36 "Search wrapper" layout=V gap= pad=10/
+      [FRAME] 204x28 "Search" r7 layout=H gap=7 pad=7/
+        [FRAME] 13x13 "search"
+        [TEXT] 170x15 "Text" "Search"
+    [FRAME] 224x589 "Nav" layout=V gap=2 pad=10/
+      [FRAME] 69x21 "Group label" layout=V gap= pad=7/6
+        [TEXT] 55x12 "Text" "Workspace"
+      [FRAME] 204x28 "Nav / Customers" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "users"
+        [TEXT] 169x15 "Text" "Customers"
+      [FRAME] 204x28 "Nav / Projects" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "folder"
+        [TEXT] 169x15 "Text" "Projects"
+      [FRAME] 204x28 "Nav / Activity Log" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "clock"
+        [TEXT] 169x15 "Text" "Activity Log"
+      [FRAME] 204x28 "Nav / Reports" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "file-text"
+        [TEXT] 169x15 "Text" "Reports"
+      [FRAME] 54x23 "Group label" layout=V gap= pad=7/8
+        [TEXT] 40x12 "Text" "Settings"
+      [FRAME] 204x28 "Nav / Preferences" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "settings"
+        [TEXT] 169x15 "Text" "Preferences"
+    [FRAME] 224x47 "Footer" layout=V gap= pad=/
+      [FRAME] 224x1 "Divider"
+      [FRAME] 224x46 "Account" layout=H gap=7 pad=10/10
+        [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+          [TEXT] 11x11 "Initials" "JL"
+        [TEXT] 152x13 "Name" "June Lee"
+        [FRAME] 12x12 "ellipsis-vertical"
+  [FRAME] 1056x720 "Main" layout=V gap= pad=/
+    [FRAME] 1056x52 "Top bar" layout=H gap=10 pad=18/
+      [FRAME] 15x15 "panel-left"
+      [FRAME] 1x16 "Divider"
+      [FRAME] 139x13 "Breadcrumbs" layout=H gap=5 pad=/
+        [TEXT] 59x13 "Text" "Workspace"
+        [FRAME] 12x12 "chevron-right"
+        [TEXT] 58x13 "Text" "Customers"
+      [FRAME] 604x1 "Spacer"
+      [FRAME] 160x28 "Search field" r7 layout=H gap=7 pad=7/
+        [FRAME] 13x13 "search"
+        [TEXT] 103x13 "Text" "Search"
+        [TEXT] 16x11 "Text" "⌘K"
+      [FRAME] 15x15 "bell"
+      [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+        [TEXT] 11x11 "Initials" "JL"
+    [FRAME] 1056x668 "Content" layout=V gap=14 pad=20/14
+      [FRAME] 1016x44 "Record header" layout=H gap=16 pad=/
+        [FRAME] 367x44 "Identity" layout=H gap=12 pad=/
+          [FRAME] 44x44 "Avatar" r999 layout=V gap= pad=/
+            [TEXT] 16x17 "Initials" "JL"
+          [FRAME] 311x39 "Text" layout=V gap=3 pad=/
+            [FRAME] 135x23 "Name row" layout=H gap=8 pad=/
+              [TEXT] 82x23 "Name" "June Lee"
+              [FRAME] 45x16 "Status" r999 layout=H gap= pad=7/2
+                [TEXT] 31x12 "Text" "Active"
+            [TEXT] 311x13 "Subtitle" "june@acme.com · Enterprise · Customer since Jan 12, 2024"
+        [FRAME] 191x28 "Actions" layout=H gap=7 pad=/
+          [FRAME] 76x28 "Button / Archive" r7 layout=H gap=5 pad=9/
+            [FRAME] 12x12 "Frame"
+            [TEXT] 41x13 "Text" "Archive"
+          [FRAME] 108x28 "Button / Edit" r7 layout=H gap=5 pad=9/
+            [FRAME] 12x12 "Frame"
+            [TEXT] 73x13 "Text" "Edit customer"
+      [FRAME] 1016x30 "Tabs / Detail" layout=H gap=20 pad=/
+        [FRAME] 66x30 "Tab / Information" layout=V gap=9 pad=/4
+          [FRAME] 65x15 "Label row" layout=H gap=5 pad=/
+            [TEXT] 65x15 "Text" "Information"
+          [FRAME] 66x2 "Indicator" r2 layout=V gap= pad=/
+        [FRAME] 69x30 "Tab / Activity Log" layout=V gap=9 pad=/4
+          [FRAME] 69x15 "Label row" layout=H gap=5 pad=/
+            [TEXT] 69x15 "Text" "Activity Log"
+          [FRAME] 68x2 "Indicator" r2 layout=V gap= pad=/
+      [FRAME] 1016x28 "Activity toolbar" layout=H gap=8 pad=/
+        [FRAME] 208x26 "Chips" layout=H gap=6 pad=/
+          [FRAME] 31x26 "Chip / All" r999 layout=H gap= pad=9/
+            [TEXT] 13x12 "Text" "All"
+          [FRAME] 47x26 "Chip / Billing" r999 layout=H gap= pad=9/
+            [TEXT] 29x12 "Text" "Billing"
+          [FRAME] 54x26 "Chip / Access" r999 layout=H gap= pad=9/
+            [TEXT] 36x12 "Text" "Access"
+          [FRAME] 58x26 "Chip / Settings" r999 layout=H gap= pad=9/
+            [TEXT] 40x12 "Text" "Settings"
+        [FRAME] 592x1 "Spacer"
+        [FRAME] 200x28 "Search field" r7 layout=H gap=6 pad=8/
+          [FRAME] 12x12 "Frame"
+          [TEXT] 79x12 "Text" "Search activity…"
+      [FRAME] 1016x498 "Panel / Activity log" r10 layout=V gap= pad=/
+        [FRAME] 1016x29 "Head" layout=H gap=12 pad=16/9
+          [FRAME] 140x11 "Col / WHEN" layout=H gap= pad=/
+            [TEXT] 28x11 "Text" "WHEN"
+          [FRAME] 260x11 "Col / ACTOR" layout=H gap= pad=/
+            [TEXT] 31x11 "Text" "ACTOR"
+          [FRAME] 420x11 "Col / EVENT" layout=H gap= pad=/
+            [TEXT] 30x11 "Text" "EVENT"
+          [FRAME] 180x11 "Col / REFERENCE" layout=H gap= pad=/
+            [TEXT] 53x11 "Text" "REFERENCE"
+        [FRAME] 1016x34 "Row / Jun 18, 09:41" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 62x12 "Text" "Jun 18, 09:41"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 8x8 "Initials" "JL"
+            [TEXT] 44x12 "Name" "June Lee"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 134x12 "Text" "Signed in from a new device"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 81x12 "Text" "Chrome · macOS"
+        [FRAME] 1016x34 "Row / Jun 17, 16:02" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 61x12 "Text" "Jun 17, 16:02"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 11x8 "Initials" "MS"
+            [TEXT] 43x12 "Name" "Mia Silva"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 170x12 "Text" "Upgraded the account to Enterprise"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 59x12 "Text" "acct_1P4xZ2"
+        [FRAME] 1016x34 "Row / Jun 14, 11:20" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 60x12 "Text" "Jun 14, 11:20"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 4x8 "Initials" "•"
+            [TEXT] 36x12 "Name" "System"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 137x12 "Text" "Invoice #1042 paid — $1,240"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 40x12 "Text" "inv_1042"
+        [FRAME] 1016x34 "Row / Jun 12, 08:55" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 64x12 "Text" "Jun 12, 08:55"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 10x8 "Initials" "OP"
+            [TEXT] 53x12 "Name" "Owen Park"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 151x12 "Text" "Enabled SSO for the workspace"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 58x12 "Text" "settings/sso"
+        [FRAME] 1016x34 "Row / Jun 11, 14:31" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 58x12 "Text" "Jun 11, 14:31"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 10x8 "Initials" "RS"
+            [TEXT] 48x12 "Name" "Ravi Shah"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 153x12 "Text" "Requested a seat increase to 30"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 43x12 "Text" "req_8841"
+        [FRAME] 1016x34 "Row / Jun 09, 10:12" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 62x12 "Text" "Jun 09, 10:12"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 8x8 "Initials" "JL"
+            [TEXT] 44x12 "Name" "June Lee"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 112x12 "Text" "Updated billing address"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 70x12 "Text" "billing/address"
+        [FRAME] 1016x34 "Row / Jun 05, 17:48" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 63x12 "Text" "Jun 05, 17:48"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 11x8 "Initials" "MS"
+            [TEXT] 43x12 "Name" "Mia Silva"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 163x12 "Text" "Added a new project “SSO rollout”"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 46x12 "Text" "proj_2291"
+        [FRAME] 1016x34 "Row / Jun 02, 09:03" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 67x12 "Text" "Jun 02, 09:03"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 4x8 "Initials" "•"
+            [TEXT] 36x12 "Name" "System"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 129x12 "Text" "Trial converted to paid plan"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 59x12 "Text" "subscription"
+        [FRAME] 1016x34 "Row / May 29, 13:15" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 64x12 "Text" "May 29, 13:15"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 10x8 "Initials" "OP"
+            [TEXT] 53x12 "Name" "Owen Park"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 155x12 "Text" "Exported the customer list (CSV)"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 84x12 "Text" "export/customers"
+        [FRAME] 1016x34 "Row / May 27, 10:02" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 65x12 "Text" "May 27, 10:02"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 8x8 "Initials" "JL"
+            [TEXT] 44x12 "Name" "June Lee"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 93x12 "Text" "Rotated the API key"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 40x12 "Text" "api/keys"
+        [FRAME] 1016x34 "Row / May 24, 18:44" layout=H gap=12 pad=16/8
+          [FRAME] 140x12 "Cell" layout=H gap= pad=/
+            [TEXT] 67x12 "Text" "May 24, 18:44"
+          [FRAME] 260x18 "Cell" layout=H gap=6 pad=/
+            [FRAME] 18x18 "Avatar" r999 layout=V gap= pad=/
+              [TEXT] 4x8 "Initials" "•"
+            [TEXT] 36x12 "Name" "System"
+          [FRAME] 420x12 "Cell" layout=H gap= pad=/
+            [TEXT] 122x12 "Text" "Payment retry succeeded"
+          [FRAME] 180x12 "Cell" layout=H gap= pad=/
+            [TEXT] 40x12 "Text" "inv_1038"
+        [FRAME] 1016x48 "Pagination" layout=H gap= pad=16/11
+          [TEXT] 129x12 "Range" "Showing 1–11 of 342 events"
+          [FRAME] 189x26 "Controls" layout=H gap=4 pad=/
+            [FRAME] 26x26 "Page / arrow" r6 layout=H gap= pad=/
+              [FRAME] 11x11 "Frame"
+            [FRAME] 26x26 "Page / 1" r6 layout=H gap= pad=/
+              [TEXT] 5x12 "Text" "1"
+            [FRAME] 26x26 "Page / 2" r6 layout=H gap= pad=/
+              [TEXT] 7x12 "Text" "2"
+            [FRAME] 26x26 "Page / 3" r6 layout=H gap= pad=/
+              [TEXT] 7x12 "Text" "3"
+            [TEXT] 9x12 "Ellipsis" "…"
+            [FRAME] 26x26 "Page / 43" r6 layout=H gap= pad=/
+              [TEXT] 13x12 "Text" "43"
+            [FRAME] 26x26 "Page / arrow" r6 layout=H gap= pad=/
+              [FRAME] 11x11 "Frame"
+
+######## FRAME "Form page / Create customer" 1280x720
+[FRAME] 1280x720 "Form page / Create customer" r12 layout=H gap= pad=/
+  [FRAME] 224x720 "Sidebar" layout=V gap= pad=/
+    [FRAME] 224x48 "Header" layout=H gap=7 pad=10/10
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap= pad=/
+        [FRAME] 13x13 "box"
+      [FRAME] 154x28 "Brand text" layout=V gap=1 pad=/
+        [TEXT] 58x15 "Name" "Acme Inc."
+        [TEXT] 49x12 "Plan" "Enterprise"
+      [FRAME] 12x12 "chevrons-up-down"
+    [FRAME] 224x36 "Search wrapper" layout=V gap= pad=10/
+      [FRAME] 204x28 "Search" r7 layout=H gap=7 pad=7/
+        [FRAME] 13x13 "search"
+        [TEXT] 170x15 "Text" "Search"
+    [FRAME] 224x589 "Nav" layout=V gap=2 pad=10/
+      [FRAME] 69x21 "Group label" layout=V gap= pad=7/6
+        [TEXT] 55x12 "Text" "Workspace"
+      [FRAME] 204x28 "Nav / Customers" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "users"
+        [TEXT] 169x15 "Text" "Customers"
+      [FRAME] 204x28 "Nav / Projects" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "folder"
+        [TEXT] 169x15 "Text" "Projects"
+      [FRAME] 204x28 "Nav / Activity Log" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "clock"
+        [TEXT] 169x15 "Text" "Activity Log"
+      [FRAME] 204x28 "Nav / Reports" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "file-text"
+        [TEXT] 169x15 "Text" "Reports"
+      [FRAME] 54x23 "Group label" layout=V gap= pad=7/8
+        [TEXT] 40x12 "Text" "Settings"
+      [FRAME] 204x28 "Nav / Preferences" r7 layout=H gap=7 pad=7/
+        [FRAME] 14x14 "settings"
+        [TEXT] 169x15 "Text" "Preferences"
+    [FRAME] 224x47 "Footer" layout=V gap= pad=/
+      [FRAME] 224x1 "Divider"
+      [FRAME] 224x46 "Account" layout=H gap=7 pad=10/10
+        [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+          [TEXT] 11x11 "Initials" "JL"
+        [TEXT] 152x13 "Name" "June Lee"
+        [FRAME] 12x12 "ellipsis-vertical"
+  [FRAME] 1056x720 "Main" layout=V gap= pad=/
+    [FRAME] 1056x52 "Top bar" layout=H gap=10 pad=18/
+      [FRAME] 15x15 "panel-left"
+      [FRAME] 1x16 "Divider"
+      [FRAME] 185x13 "Breadcrumbs" layout=H gap=5 pad=/
+        [TEXT] 59x13 "Text" "Workspace"
+        [FRAME] 12x12 "chevron-right"
+        [TEXT] 58x13 "Text" "Customers"
+        [FRAME] 12x12 "Frame"
+        [TEXT] 24x13 "Text" "New"
+      [FRAME] 558x1 "Spacer"
+      [FRAME] 160x28 "Search field" r7 layout=H gap=7 pad=7/
+        [FRAME] 13x13 "search"
+        [TEXT] 103x13 "Text" "Search"
+        [TEXT] 16x11 "Text" "⌘K"
+      [FRAME] 15x15 "bell"
+      [FRAME] 26x26 "Avatar" r999 layout=V gap= pad=/
+        [TEXT] 11x11 "Initials" "JL"
+    [FRAME] 1056x561 "Content" layout=V gap=16 pad=20/16
+      [FRAME] 1016x57 "Form header" layout=H gap= pad=/
+        [FRAME] 352x57 "Left" layout=V gap=6 pad=/
+          [FRAME] 76x13 "Back link" layout=H gap=6 pad=/
+            [FRAME] 13x13 "Frame"
+            [TEXT] 57x13 "Text" "Customers"
+          [FRAME] 352x38 "Heading" layout=V gap=3 pad=/
+            [TEXT] 142x22 "Title" "Create customer"
+            [TEXT] 352x13 "Subtitle" "Add a new record to the Customers list. Required fields are marked."
+      [FRAME] 1016x398 "Form card" r10 layout=V gap= pad=/
+        [FRAME] 1016x35 "Section / Customer details" layout=H gap= pad=20/11
+          [TEXT] 90x13 "Title" "Customer details"
+          [TEXT] 63x12 "Note" "Who they are"
+        [FRAME] 1016x95 "Grid" layout=H gap=12 pad=16/16
+          [FRAME] 232x47 "Field / First name" layout=V gap=5 pad=/
+            [FRAME] 59x12 "Label row" layout=H gap=2 pad=/
+              [TEXT] 51x12 "Label" "First name"
+              [TEXT] 6x12 "Required" "*"
+            [FRAME] 232x30 "Input" r7 layout=H gap= pad=9/
+              [TEXT] 26x13 "Value" "June"
+          [FRAME] 232x47 "Field / Last name" layout=V gap=5 pad=/
+            [FRAME] 58x12 "Label row" layout=H gap=2 pad=/
+              [TEXT] 50x12 "Label" "Last name"
+              [TEXT] 6x12 "Required" "*"
+            [FRAME] 232x30 "Input" r7 layout=H gap= pad=9/
+              [TEXT] 20x13 "Value" "Lee"
+          [FRAME] 232x63 "Field / Email" layout=V gap=5 pad=/
+            [FRAME] 34x12 "Label row" layout=H gap=2 pad=/
+              [TEXT] 26x12 "Label" "Email"
+              [TEXT] 6x12 "Required" "*"
+            [FRAME] 232x30 "Input" r7 layout=H gap= pad=9/
+              [TEXT] 87x13 "Value" "june@acme.com"
+            [TEXT] 124x11 "Hint" "Used for sign-in and receipts"
+          [FRAME] 232x47 "Field / Company" layout=V gap=5 pad=/
+            [FRAME] 46x12 "Label row" layout=H gap=2 pad=/
+              [TEXT] 46x12 "Label" "Company"
+            [FRAME] 232x30 "Input" r7 layout=H gap= pad=9/
+              [TEXT] 52x13 "Value" "Acme Inc."
+        [RECTANGLE] 1016x1 "Divider"
+        [FRAME] 1016x35 "Section / Plan & billing" layout=H gap= pad=20/11
+          [TEXT] 68x13 "Title" "Plan & billing"
+          [TEXT] 87x12 "Note" "Commercial terms"
+        [FRAME] 1016x95 "Grid" layout=H gap=12 pad=16/16
+          [FRAME] 232x47 "Field / Plan" layout=V gap=5 pad=/
+            [FRAME] 29x12 "Label row" layout=H gap=2 pad=/
+              [TEXT] 21x12 "Label" "Plan"
+              [TEXT] 6x12 "Required" "*"
+            [FRAME] 232x30 "Input" r7 layout=H gap= pad=9/
+              [TEXT] 54x13 "Value" "Enterprise"
+              [FRAME] 12x12 "Frame"
+          [FRAME] 232x47 "Field / Billing account" layout=V gap=5 pad=/
+            [FRAME] 71x12 "Label row" layout=H gap=2 pad=/
+              [TEXT] 71x12 "Label" "Billing account"
+            [FRAME] 232x30 "Input" r7 layout=H gap= pad=9/
+              [TEXT] 65x13 "Value" "acct_1P4xZ2"
+              [FRAME] 12x12 "Frame"
+          [FRAME] 232x47 "Field / Seats" layout=V gap=5 pad=/
+            [FRAME] 27x12 "Label row" layout=H gap=2 pad=/
+              [TEXT] 27x12 "Label" "Seats"
+            [FRAME] 232x30 "Input" r7 layout=H gap= pad=9/
+              [TEXT] 14x13 "Value" "24"
+          [FRAME] 232x63 "Field / Customer ID" layout=V gap=5 pad=/
+            [FRAME] 60x12 "Label row" layout=H gap=2 pad=/
+              [TEXT] 60x12 "Label" "Customer ID"
+            [FRAME] 232x30 "Input" r7 layout=H gap= pad=9/
+              [TEXT] 79x13 "Value" "cus_QN7dRk42"
+            [TEXT] 91x11 "Hint" "Generated, read-only"
+        [RECTANGLE] 1016x1 "Divider"
+        [FRAME] 1016x35 "Section / Status & notes" layout=H gap= pad=20/11
+          [TEXT] 76x13 "Title" "Status & notes"
+          [TEXT] 40x12 "Note" "Optional"
+        [FRAME] 1016x101 "Grid" layout=H gap=12 pad=16/16
+          [FRAME] 984x69 "Field / Notes" layout=V gap=5 pad=/
+            [FRAME] 29x12 "Label row" layout=H gap=2 pad=/
+              [TEXT] 29x12 "Label" "Notes"
+            [FRAME] 984x52 "Textarea" r7 layout=H gap= pad=9/8
+              [TEXT] 275x13 "Value" "Anything the team should know before the first call…"
+      [FRAME] 1016x58 "Form footer" layout=H gap= pad=/14
+        [TEXT] 266x12 "Hint" "Changes are saved to the Customers index immediately."
+        [FRAME] 284x30 "Actions" layout=H gap=8 pad=/
+          [FRAME] 61x30 "Button / Cancel" r7 layout=H gap= pad=12/
+            [TEXT] 37x13 "Text" "Cancel"
+          [FRAME] 78x30 "Button / Save draft" r7 layout=H gap= pad=12/
+            [TEXT] 54x13 "Text" "Save draft"
+          [FRAME] 129x30 "Button / Create" r7 layout=H gap=5 pad=12/
+            [FRAME] 12x12 "Frame"
+            [TEXT] 88x13 "Text" "Create customer"
+
+######## FRAME "Modal / Delete customer" 400x180
+[FRAME] 400x180 "Modal / Delete customer" r12 layout=V gap=12 pad=18/18
+  [FRAME] 364x43 "Header" layout=H gap=10 pad=/
+    [FRAME] 32x32 "Icon" r999 layout=V gap= pad=/
+      [FRAME] 15x15 "Frame"
+    [FRAME] 310x43 "Text" layout=V gap=3 pad=/
+      [TEXT] 108x16 "Title" "Delete June Lee?"
+      [TEXT] 310x24 "Body" "This permanently removes the customer, their projects and billing history. This cannot be undone."
+  [FRAME] 364x47 "Confirm field" layout=V gap=5 pad=/
+    [TEXT] 130x12 "Label" "Type "June Lee" to confirm"
+    [FRAME] 364x30 "Input" r7 layout=H gap= pad=9/
+      [TEXT] 48x13 "Value" "June Lee"
+  [FRAME] 364x30 "Footer" layout=H gap=8 pad=/
+    [FRAME] 61x30 "Button / Cancel" r7 layout=H gap= pad=12/
+      [TEXT] 37x13 "Text" "Cancel"
+    [FRAME] 111x30 "Button / Delete" r7 layout=H gap= pad=12/
+      [TEXT] 87x13 "Text" "Delete customer"

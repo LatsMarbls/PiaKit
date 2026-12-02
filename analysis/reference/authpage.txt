@@ -1,0 +1,123 @@
+
+######## FRAME "Auth / Login · split brand" 1280x720
+[FRAME] 1280x720 "Auth / Login · split brand" r12 layout=H gap=0 pad=0/0
+  [FRAME] 520x720 "Brand panel" layout=V gap=0 pad=40/40
+    [FRAME] 98x26 "Wordmark" layout=H gap=9 pad=0/0
+      [FRAME] 26x26 "Brand mark" r8 layout=V gap=0 pad=0/0
+      [TEXT] 63x16 "Text" "Acme Inc."
+    [FRAME] 400x234 "Pitch" layout=V gap=14 pad=0/0
+      [TEXT] 400x66 "Headline" "Run your workspace without the busywork."
+      [TEXT] 380x38 "Body" "Customers, projects and billing in one place — with the reports your team actually reads."
+      [FRAME] 400x102 "Quote" r10 layout=V gap=10 pad=16/16
+    [FRAME] 180x12 "Foot" layout=H gap=8 pad=0/0
+      [FRAME] 12x12 "shield-check"
+      [TEXT] 160x12 "Text" "SOC 2 Type II · SSO on Enterprise"
+  [FRAME] 760x720 "Form panel" layout=V gap=0 pad=40/40
+    [FRAME] 320x440 "Form" layout=V gap=18 pad=0/0
+      [FRAME] 171x44 "Head" layout=V gap=6 pad=0/0
+      [FRAME] 320x84 "Social" layout=V gap=8 pad=0/0
+      [FRAME] 320x12 "Divider row" layout=H gap=10 pad=0/0
+      [FRAME] 320x128 "Fields" layout=V gap=14 pad=0/0
+      [FRAME] 320x14 "Row" layout=H gap=0 pad=0/0
+      [FRAME] 320x38 "Button / Sign in" r8 layout=H gap=6 pad=14/0
+      [TEXT] 320x12 "Footer" "New to Acme? Create an account"
+
+######## FRAME "Auth / Login · centered card" 1280x720
+[FRAME] 1280x720 "Auth / Login · centered card" r12 layout=H gap=0 pad=0/0
+  [FRAME] 1280x720 "Backdrop" layout=V gap=0 pad=40/40
+    [FRAME] 380x480 "Stack" layout=V gap=20 pad=0/0
+      [FRAME] 380x448 "Card" r14 layout=V gap=16 pad=28/28
+      [TEXT] 180x12 "Footer" "Don't have an account? Start free trial"
+
+######## FRAME "Auth / Login · dark" 1280x720
+[FRAME] 1280x720 "Auth / Login · dark" r12 layout=H gap=0 pad=0/0
+  [FRAME] 1280x720 "Backdrop" layout=V gap=0 pad=40/40
+    [FRAME] 344x492 "Form" layout=V gap=20 pad=0/0
+      [FRAME] 209x78 "Head" layout=V gap=10 pad=0/0
+      [FRAME] 344x128 "Fields" layout=V gap=14 pad=0/0
+      [FRAME] 165x14 "Check / Keep me signed in for 30 days" layout=H gap=7 pad=0/0
+      [FRAME] 344x38 "Button / Continue" r8 layout=H gap=6 pad=14/0
+      [FRAME] 344x12 "Divider row" layout=H gap=10 pad=0/0
+      [FRAME] 344x38 "Social row" layout=H gap=8 pad=0/0
+      [FRAME] 344x32 "Callout" r8 layout=H gap=8 pad=10/10
+      [TEXT] 344x12 "Footer" "By continuing you agree to the Terms and Privacy Policy."
+
+######## FRAME "Auth / Login · showcase" 1280x720
+[FRAME] 1280x720 "Auth / Login · showcase" r12 layout=H gap=0 pad=0/0
+  [FRAME] 560x720 "Form panel" layout=V gap=0 pad=40/40
+    [FRAME] 91x24 "Wordmark" layout=H gap=9 pad=0/0
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap=0 pad=0/0
+      [TEXT] 58x15 "Text" "Acme Inc."
+    [FRAME] 360x354 "Form" layout=V gap=16 pad=0/0
+      [FRAME] 227x45 "Head" layout=V gap=5 pad=0/0
+      [FRAME] 360x127 "Fields" layout=V gap=13 pad=0/0
+      [FRAME] 109x14 "Check / Keep me signed in" layout=H gap=7 pad=0/0
+      [FRAME] 360x38 "Button / Sign in" r8 layout=H gap=6 pad=14/0
+      [FRAME] 360x12 "Divider row" layout=H gap=10 pad=0/0
+      [FRAME] 360x38 "Social row" layout=H gap=8 pad=0/0
+    [FRAME] 480x12 "Foot" layout=H gap=0 pad=0/0
+      [TEXT] 87x12 "Text" "© 2024 Acme Inc."
+      [FRAME] 119x12 "Links" layout=H gap=12 pad=0/0
+  [FRAME] 720x720 "Visual panel" layout=V gap=18 pad=40/40
+    [FRAME] 560x262 "Tiles" layout=H gap=12 pad=0/0
+      [FRAME] 268x125 "Tile / Customers" r10 layout=V gap=8 pad=14/14
+      [FRAME] 268x125 "Tile / Projects" r10 layout=V gap=8 pad=14/14
+      [FRAME] 268x125 "Tile / Reports" r10 layout=V gap=8 pad=14/14
+      [FRAME] 268x125 "Tile / MRR" r10 layout=V gap=8 pad=14/14
+    [FRAME] 560x70 "Quote" r10 layout=V gap=8 pad=16/16
+      [TEXT] 528x18 "Quote" ""Every team finally sees the same numbers. That alone paid for it.""
+      [TEXT] 148x12 "Name" "Priya Nair · COO, Lumen Studio"
+
+######## FRAME "Auth / Forgot password · send email" 1280x720
+[FRAME] 1280x720 "Auth / Forgot password · send email" r12 layout=H gap=0 pad=0/0
+  [FRAME] 520x720 "Form panel" layout=V gap=0 pad=48/48
+    [FRAME] 352x400 "Form" layout=V gap=18 pad=0/0
+      [FRAME] 88x12 "Back" layout=H gap=6 pad=0/0
+      [FRAME] 40x40 "Icon" r10 layout=V gap=0 pad=0/0
+      [FRAME] 340x65 "Head" layout=V gap=6 pad=0/0
+      [FRAME] 352x75 "Fields" layout=V gap=13 pad=0/0
+      [FRAME] 352x38 "Button / Send reset code" r8 layout=H gap=6 pad=14/0
+      [FRAME] 352x50 "Note" r8 layout=H gap=8 pad=10/10
+      [TEXT] 197x12 "Footer" "No access to that inbox? Contact support"
+  [FRAME] 760x720 "Aside panel" layout=V gap=0 pad=40/40
+    [FRAME] 91x24 "Wordmark" layout=H gap=9 pad=0/0
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap=0 pad=0/0
+      [TEXT] 58x15 "Text" "Acme Inc."
+    [FRAME] 400x218 "Content" layout=V gap=16 pad=0/0
+      [TEXT] 380x25 "Heading" "Recovery in three steps"
+      [FRAME] 400x177 "Steps" layout=V gap=12 pad=0/0
+    [FRAME] 168x12 "Foot" layout=H gap=8 pad=0/0
+      [FRAME] 12x12 "lock"
+      [TEXT] 148x12 "Text" "Encrypted in transit and at rest."
+
+######## FRAME "Auth / Forgot password · verify code" 1280x720
+[FRAME] 1280x720 "Auth / Forgot password · verify code" r12 layout=H gap=0 pad=0/0
+  [FRAME] 1280x720 "Backdrop" layout=V gap=0 pad=40/40
+    [FRAME] 420x425 "Card" r14 layout=V gap=18 pad=28/28
+      [FRAME] 340x112 "Head" layout=V gap=10 pad=0/0
+      [FRAME] 364x87 "Code" layout=V gap=8 pad=0/0
+      [FRAME] 364x38 "Button / Verify code" r8 layout=H gap=6 pad=14/0
+      [FRAME] 364x12 "Divider row" layout=H gap=10 pad=0/0
+      [FRAME] 364x48 "Alt" layout=V gap=8 pad=0/0
+
+######## FRAME "Auth / Forgot password · set new password" 1280x720
+[FRAME] 1280x720 "Auth / Forgot password · set new password" r12 layout=H gap=0 pad=0/0
+  [FRAME] 800x720 "Form panel" layout=V gap=0 pad=40/40
+    [FRAME] 352x458 "Form" layout=V gap=18 pad=0/0
+      [FRAME] 235x14 "Steps" layout=H gap=6 pad=0/0
+      [FRAME] 332x64 "Head" layout=V gap=5 pad=0/0
+      [FRAME] 352x258 "Fields" layout=V gap=13 pad=0/0
+      [FRAME] 352x38 "Button / Reset password and sign in" r8 layout=H gap=6 pad=14/0
+      [TEXT] 352x12 "Footer" "You'll be signed out of all other devices."
+  [FRAME] 480x720 "Aside panel" layout=V gap=0 pad=40/40
+    [FRAME] 91x24 "Wordmark" layout=H gap=9 pad=0/0
+      [FRAME] 24x24 "Brand mark" r7 layout=V gap=0 pad=0/0
+      [TEXT] 58x15 "Text" "Acme Inc."
+    [FRAME] 400x224 "Checklist" layout=V gap=12 pad=0/0
+      [FRAME] 185x35 "Head" layout=V gap=5 pad=0/0
+      [FRAME] 400x51 "Tip" r9 layout=H gap=12 pad=12/12
+      [FRAME] 400x51 "Tip" r9 layout=H gap=12 pad=12/12
+      [FRAME] 400x51 "Tip" r9 layout=H gap=12 pad=12/12
+    [FRAME] 231x12 "Foot" layout=H gap=8 pad=0/0
+      [FRAME] 12x12 "shield-check"
+      [TEXT] 211x12 "Text" "Password checked against known breaches."
