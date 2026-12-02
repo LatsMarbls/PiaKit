@@ -48,7 +48,6 @@ export const navGroups: NavGroup[] = [
     label: "Platform",
     items: [
       { label: "Inbox", href: "/inbox", icon: Inbox, count: 12 },
-      { label: "Customers", href: "/customers", icon: Users },
       { label: "Projects", href: "/projects", icon: Folder },
       { label: "Calendar", href: "/calendar", icon: Calendar },
       { label: "Team", href: "/team", icon: Users },
@@ -80,12 +79,6 @@ export const navGroups: NavGroup[] = [
 ];
 
 export const pageMeta: Record<string, { title: string; subtitle?: string; group?: string }> = {
-  "/customers": {
-    title: "Customers",
-    subtitle:
-      "Customer records with plan, status and last activity — search, filter and sort across every tab.",
-    group: "Workspace",
-  },
   "/projects": { title: "Projects", group: "Workspace" },
   "/activity": { title: "Activity Log", group: "Workspace" },
   "/reports": { title: "Reports", group: "Workspace" },

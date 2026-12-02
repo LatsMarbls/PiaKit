@@ -296,7 +296,7 @@ src/
   app/
     (auth)/           six auth routes
     (console)/        ten console routes
-    (app)/            generic customers + kit reference app
+    (app)/            kit and reference module placeholders
     api/auth/         Better Auth handler
   components/
     ui/               shadcn primitives + local primitives
@@ -304,7 +304,7 @@ src/
     starter/          exact Starter Kit blocks (auth, console shell, security, dialogs)
   db/                 Drizzle schema (auth + RBAC) and D1 access
   lib/                auth, auth-client, email
-  modules/            domain data/columns (starter + customers reference)
+  modules/            domain data/columns for the starter reference
 drizzle/
   migrations/         generated SQL
   seed.sql            permissions, roles, default Super Admin
@@ -376,8 +376,6 @@ Implemented in this rebuild:
 
 Remaining gaps:
 
-- The Customers reference module uses an in-memory list for create/edit/import/archive; it is not backed by D1
-  yet.
 - The e2e suite seeds only `dev@latsmarbls.com`, so Viewer 403 and last-Super-Admin rejection are enforced
   in `service.ts`/`guards.ts` but not yet exercised by a browser test.
 - MFA setup uses a generated secret and the app's placeholder QR panel; scanning works by entering the

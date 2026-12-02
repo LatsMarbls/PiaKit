@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/patterns/page/page-header";
 import { Panel } from "@/components/patterns/data/panel";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function PlaceholderPage({ params }: PageProps) {
   const { slug } = await params;
   const href = `/${slug.join("/")}`;
+  if (href === "/customers" || href.startsWith("/customers/")) notFound();
   const meta = pageMeta[href];
   const title = meta?.title ?? titleize(slug[slug.length - 1] ?? "Page");
 

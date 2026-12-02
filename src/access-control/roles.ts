@@ -36,7 +36,7 @@ export const systemRoles: SystemRoleSeed[] = [
   {
     key: "support",
     name: "Support",
-    description: "Read records and reply to customers",
+    description: "Read records and reply to members",
     locked: false,
     permissions: ["members.view"],
   },

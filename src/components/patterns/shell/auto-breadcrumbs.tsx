@@ -9,13 +9,6 @@ export function AutoBreadcrumbs() {
   const pathname = usePathname();
 
   const items = React.useMemo<Crumb[]>(() => {
-    if (pathname.startsWith("/customers/") && pathname !== "/customers") {
-      return [
-        { label: "Workspace" },
-        { label: "Customers", href: "/customers" },
-        { label: "Customer" },
-      ];
-    }
     const meta = pageMeta[pathname];
     if (meta) {
       return [{ label: meta.group ?? "Workspace" }, { label: meta.title }];

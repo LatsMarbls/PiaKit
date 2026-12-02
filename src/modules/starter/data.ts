@@ -111,7 +111,7 @@ export const roles: RoleRow[] = [
   {
     id: "support",
     name: "Support",
-    description: "Read records and reply to customers",
+    description: "Read records and reply to members",
     permissions: "2 of 15",
     members: "4 members",
   },

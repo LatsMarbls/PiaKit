@@ -112,24 +112,3 @@ test("preferences persist and reset", async ({ page }) => {
   await expect(page.getByText("Light active")).toBeVisible();
 });
 
-test("customers can be created, edited and archived", async ({ page }) => {
-  await login(page);
-  await page.goto("/customers");
-
-  await page.getByRole("button", { name: "Create customer" }).click();
-  await page.getByLabel("Full name").fill("Test Customer");
-  await page.getByLabel("Email").fill("test.customer@example.com");
-  await page.getByLabel("Company").fill("Test Co");
-  await page.getByRole("button", { name: "Create customer" }).last().click();
-  await expect(page.getByText("Test Customer").first()).toBeVisible();
-
-  await page.getByRole("button", { name: "Edit Test Customer" }).click();
-  await page.getByLabel("Company").fill("Updated Co");
-  await page.getByRole("button", { name: "Save changes" }).click();
-  await expect(page.getByText("Customer updated")).toBeVisible();
-
-  page.once("dialog", (dialog) => dialog.accept());
-  await page.getByRole("button", { name: "Archive Test Customer" }).click();
-  await expect(page.getByText("Test Customer").first()).toBeVisible();
-});
-
