@@ -149,43 +149,6 @@ export async function archiveRole(db: AppDb, actorId: string, roleId: string) {
   ] as unknown as Parameters<typeof db.batch>[0]);
 }
 
-export async function deleteRole(
-  db: AppDb,
-  actorId: string,
-  roleId: string,
-  options: { unassignMembers?: boolean } = {}
-) {
-  const role = await getRole(db, roleId);
-  assertRoleEditable(role);
-
-  const [row] = await db
-    .select({ total: count() })
-    .from(user)
-    .where(eq(user.roleId, roleId));
-  const members = Number(row?.total ?? 0);
-
-  if (members > 0 && !options.unassignMembers) {
-    throw new AccessControlError(
-      `This role has ${members} member(s). Reassign them or enable unassignMembers.`
-    );
-  }
-
-  await db.batch([
-    ...(members > 0
-      ? [db.update(user).set({ roleId: null }).where(eq(user.roleId, roleId))]
-      : []),
-    db.delete(roles).where(eq(roles.id, roleId)),
-    db.insert(auditLogs).values({
-      id: crypto.randomUUID(),
-      actorId,
-      action: "role.delete",
-      targetType: "role",
-      targetId: roleId,
-      meta: JSON.stringify({ name: role.name, members }),
-    }),
-  ] as unknown as Parameters<typeof db.batch>[0]);
-}
-
 export async function assignRole(
   db: AppDb,
   actorId: string,

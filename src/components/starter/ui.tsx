@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { StatusBadge, type StatusTone } from "@/components/ui/status-badge";
@@ -258,34 +258,6 @@ export function StarterTabs({
   );
 }
 
-export function SearchBox({
-  placeholder,
-  shortcut,
-  width = 200,
-  height = 32,
-  className,
-}: {
-  placeholder: string;
-  shortcut?: string;
-  width?: number;
-  height?: number;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex items-center gap-2 rounded-md bg-muted px-2.5 text-[12px] text-muted-foreground",
-        className
-      )}
-      style={{ width, height }}
-    >
-      <Search className="size-3 shrink-0" />
-      <span className="flex-1 truncate">{placeholder}</span>
-      {shortcut ? <MiniKbd>{shortcut}</MiniKbd> : null}
-    </div>
-  );
-}
-
 export function SearchInput({
   value,
   onChange,
@@ -363,55 +335,6 @@ export function MiniKbd({ children }: { children: React.ReactNode }) {
     <span className="rounded-sm border border-border bg-card px-1 font-mono text-[9px] leading-4 text-muted-foreground">
       {children}
     </span>
-  );
-}
-
-export function SelectPill({
-  value,
-  width,
-  className,
-}: {
-  value: string;
-  width?: number;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex h-8 items-center justify-between gap-2 rounded-[7px] border border-border bg-card px-2.5 text-[12px]",
-        className
-      )}
-      style={{ width }}
-    >
-      <span className="truncate">{value}</span>
-      <ChevronDown className="size-3 text-muted-foreground" />
-    </div>
-  );
-}
-
-export function Notice({
-  icon: Icon,
-  children,
-  tone = "muted",
-  className,
-}: {
-  icon?: React.ComponentType<{ className?: string }>;
-  children: React.ReactNode;
-  tone?: "muted" | "success";
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex items-start gap-2 rounded-lg px-2.5 py-2.5 text-[11px] leading-4",
-        tone === "muted" && "bg-muted text-neutral-600 dark:text-neutral-300",
-        tone === "success" && "bg-success-soft text-success",
-        className
-      )}
-    >
-      {Icon ? <Icon className="mt-px size-3.5 shrink-0" /> : null}
-      <span>{children}</span>
-    </div>
   );
 }
 

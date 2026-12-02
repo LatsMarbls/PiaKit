@@ -8,7 +8,6 @@ import {
   archiveRole,
   assignRole,
   createRole,
-  deleteRole,
   updateRole,
 } from "./service";
 
@@ -54,17 +53,6 @@ export async function archiveRoleAction(roleId: string): Promise<ActionResult> {
   try {
     const principal = await requirePermission("roles.delete");
     await archiveRole(getDb(), principal.adminId, roleId);
-    revalidatePath("/roles");
-    return { ok: true };
-  } catch (error) {
-    return failure(error);
-  }
-}
-
-export async function deleteRoleAction(roleId: string): Promise<ActionResult> {
-  try {
-    const principal = await requirePermission("roles.delete");
-    await deleteRole(getDb(), principal.adminId, roleId);
     revalidatePath("/roles");
     return { ok: true };
   } catch (error) {

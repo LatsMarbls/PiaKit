@@ -20,12 +20,3 @@ export function applyAccent(accent: string) {
   root.style.setProperty("--primary-foreground", readableForeground(colour));
   root.style.setProperty("--brand-soft", `color-mix(in srgb, ${colour} 14%, transparent)`);
 }
-
-export function clearAccent() {
-  const root = document.documentElement;
-  root.style.removeProperty("--brand");
-  root.style.removeProperty("--ring");
-  root.style.removeProperty("--primary");
-  root.style.removeProperty("--primary-foreground");
-  root.style.removeProperty("--brand-soft");
-}

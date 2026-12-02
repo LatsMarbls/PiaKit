@@ -130,10 +130,6 @@ export function AuthShell({
   );
 }
 
-export function BrandFootText({ children }: { children: React.ReactNode }) {
-  return <span>{children}</span>;
-}
-
 export function BrandFootLinks() {
   return (
     <span className="flex items-center gap-3.5">
@@ -283,27 +279,6 @@ export function PasswordInput({
         {visible ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
       </button>
     </div>
-  );
-}
-
-export function AuthButton({
-  children,
-  icon = true,
-  onClick,
-}: {
-  children: React.ReactNode;
-  icon?: boolean;
-  onClick?: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex h-[42px] w-full items-center justify-center gap-1.5 rounded-lg bg-neutral-900 text-[13px] font-medium text-white transition-colors hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
-    >
-      {children}
-      {icon ? <ArrowRight className="size-3.5" /> : null}
-    </button>
   );
 }
 
@@ -514,10 +489,4 @@ export function Requirements({ checked = 1 }: { checked?: number }) {
   );
 }
 
-export function AuthCard({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="rounded-lg border border-border bg-card p-3 text-[11px] leading-4">
-      {children}
-    </div>
-  );
-}
+

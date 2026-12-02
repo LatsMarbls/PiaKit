@@ -62,13 +62,3 @@ export function humanizePermission(key: string) {
 function titleCase(value: string) {
   return value.replace(/\b\w/g, (char) => char.toUpperCase());
 }
-
-export function permissionsByModule() {
-  const modules = new Map<PermissionModule, CatalogEntry[]>();
-  for (const entry of catalogEntries) {
-    const list = modules.get(entry.module) ?? [];
-    list.push(entry);
-    modules.set(entry.module, list);
-  }
-  return [...modules.entries()].map(([module, entries]) => ({ module, entries }));
-}

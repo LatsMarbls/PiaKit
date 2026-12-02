@@ -7,8 +7,6 @@ import {
   FileText,
   Folder,
   Inbox,
-  LayoutGrid,
-  List,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -93,8 +91,3 @@ export const pageMeta: Record<string, { title: string; subtitle?: string; group?
   "/billing": { title: "Billing", group: "Insights" },
   "/kit": { title: "Kit", group: "Reference" },
 };
-
-export const viewToggleOptions = [
-  { value: "list", icon: List },
-  { value: "grid", icon: LayoutGrid },
-] as const;

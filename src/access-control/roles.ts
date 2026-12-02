@@ -49,8 +49,6 @@ export const systemRoles: SystemRoleSeed[] = [
   },
 ];
 
-export const editableDefaultRoles = systemRoles.filter((role) => !role.locked);
-
 export function permissionsForSeed(role: SystemRoleSeed): PermissionKey[] {
   return role.permissions === "*" ? allPermissionKeys : role.permissions;
 }
