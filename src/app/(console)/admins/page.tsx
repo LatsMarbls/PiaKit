@@ -3,7 +3,7 @@ import { getPrincipal } from "@/access-control/principal";
 import { listAuditEvents } from "@/access-control/audit";
 import { getDb } from "@/db";
 import { invitations, roles, session, user } from "@/db/schema";
-import type { AdminRow } from "@/modules/starter/data";
+import type { AdminRow } from "@/types/admin";
 import AdminsView from "./admins-view";
 
 export const dynamic = "force-dynamic";

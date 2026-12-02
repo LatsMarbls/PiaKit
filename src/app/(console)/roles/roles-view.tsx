@@ -3,26 +3,18 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Archive, History, Lock, Plus, Search, Shield, UserCog } from "lucide-react";
+import { Archive, History, Lock, Plus, Shield, UserCog } from "lucide-react";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { archiveRoleAction } from "@/access-control/actions";
+import type { RoleListItem } from "@/types/role";
 import {
   IconBtn,
   PageTitle,
   Panel,
   Pill,
+  SearchInput,
   StarterTabs,
 } from "@/components/starter/ui";
-
-export type RoleListItem = {
-  id: string;
-  name: string;
-  description: string;
-  permissions: string;
-  members: string;
-  isLocked: boolean;
-  isSuperAdmin: boolean;
-};
 
 export function RolesView({
   roles,
@@ -79,15 +71,12 @@ export function RolesView({
       {tab === "roles" ? (
         <>
           <div className="flex items-center gap-2">
-            <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground" />
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search role name or description…"
-                className="h-[30px] w-[260px] rounded-[7px] border border-border bg-card pr-2.5 pl-8 text-[12px] outline-none focus:border-ring"
-              />
-            </div>
+            <SearchInput
+              value={query}
+              onChange={setQuery}
+              placeholder="Search role name or description…"
+              width={260}
+            />
           </div>
 
           <Panel className="overflow-hidden table-reveal" radius={12}>

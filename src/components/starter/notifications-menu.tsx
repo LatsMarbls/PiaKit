@@ -12,15 +12,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-type Notification = {
-  id: string;
-  title: string;
-  actor: string;
-  when: string;
-};
+import type { NotificationItem } from "@/types/notification";
 
 export function NotificationsMenu() {
-  const [items, setItems] = React.useState<Notification[]>([]);
+  const [items, setItems] = React.useState<NotificationItem[]>([]);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -30,7 +25,7 @@ export function NotificationsMenu() {
     try {
       const response = await fetch("/api/notifications");
       if (!response.ok) throw new Error("Unable to load notifications.");
-      const data = (await response.json()) as { items: Notification[] };
+      const data = (await response.json()) as { items: NotificationItem[] };
       setItems(data.items);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Unable to load notifications.");

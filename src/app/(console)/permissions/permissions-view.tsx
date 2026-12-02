@@ -3,9 +3,9 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Download, KeySquare, Search, Table2 } from "lucide-react";
+import { Download, KeySquare, Table2 } from "lucide-react";
 import { ConsoleShell } from "@/components/starter/console-shell";
-import { Btn, PageTitle, Panel, StarterTabs } from "@/components/starter/ui";
+import { Btn, PageTitle, Panel, SearchInput, StarterTabs } from "@/components/starter/ui";
 import {
   PermissionModuleHead,
   PermissionRoleDots,
@@ -13,7 +13,7 @@ import {
 import type {
   PermissionRow,
   RoleColumn,
-} from "@/access-control/queries";
+} from "@/types/permissions";
 import { cn } from "@/lib/utils";
 import { downloadCsv } from "@/lib/csv";
 
@@ -101,15 +101,13 @@ export function PermissionsView({
       />
 
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground" />
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search permission or module…"
-            className="h-8 w-[300px] rounded-[7px] border border-border bg-card pr-2.5 pl-8 text-[12px] outline-none focus:border-ring"
-          />
-        </div>
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          placeholder="Search permission or module…"
+          width={300}
+          height={32}
+        />
         {filters.map((item) => (
           <button
             key={item.id}

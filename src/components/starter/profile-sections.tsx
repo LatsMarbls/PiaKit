@@ -1,14 +1,7 @@
 import { BadgeCheck } from "lucide-react";
 import { Panel, StarterAvatar } from "@/components/starter/ui";
 import { SecurityCard } from "@/components/starter/security-card";
-
-export type ProfileAdmin = {
-  name: string;
-  email: string;
-  roleName: string;
-  image?: string | null;
-  phone?: string | null;
-};
+import type { ProfileAdmin } from "@/types/profile";
 
 function initials(name: string) {
   return name

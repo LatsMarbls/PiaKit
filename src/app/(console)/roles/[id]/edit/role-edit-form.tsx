@@ -9,14 +9,7 @@ import { updateRoleAction } from "@/access-control/actions";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { Btn, LabelRow, Panel, Pill, StarterTabs } from "@/components/starter/ui";
 import { PermissionGroupsEdit } from "@/components/starter/console-parts";
-
-export type RoleEditData = {
-  id: string;
-  name: string;
-  description: string;
-  createdLabel: string;
-  isLocked: boolean;
-};
+import type { RoleEditData } from "@/types/role";
 
 export function RoleEditForm({
   role,

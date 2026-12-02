@@ -303,8 +303,9 @@ src/
     patterns/         shell, page framing, data, templates
     starter/          exact Starter Kit blocks (auth, console shell, security, dialogs)
   db/                 Drizzle schema (auth + RBAC) and D1 access
-  lib/                auth, auth-client, email
+  lib/                auth, auth-client, email, csv
   modules/            domain data/columns for the starter reference
+  types/              shared TypeScript contracts (admin, roles, permissions, auth, audit)
 drizzle/
   migrations/         generated SQL
   seed.sql            permissions, roles, default Super Admin

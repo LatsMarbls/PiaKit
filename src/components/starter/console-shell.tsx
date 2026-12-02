@@ -18,7 +18,8 @@ import {
   ConsoleSearchProvider,
 } from "@/components/starter/console-search";
 import { NotificationsMenu } from "@/components/starter/notifications-menu";
-import { usePrincipal, type PrincipalUser } from "@/access-control/principal-context";
+import { usePrincipal } from "@/access-control/principal-context";
+import type { PrincipalUser } from "@/types/principal";
 import { cn } from "@/lib/utils";
 
 type Crumb = { label: string; href?: string };

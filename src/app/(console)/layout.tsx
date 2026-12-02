@@ -5,8 +5,8 @@ import { getDb } from "@/db";
 import { user as adminTable } from "@/db/schema";
 import {
   PrincipalProvider,
-  type PrincipalUser,
 } from "@/access-control/principal-context";
+import type { PrincipalUser } from "@/types/principal";
 import { ThemePreference } from "@/components/starter/theme-preference";
 
 function initials(name: string) {

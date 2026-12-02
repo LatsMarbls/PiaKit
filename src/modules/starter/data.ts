@@ -1,20 +1,7 @@
-export type AdminStatus = "active" | "invited" | "suspended" | "archived";
-export type RoleName = "Owner" | "Admin" | "Support" | "Viewer";
+import type { AdminRow } from "@/types/admin";
 
-export type AdminRow = {
-  id: string;
-  name: string;
-  email: string;
-  initials: string;
-  role: string;
-  roleId?: string | null;
-  status: AdminStatus;
-  mfa: boolean;
-  lastActive: string;
-  phone?: string | null;
-  pendingInviteId?: string;
-  createdAt?: number;
-};
+export type { AdminRow, AdminStatus } from "@/types/admin";
+export type RoleName = "Owner" | "Admin" | "Support" | "Viewer";
 
 export const admins: AdminRow[] = [
   {

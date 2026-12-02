@@ -6,7 +6,8 @@ import {
   rolesWithCounts,
 } from "@/access-control/service";
 import { getDb } from "@/db";
-import { RolesView, type RoleListItem } from "./roles-view";
+import { RolesView } from "./roles-view";
+import type { RoleListItem } from "@/types/role";
 
 export const dynamic = "force-dynamic";
 

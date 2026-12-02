@@ -233,7 +233,9 @@ export function StarterTabs({
             style={{ height: size }}
             className={cn(
               "relative -mb-px inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium transition-colors",
-              active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              active
+                ? "font-semibold text-foreground before:absolute before:inset-x-[-8px] before:inset-y-0 before:-z-10 before:rounded-md before:bg-muted/70"
+                : "text-muted-foreground hover:text-foreground"
             )}
           >
             {Icon ? <Icon className="size-3" /> : null}
@@ -243,8 +245,8 @@ export function StarterTabs({
             ) : null}
             <span
               className={cn(
-                "absolute inset-x-0 -bottom-px h-0.5 rounded-full",
-                active ? "bg-foreground" : "bg-transparent"
+                "absolute inset-x-0 -bottom-px rounded-full transition-all",
+                active ? "h-[2px] bg-foreground" : "h-0.5 bg-transparent"
               )}
             />
           </button>
@@ -278,6 +280,35 @@ export function SearchBox({
       <Search className="size-3 shrink-0" />
       <span className="flex-1 truncate">{placeholder}</span>
       {shortcut ? <MiniKbd>{shortcut}</MiniKbd> : null}
+    </div>
+  );
+}
+
+export function SearchInput({
+  value,
+  onChange,
+  placeholder,
+  width = 240,
+  height = 30,
+  className,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  width?: number;
+  height?: number;
+  className?: string;
+}) {
+  return (
+    <div className={cn("relative", className)} style={{ width }}>
+      <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground" />
+      <input
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
+        style={{ height }}
+        className="w-full rounded-[7px] border border-border bg-card pr-2.5 pl-8 text-[12px] outline-none focus:border-ring"
+      />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import {
   CheckCircle2,
   Copy,
@@ -282,11 +283,12 @@ export function MfaDialog({
               <div className="flex items-start gap-4">
                 {qrDataUrl ? (
                   <div className="rounded-md border border-border bg-white p-1.5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={qrDataUrl}
                       alt="Authenticator QR code"
-                      className="size-[126px]"
+                      width={126}
+                      height={126}
+                      unoptimized
                     />
                   </div>
                 ) : (

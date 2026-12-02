@@ -6,24 +6,7 @@ import { History, Info, Pencil, UserCog, Users } from "lucide-react";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { Panel, Pill, StarterTabs } from "@/components/starter/ui";
 import { MemberRow, PermissionGroupsView } from "@/components/starter/console-parts";
-type RoleShowMember = {
-  id: string;
-  name: string;
-  email: string;
-  initials: string;
-  status: "Active" | "Invited";
-  mfa: boolean;
-};
-
-export type RoleShowData = {
-  id: string;
-  name: string;
-  description: string;
-  permissionCount: number;
-  totalPermissions: number;
-  isLocked: boolean;
-  createdLabel: string;
-};
+import type { RoleShowData, RoleShowMember } from "@/types/role";
 
 export function RoleShowView({
   role,

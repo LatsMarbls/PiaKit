@@ -17,15 +17,7 @@ import {
 import { Btn, Pill } from "@/components/starter/ui";
 import { authClient } from "@/lib/auth-client";
 
-type SessionRow = {
-  id: string;
-  token: string;
-  userAgent: string | null;
-  ipAddress: string | null;
-  createdAt: Date;
-  updatedAt: Date;
-  current: boolean;
-};
+import type { SessionRow } from "@/types/session";
 
 function describeAgent(userAgent: string | null) {
   if (!userAgent) return "Unknown browser";

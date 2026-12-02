@@ -1,6 +1,7 @@
 import { getDb } from "@/db";
 import { permissionsForRoleIds, rolesWithCounts } from "./service";
-import { catalogEntries, type PermissionKey } from "./catalog";
+import { catalogEntries } from "./catalog";
+import type { PermissionRow, RoleColumn } from "@/types/permissions";
 import type { PermissionRole } from "@/modules/starter/data";
 
 const roleCode: Record<string, PermissionRole> = {
@@ -10,21 +11,7 @@ const roleCode: Record<string, PermissionRole> = {
   viewer: "vw",
 };
 
-export type PermissionRow = {
-  key: PermissionKey;
-  module: string;
-  label: string;
-  description: string;
-  granted: PermissionRole[];
-};
-
-export type RoleColumn = {
-  code: PermissionRole;
-  key: string;
-  name: string;
-  members: number;
-  permissionCount: number;
-};
+export type { PermissionRow, RoleColumn } from "@/types/permissions";
 
 export async function getPermissionData() {
   const db = getDb();

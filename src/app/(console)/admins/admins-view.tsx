@@ -14,7 +14,6 @@ import {
   List,
   Mail,
   RotateCcw,
-  Search,
   Shield,
   ShieldCheck,
   SlidersHorizontal,
@@ -29,13 +28,15 @@ import {
   LabelRow,
   PageTitle,
   Panel,
+  SearchInput,
   StarterAvatar,
+  StarterTabs,
 } from "@/components/starter/ui";
 import { StatusBadge, type StatusTone } from "@/components/ui/status-badge";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { inviteMember, revokeInvite, sendResetLink, setAdminStatus } from "./actions";
 import { assignRoleAction } from "@/access-control/actions";
-import type { AdminRow, AdminStatus } from "@/modules/starter/data";
+import type { AdminActivityRow, AdminCanManage as CanManage, AdminRow, AdminStatus } from "@/types/admin";
 import { cn } from "@/lib/utils";
 
 const statusTone: Record<AdminStatus, StatusTone> = {
@@ -52,21 +53,7 @@ const statusLabel: Record<AdminStatus, string> = {
   archived: "Archived",
 };
 
-export type AdminActivityRow = {
-  id: string;
-  when: string;
-  actor: string;
-  initials: string;
-  event: string;
-  reference: string;
-};
-
-type CanManage = {
-  invite: boolean;
-  reset: boolean;
-  archive: boolean;
-  assign: boolean;
-};
+export type { AdminActivityRow } from "@/types/admin";
 
 function AdminActions({
   admin,
@@ -701,31 +688,14 @@ export default function AdminsView({
         }
       />
 
-      <div className="flex items-center gap-5 border-b border-border">
-        {[
-          { id: "admins", label: "Admins", icon: Shield },
-          { id: "activity", label: "Activity Logs", icon: History },
-        ].map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setTab(item.id)}
-            className={cn(
-              "relative -mb-px flex h-7 items-center gap-1.5 text-[13px] font-medium",
-              tab === item.id ? "text-foreground" : "text-muted-foreground"
-            )}
-          >
-            <item.icon className="size-3" />
-            {item.label}
-            <span
-              className={cn(
-                "absolute inset-x-0 -bottom-px h-0.5 rounded-full",
-                tab === item.id ? "bg-foreground" : "bg-transparent"
-              )}
-            />
-          </button>
-        ))}
-      </div>
+      <StarterTabs
+        items={[
+          { value: "admins", label: "Admins", icon: Shield },
+          { value: "activity", label: "Activity Logs", icon: History },
+        ]}
+        value={tab}
+        onChange={setTab}
+      />
 
       {tab === "activity" ? (
         <Panel className="overflow-hidden" radius={10}>
@@ -799,15 +769,11 @@ export default function AdminsView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground" />
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search name or email…"
-                className="h-[30px] w-[240px] rounded-[7px] border border-border bg-card pr-2.5 pl-8 text-[12px] outline-none focus:border-ring"
-              />
-            </div>
+            <SearchInput
+              value={query}
+              onChange={setQuery}
+              placeholder="Search name or email…"
+            />
             <Btn
               variant="outline"
               height={30}

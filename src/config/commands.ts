@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { CommandDefinition } from "@/types/command";
 import {
   Activity,
   KeySquare,
@@ -8,19 +8,6 @@ import {
   UserRound,
 } from "lucide-react";
 
-export type CommandDefinition = {
-  id: string;
-  label: string;
-  group: string;
-  icon: LucideIcon;
-  href: string;
-  keywords?: string;
-};
-
-/**
- * Editable command registry for the console search palette.
- * Add an entry here and it appears in the command list automatically.
- */
 export const commands: CommandDefinition[] = [
   {
     id: "admins",

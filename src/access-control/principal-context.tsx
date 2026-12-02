@@ -1,15 +1,9 @@
 "use client";
 
 import * as React from "react";
+import type { PrincipalUser } from "@/types/principal";
 
-export type PrincipalUser = {
-  name: string;
-  email: string;
-  initials: string;
-  roleName: string;
-  theme?: string;
-  accent?: string;
-};
+export type { PrincipalUser } from "@/types/principal";
 
 const PrincipalContext = React.createContext<PrincipalUser | null>(null);
 

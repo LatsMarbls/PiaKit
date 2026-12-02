@@ -1,18 +1,9 @@
 import { and, desc, eq, type SQL } from "drizzle-orm";
 import type { AppDb } from "@/db";
 import { auditLogs, user } from "@/db/schema";
+import type { AuditEvent } from "@/types/audit";
 
-export type AuditEvent = {
-  id: string;
-  action: string;
-  targetType: string;
-  targetId: string | null;
-  meta: string | null;
-  createdAt: Date;
-  actorId: string | null;
-  actorName: string | null;
-  actorEmail: string | null;
-};
+export type { AuditEvent } from "@/types/audit";
 
 export async function listAuditEvents(
   db: AppDb,

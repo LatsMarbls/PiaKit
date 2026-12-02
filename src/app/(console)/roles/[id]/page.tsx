@@ -4,7 +4,8 @@ import { getDb } from "@/db";
 import { roles as rolesTable, user } from "@/db/schema";
 import { allPermissionKeys } from "@/access-control/catalog";
 import { permissionsForRole } from "@/access-control/service";
-import { RoleShowView, type RoleShowData } from "./role-show-view";
+import { RoleShowView } from "./role-show-view";
+import type { RoleShowData } from "@/types/role";
 
 export const dynamic = "force-dynamic";
 

@@ -431,7 +431,7 @@ export function OtpInput({
       const text = await navigator.clipboard.readText();
       update(text.replace(/\D/g, "").slice(0, 6));
     } catch {
-      // Clipboard access can be denied; the user can still type the code.
+      return;
     }
   };
 

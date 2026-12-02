@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { StarterAvatar } from "@/components/starter/ui";
 import { authClient } from "@/lib/auth-client";
-import type { PrincipalUser } from "@/access-control/principal-context";
+import type { PrincipalUser } from "@/types/principal";
 import { cn } from "@/lib/utils";
 
 export function AccountPopover({
