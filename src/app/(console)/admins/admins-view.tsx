@@ -363,7 +363,6 @@ function InviteDialog({
                 name="mobile"
                 value={mobile}
                 onChange={setMobile}
-                placeholder="+63 9999999999"
                 aria-label="Mobile number"
                 className="h-8 rounded-[7px] text-[11px]"
               />

@@ -290,7 +290,7 @@ export function SearchInput({
 export function PhoneInput({
   value,
   onChange,
-  placeholder = "+63 9999999999",
+  placeholder = "9999999999",
   name,
   className,
   "aria-label": ariaLabel,
@@ -302,20 +302,28 @@ export function PhoneInput({
   className?: string;
   "aria-label"?: string;
 }) {
+  const local = value.replace(/^\+63\s?/, "").replace(/\D/g, "");
   return (
-    <input
-      type="tel"
-      inputMode="tel"
-      name={name}
-      aria-label={ariaLabel}
-      value={value}
-      onChange={(event) => onChange(formatPhone(event.target.value))}
-      placeholder={placeholder}
+    <div
       className={cn(
-        "h-8 w-full rounded-[7px] border border-border bg-card px-2.5 text-[12px] outline-none focus:border-ring",
+        "flex h-8 w-full items-center overflow-hidden rounded-[7px] border border-border bg-card focus-within:border-ring",
         className
       )}
-    />
+    >
+      <span className="flex h-full shrink-0 items-center border-r border-border px-2 text-[11px] font-medium text-muted-foreground">
+        +63
+      </span>
+      <input
+        type="tel"
+        inputMode="tel"
+        name={name}
+        aria-label={ariaLabel}
+        value={local}
+        onChange={(event) => onChange(formatPhone(event.target.value))}
+        placeholder={placeholder}
+        className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-[12px] outline-none placeholder:text-muted-foreground"
+      />
+    </div>
   );
 }
 

@@ -1,15 +1,15 @@
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import Link from "next/link";
-import { History, KeyRound, Pencil, ShieldCheck } from "lucide-react";
+import { History, KeyRound, Lock, Pencil, ShieldCheck } from "lucide-react";
 import { getPrincipal } from "@/access-control/principal";
-import { listAuditEvents } from "@/access-control/audit";
+import { listAuditEvents, auditActionLabel } from "@/access-control/audit";
 import { getDb } from "@/db";
 import { roles, session, user } from "@/db/schema";
 import { ConsoleShell } from "@/components/starter/console-shell";
+import { StarterAvatar } from "@/components/starter/ui";
 import { RecordHeader } from "@/components/patterns/data/record-header";
 import { StatStrip } from "@/components/patterns/data/stat-card";
-import { ActivityFeed } from "@/components/patterns/data/activity-feed";
 import { Panel } from "@/components/patterns/data/panel";
 import { DetailSplit } from "@/components/patterns/templates/detail-template";
 import { AdminDetailActions } from "./admin-detail-actions";
@@ -64,7 +64,7 @@ export default async function AdminDetailPage({
         { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }
       )
     : "Never";
-  const activity = audit.filter((event) => event.targetId === admin.id).slice(0, 4);
+  const activity = audit.filter((event) => event.targetId === admin.id).slice(0, 5);
   const canReset = Boolean(principal?.isSuperAdmin || principal?.permissions.has("members.reset"));
   const canArchive = Boolean(principal?.isSuperAdmin || principal?.permissions.has("members.archive"));
 
@@ -81,7 +81,6 @@ export default async function AdminDetailPage({
         year: "numeric",
       }),
     },
-    { label: "Admin ID", value: admin.id },
   ];
 
   return (
@@ -130,7 +129,12 @@ export default async function AdminDetailPage({
             <StatStrip
               items={[
                 { label: "Role", value: admin.roleName ?? "No role", note: "Assigned at account creation" },
-                { label: "MFA", value: admin.mfa ? "Enabled" : "Off", note: "Authenticator app" },
+                { label: "MFA", value: admin.mfa ? (
+                  <span className="inline-flex items-center gap-1">
+                    Enabled
+                    <Lock className="size-3 text-success" />
+                  </span>
+                ) : "Off", note: "Authenticator app" },
                 {
                   label: "Sessions",
                   value: sessions.length,
@@ -144,20 +148,42 @@ export default async function AdminDetailPage({
               aside={
                 <>
                   <Panel title="Recent activity">
-                    <ActivityFeed
-                      items={activity.map((event) => ({
-                        id: event.id,
-                        actor: event.actorName ?? "System",
-                        initials: initials(event.actorName ?? "System"),
-                        action: event.action.replaceAll(".", " "),
-                        time: event.createdAt.toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        }),
-                      }))}
-                    />
+                    {activity.length === 0 ? (
+                      <p className="py-4 text-xs text-muted-foreground">No activity recorded yet.</p>
+                    ) : (
+                      <div className="divide-y divide-border-subtle">
+                        {activity.map((event) => (
+                          <div key={event.id} className="flex items-start gap-2.5 py-2.5">
+                            <StarterAvatar
+                              initials={initials(event.actorName ?? "System")}
+                              size={22}
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-[9px] font-medium uppercase tracking-wide text-muted-foreground">
+                                {event.targetType.replaceAll("_", " ")}
+                              </p>
+                              <p className="truncate text-[11px] text-foreground">
+                                {auditActionLabel(event.action)}
+                              </p>
+                              <p className="text-[10px] text-muted-foreground">
+                                {event.actorName ?? "System"}
+                              </p>
+                            </div>
+                            <span className="shrink-0 text-right text-[9px] leading-4 text-muted-foreground">
+                              {event.createdAt.toLocaleDateString("en-US", {
+                                month: "short",
+                                day: "numeric",
+                              })}
+                              <br />
+                              {event.createdAt.toLocaleTimeString("en-US", {
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              })}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </Panel>
                   <Panel title="Security" description="Authentication state for this admin.">
                     <div className="divide-y divide-border-subtle text-xs">

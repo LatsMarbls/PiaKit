@@ -99,7 +99,7 @@ Use these before writing markup:
 ## Forms
 
 - Use shared input styles.
-- Phone numbers use `PhoneInput` and the `+63` format.
+- Phone numbers use `PhoneInput`: a fixed `+63` prefix with a local-number placeholder.
 - Show validation errors inline.
 - Disable submit while pending.
 - Keep labels attached to controls.

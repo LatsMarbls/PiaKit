@@ -200,7 +200,6 @@ export function EditProfileForm({
                   <PhoneInput
                     value={phone}
                     onChange={setPhone}
-                    placeholder="+63 9999999999"
                     aria-label="Mobile number"
                   />
                 </div>

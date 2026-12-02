@@ -68,7 +68,8 @@ test("profile saves and the session dialog lists this device", async ({ page }) 
   await page.goto("/profile/edit");
   const phone = page.getByLabel("Mobile number");
   await phone.fill("9999999999");
-  await expect(phone).toHaveValue("+63 9999999999");
+  await expect(phone).toHaveValue("9999999999");
+  await expect(page.getByText("+63").last()).toBeVisible();
 });
 
 test("forgot password sends a reset link and shows the inbox step", async ({ page }) => {

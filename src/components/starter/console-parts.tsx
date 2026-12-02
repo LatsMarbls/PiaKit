@@ -18,36 +18,37 @@ const moduleNames = [...new Set(catalogEntries.map((entry) => entry.module))];
 
 export function RoleDot({
   role,
-  plus,
+  count,
+  className,
 }: {
   role: PermissionRole;
-  plus?: boolean;
+  count?: number;
+  className?: string;
 }) {
   const meta = roleMeta[role];
   return (
     <span
-      title={meta.label}
+      title={count ? `${count} more roles` : meta.label}
       className={cn(
-        "flex size-5 items-center justify-center rounded-full text-[8px] font-medium",
-        meta.className
+        "relative flex size-5 items-center justify-center rounded-full text-[8px] font-medium ring-2 ring-card transition-transform hover:z-10 hover:-translate-y-0.5",
+        meta.className,
+        className
       )}
     >
-      {plus ? "+1" : meta.short}
+      {count ? `+${count}` : meta.short}
     </span>
   );
 }
 
 export function PermissionRoleDots({ granted }: { granted: PermissionRole[] }) {
-  const shown = granted.slice(0, 3);
+  const shown = granted.slice(0, 5);
+  const remaining = granted.length - shown.length;
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center -space-x-1.5">
       {shown.map((role) => (
         <RoleDot key={role} role={role} />
       ))}
-      {granted.length > 3 ? <RoleDot role="vw" plus /> : null}
-      <span className="ml-1 text-[9px] text-muted-foreground">
-        {granted.length} of 4
-      </span>
+      {remaining > 0 ? <RoleDot role="vw" count={remaining} /> : null}
     </div>
   );
 }

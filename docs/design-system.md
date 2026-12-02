@@ -172,7 +172,7 @@ The sidebar contains brand, navigation, and contextual account/status content. N
 - Input height 32px.
 - Label 11–12px medium.
 - Hint 10–11px muted.
-- Phone format is Philippine: `+63 9999999999`.
+- Phone fields use `PhoneInput` with a fixed `+63` prefix and `9999999999` placeholder.
 - Inline error uses destructive-soft background.
 
 ## Responsive
