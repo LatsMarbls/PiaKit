@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
-import { History, KeyRound, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { History, KeyRound, Pencil, ShieldCheck } from "lucide-react";
 import { getPrincipal } from "@/access-control/principal";
 import { listAuditEvents } from "@/access-control/audit";
 import { getDb } from "@/db";
@@ -105,12 +106,21 @@ export default async function AdminDetailPage({
           { month: "short", day: "numeric", year: "numeric" }
         )}`}
         actions={
-          <AdminDetailActions
-            adminId={admin.id}
-            status={admin.status}
-            canReset={canReset}
-            canArchive={canArchive}
-          />
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/admins/${admin.id}/edit`}
+              className="inline-flex h-8 items-center justify-center gap-1.5 rounded-[7px] border border-border bg-card px-2.5 text-[12px] font-medium hover:bg-muted"
+            >
+              <Pencil className="size-3" />
+              Edit admin
+            </Link>
+            <AdminDetailActions
+              adminId={admin.id}
+              status={admin.status}
+              canReset={canReset}
+              canArchive={canArchive}
+            />
+          </div>
         }
       />
 

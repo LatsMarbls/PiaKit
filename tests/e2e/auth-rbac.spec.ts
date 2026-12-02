@@ -64,6 +64,11 @@ test("profile saves and the session dialog lists this device", async ({ page }) 
   await page.getByRole("button", { name: "Manage sessions" }).click();
   await expect(page.getByText("Current session")).toBeVisible();
   await expect(page.getByText("This device").first()).toBeVisible();
+
+  await page.goto("/profile/edit");
+  const phone = page.getByLabel("Mobile number");
+  await phone.fill("9999999999");
+  await expect(phone).toHaveValue("+63 9999999999");
 });
 
 test("forgot password sends a reset link and shows the inbox step", async ({ page }) => {
@@ -87,6 +92,11 @@ test("admin filters and detail dialog work", async ({ page }) => {
   await expect(page).toHaveURL(/\/admins\/.+/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { name: "Details" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Security" })).toBeVisible();
+
+  await page.getByRole("link", { name: "Edit admin" }).click();
+  await expect(page.getByRole("heading", { name: "Edit admin" })).toBeVisible({
+    timeout: 30_000,
+  });
 });
 
 test("permissions export downloads a CSV", async ({ page }) => {
@@ -103,12 +113,16 @@ test("preferences persist and reset", async ({ page }) => {
   await login(page);
   await page.goto("/settings");
 
-  await page.getByRole("button", { name: "Violet" }).click();
+  await page.getByRole("button", { name: "Blue" }).click();
   await page.getByRole("button", { name: "Save preferences" }).click();
   await expect(page.getByText("Preferences saved")).toBeVisible();
 
   await page.reload();
   await expect(page.getByText("Light active")).toBeVisible();
+  const primary = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue("--primary").trim()
+  );
+  expect(primary.toLowerCase()).toBe("#3b82f6");
 
   await page.getByRole("button", { name: "Reset to Light" }).click();
   await expect(page.getByText("Light active")).toBeVisible();

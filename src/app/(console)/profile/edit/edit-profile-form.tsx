@@ -7,7 +7,7 @@ import { Clock, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { SecurityCard } from "@/components/starter/security-card";
-import { Btn, LabelRow, PageTitle, Panel, Pill, StarterAvatar } from "@/components/starter/ui";
+import { Btn, formatPhone, LabelRow, PageTitle, Panel, PhoneInput, Pill, StarterAvatar } from "@/components/starter/ui";
 import { removeAvatar, updateProfile, uploadAvatar } from "../actions";
 
 function initials(name: string) {
@@ -36,7 +36,7 @@ export function EditProfileForm({
   const [lastName, setLastName] = React.useState(rest.join(" "));
   const [first, setFirst] = React.useState(firstName ?? "");
   const [email, setEmail] = React.useState(admin.email);
-  const [phone, setPhone] = React.useState(admin.phone ?? "");
+  const [phone, setPhone] = React.useState(formatPhone(admin.phone ?? ""));
   const [image, setImage] = React.useState(admin.image);
   const [saving, setSaving] = React.useState(false);
   const [uploading, setUploading] = React.useState(false);
@@ -197,11 +197,11 @@ export function EditProfileForm({
                 </div>
                 <div className="space-y-1.5">
                   <LabelRow label="Mobile number" />
-                  <input
+                  <PhoneInput
                     value={phone}
-                    onChange={(event) => setPhone(event.target.value)}
-                    placeholder="+1 (415) 555-0134"
-                    className="h-8 w-full rounded-[7px] border border-border bg-card px-2.5 text-[12px] outline-none focus:border-ring"
+                    onChange={setPhone}
+                    placeholder="+63 9999999999"
+                    aria-label="Mobile number"
                   />
                 </div>
               </div>

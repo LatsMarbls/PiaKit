@@ -3,8 +3,9 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, Command } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { navGroups, type NavGroup, type NavItem } from "@/config/nav";
+import { BrandMark } from "@/components/starter/brand-mark";
 import { useSidebar } from "@/components/patterns/shell/sidebar-context";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
@@ -36,9 +37,7 @@ function Brand({ collapsed }: { collapsed: boolean }) {
         collapsed && "justify-center px-0"
       )}
     >
-      <span className="flex size-7 items-center justify-center rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900">
-        <Command className="size-4" />
-      </span>
+      <BrandMark size={28} />
       {!collapsed ? (
         <>
           <span className="min-w-0 flex-1 leading-tight">

@@ -28,6 +28,7 @@ import {
   LabelRow,
   PageTitle,
   Panel,
+  PhoneInput,
   SearchInput,
   StarterAvatar,
   StarterTabs,
@@ -274,6 +275,11 @@ function InviteDialog({
 }) {
   const formRef = React.useRef<HTMLFormElement>(null);
   const [sending, setSending] = React.useState(false);
+  const [mobile, setMobile] = React.useState("");
+
+  React.useEffect(() => {
+    if (open) setMobile("");
+  }, [open]);
 
   async function submit() {
     const form = formRef.current;
@@ -353,12 +359,15 @@ function InviteDialog({
             </div>
             <div className="space-y-1.5">
               <LabelRow label="Mobile number" />
-              <input
+              <PhoneInput
                 name="mobile"
-                placeholder="+1 (415) 555-0134"
-                className="h-8 w-full rounded-[7px] border border-border bg-card px-2.5 text-[11px] outline-none focus:border-ring"
+                value={mobile}
+                onChange={setMobile}
+                placeholder="+63 9999999999"
+                aria-label="Mobile number"
+                className="h-8 rounded-[7px] text-[11px]"
               />
-              <p className="text-[10px] text-muted-foreground">Optional · used for MFA codes</p>
+              <p className="text-[10px] text-muted-foreground">Optional · Philippine mobile format</p>
             </div>
             <div className="space-y-1.5">
               <LabelRow label="Role" required />
@@ -700,10 +709,10 @@ export default function AdminsView({
       {tab === "activity" ? (
         <Panel className="overflow-hidden" radius={10}>
           <div className="flex h-7 items-center border-b border-border bg-neutral-50 px-4 text-[10px] font-medium tracking-wider text-muted-foreground uppercase dark:bg-neutral-900">
-            <span className="w-[140px]">When</span>
+            <span className="w-[140px]">Module</span>
             <span className="w-[260px]">Actor</span>
             <span className="flex-1">Event</span>
-            <span className="w-[180px]">Reference</span>
+            <span className="w-[180px]">Created</span>
           </div>
           {activity.length === 0 ? (
             <p className="px-4 py-6 text-[12px] text-muted-foreground">No activity recorded yet.</p>
@@ -713,14 +722,14 @@ export default function AdminsView({
                 key={event.id}
                 className="flex h-[34px] items-center border-b border-border-subtle px-4 text-[12px] last:border-0"
               >
-                <span className="w-[140px] text-muted-foreground">{event.when}</span>
+                <span className="w-[140px] capitalize text-muted-foreground">{event.module}</span>
                 <span className="flex w-[260px] items-center gap-1.5">
                   <StarterAvatar initials={event.initials} size={18} />
                   {event.actor}
                 </span>
                 <span className="flex-1">{event.event}</span>
                 <span className="w-[180px] truncate text-muted-foreground">
-                  {event.reference}
+                  {event.created}
                 </span>
               </div>
             ))
@@ -884,7 +893,7 @@ export default function AdminsView({
                     className={cn(
                       "flex size-[26px] items-center justify-center rounded-md text-[10px]",
                       pageNumber === currentPage
-                        ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900"
+                        ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:bg-muted"
                     )}
                   >

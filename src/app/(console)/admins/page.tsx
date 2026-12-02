@@ -122,16 +122,16 @@ export default async function AdminsPage() {
   const actor = principal;
   const activityRows = activity.map((event) => ({
     id: event.id,
-    when: event.createdAt.toLocaleDateString("en-US", {
+    module: event.targetType.replaceAll("_", " "),
+    actor: event.actorName ?? "System",
+    initials: initials(event.actorName ?? "System"),
+    event: event.action.replaceAll(".", " "),
+    created: event.createdAt.toLocaleDateString("en-US", {
       month: "short",
       day: "numeric",
       hour: "2-digit",
       minute: "2-digit",
     }),
-    actor: event.actorName ?? "System",
-    initials: initials(event.actorName ?? "System"),
-    event: event.action.replaceAll(".", " "),
-    reference: event.targetId ?? "—",
   }));
 
   return (

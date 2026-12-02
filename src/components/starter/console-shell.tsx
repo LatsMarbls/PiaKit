@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { AccountPopover } from "@/components/starter/account-popover";
+import { BrandMark } from "@/components/starter/brand-mark";
 import {
   ConsoleSearchButton,
   ConsoleSearchProvider,
@@ -67,9 +68,7 @@ function SidebarBody({
       {variant === "account" ? (
         <>
           <div className="flex h-12 items-center gap-2 px-2.5">
-            <span className="flex size-6 items-center justify-center rounded-[7px] bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900">
-              <span className="size-3.5 rounded-[3px] border border-current" />
-            </span>
+            <BrandMark size={24} />
             <span className="min-w-0 flex-1 leading-tight">
               <span className="block truncate text-[15px] font-medium">LatsMarbls</span>
             </span>
@@ -80,9 +79,7 @@ function SidebarBody({
         </>
       ) : (
         <div className="flex h-14 items-center gap-2.5 px-4">
-          <span className="flex size-7 items-center justify-center rounded-lg bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900">
-            <span className="size-4 rounded border border-current" />
-          </span>
+          <BrandMark size={28} />
           <span className="min-w-0 flex-1 leading-tight">
             <span className="block truncate text-[15px] font-medium">LatsMarbls</span>
           </span>
@@ -111,7 +108,7 @@ function SidebarBody({
                     className={cn(
                       "flex h-8 items-center gap-2.5 rounded-[7px] px-2.5 text-[12px] transition-colors",
                       active
-                        ? "bg-muted font-medium text-foreground"
+                        ? "bg-brand-soft font-medium text-brand"
                         : "text-neutral-600 hover:bg-muted hover:text-foreground dark:text-neutral-300"
                     )}
                   >
@@ -125,18 +122,11 @@ function SidebarBody({
         </div>
       </nav>
 
-      {variant === "status" ? (
-        <div className="p-3">
-          <div className="flex h-[30px] items-center gap-2 rounded-lg border border-success-border bg-success-soft px-2.5 text-[12px] text-success">
-            <span className="size-1.5 rounded-full bg-success" />
-            All systems operational
-          </div>
-        </div>
-      ) : (
+      {variant === "account" && user ? (
         <div className="border-t border-border p-2">
-          {user ? <AccountPopover user={user} variant="sidebar" /> : null}
+          <AccountPopover user={user} variant="sidebar" />
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

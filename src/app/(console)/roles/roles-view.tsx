@@ -50,7 +50,7 @@ export function RolesView({
           canManage ? (
             <Link
               href="/roles/new"
-              className="inline-flex h-[34px] items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 text-[13px] font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900"
+              className="inline-flex h-[34px] items-center justify-center gap-1.5 rounded-lg bg-primary px-3 text-[13px] font-medium text-primary-foreground hover:bg-primary/90"
             >
               <Plus className="size-3" />
               Create role

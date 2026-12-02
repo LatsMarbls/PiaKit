@@ -10,6 +10,7 @@ import { Btn, PageTitle, Panel, Pill } from "@/components/starter/ui";
 import { accentColours, preferencesThemes } from "@/modules/starter/data";
 import { cn } from "@/lib/utils";
 import { savePreferences } from "./actions";
+import { applyAccent } from "@/lib/theme";
 
 function ThemePreview({
   theme,
@@ -107,9 +108,7 @@ export function PreferencesView({
         setNextTheme("light");
         root.dataset.theme = nextTheme;
       }
-      const colour = accentColours.find((item) => item.name === nextAccent)?.value;
-      if (colour) root.style.setProperty("--brand", colour);
-      else root.style.removeProperty("--brand");
+      applyAccent(nextAccent);
     },
     [setNextTheme]
   );
@@ -221,11 +220,11 @@ export function PreferencesView({
                   <span
                     className={cn(
                       "flex size-[15px] shrink-0 items-center justify-center rounded-full border",
-                      active ? "border-neutral-900 dark:border-neutral-100" : "border-border"
+                      active ? "border-primary" : "border-border"
                     )}
                   >
                     {active ? (
-                      <span className="size-[5px] rounded-full bg-neutral-900 dark:bg-neutral-100" />
+                      <span className="size-[5px] rounded-full bg-primary" />
                     ) : null}
                   </span>
                 </div>

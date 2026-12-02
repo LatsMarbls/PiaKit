@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   },
   description:
     "React + shadcn starter kit derived from the Boilerplates design system.",
+  icons: { icon: "/latsmarbls-logo.svg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

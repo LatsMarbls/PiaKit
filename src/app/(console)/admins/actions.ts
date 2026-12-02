@@ -114,6 +114,43 @@ export async function sendResetLink(adminId: string): Promise<ActionResult> {
   }
 }
 
+export async function updateAdminProfile(
+  adminId: string,
+  input: { firstName: string; lastName: string; email: string; phone?: string }
+): Promise<ActionResult> {
+  try {
+    const principal = await requirePermission("members.archive");
+    const db = getDb();
+    const target = await db.query.user.findFirst({ where: eq(user.id, adminId) });
+    if (!target) return { error: "Admin not found." };
+
+    const name = `${input.firstName.trim()} ${input.lastName.trim()}`.trim();
+    const email = input.email.trim().toLowerCase();
+    const phone = input.phone?.trim() || null;
+    if (!name) return { error: "Name is required." };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      return { error: "Enter a valid email address." };
+    }
+    const clash = await db.query.user.findFirst({ where: eq(user.email, email) });
+    if (clash && clash.id !== adminId) return { error: "Another admin already uses that email." };
+
+    await db.update(user).set({ name, email, phone }).where(eq(user.id, adminId));
+    await db.insert(auditLogs).values({
+      id: crypto.randomUUID(),
+      actorId: principal.adminId,
+      action: "admin.update",
+      targetType: "admin",
+      targetId: adminId,
+      meta: JSON.stringify({ email }),
+    });
+    revalidatePath("/admins");
+    revalidatePath(`/admins/${adminId}`);
+    return { ok: true };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "Unable to update the admin." };
+  }
+}
+
 export async function setAdminStatus(
   adminId: string,
   status: "active" | "suspended" | "archived"

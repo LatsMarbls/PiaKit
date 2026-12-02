@@ -221,9 +221,6 @@ export function SessionDialog({
             Sign out all other sessions
           </Btn>
           <div className="flex-1" />
-          <Btn variant="outline" height={30} onClick={() => onOpenChange(false)}>
-            Close
-          </Btn>
           <Btn variant="primary" height={30} onClick={() => onOpenChange(false)}>
             Done
           </Btn>

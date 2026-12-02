@@ -26,7 +26,7 @@ export function Btn({
       className={cn(
         "inline-flex shrink-0 items-center justify-center gap-1.5 px-3 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
         variant === "primary" &&
-          "bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200",
+          "bg-primary text-primary-foreground hover:bg-primary/90",
         variant === "outline" &&
           "border border-border bg-card text-foreground hover:bg-muted",
         variant === "ghost" && "text-foreground hover:bg-muted",
@@ -232,13 +232,13 @@ export function StarterTabs({
             onClick={() => onChange(item.value)}
             style={{ height: size }}
             className={cn(
-              "relative -mx-2 -mb-px inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 text-[13px] font-medium transition-colors",
+              "relative -mb-px inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium transition-colors",
               active
-                ? "bg-muted font-semibold text-foreground"
-                : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                ? "font-semibold text-foreground"
+                : "text-muted-foreground hover:text-foreground"
             )}
           >
-            {Icon ? <Icon className="size-3" /> : null}
+            {Icon ? <Icon className={cn("size-3", active && "text-foreground")} /> : null}
             {item.label}
             {typeof item.count === "number" ? (
               <span className="text-[10px] text-muted-foreground">{item.count}</span>
@@ -246,7 +246,9 @@ export function StarterTabs({
             <span
               className={cn(
                 "absolute inset-x-0 -bottom-px rounded-full transition-all",
-                active ? "h-[2px] bg-foreground" : "h-0.5 bg-transparent"
+                active
+                  ? "h-[2.5px] bg-foreground shadow-[0_0_0_1px_rgba(23,23,23,0.06)]"
+                  : "h-0.5 bg-transparent"
               )}
             />
           </button>
@@ -311,6 +313,49 @@ export function SearchInput({
       />
     </div>
   );
+}
+
+export function PhoneInput({
+  value,
+  onChange,
+  placeholder = "+63 9999999999",
+  name,
+  className,
+  "aria-label": ariaLabel,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  name?: string;
+  className?: string;
+  "aria-label"?: string;
+}) {
+  return (
+    <input
+      type="tel"
+      inputMode="tel"
+      name={name}
+      aria-label={ariaLabel}
+      value={value}
+      onChange={(event) => onChange(formatPhone(event.target.value))}
+      placeholder={placeholder}
+      className={cn(
+        "h-8 w-full rounded-[7px] border border-border bg-card px-2.5 text-[12px] outline-none focus:border-ring",
+        className
+      )}
+    />
+  );
+}
+
+export function formatPhone(value: string) {
+  const digits = value.replace(/\D/g, "");
+  if (!digits) return "";
+  const local = digits.startsWith("63")
+    ? digits.slice(2)
+    : digits.startsWith("0")
+      ? digits.slice(1)
+      : digits;
+  return `+63 ${local}`.trim();
 }
 
 export function MiniKbd({ children }: { children: React.ReactNode }) {

@@ -17,11 +17,11 @@ export type AdminRow = {
 
 export type AdminActivityRow = {
   id: string;
-  when: string;
+  module: string;
   actor: string;
   initials: string;
   event: string;
-  reference: string;
+  created: string;
 };
 
 export type AdminCanManage = {

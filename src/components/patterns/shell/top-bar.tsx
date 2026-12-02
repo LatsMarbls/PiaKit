@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Bell, CircleHelp, PanelLeft } from "lucide-react";
 import { AccountMenu } from "@/components/patterns/shell/account-menu";
+import { BrandMark } from "@/components/starter/brand-mark";
 
 import { GlobalSearch } from "@/components/patterns/shell/global-search";
 import { useSidebar } from "@/components/patterns/shell/sidebar-context";
@@ -44,9 +45,7 @@ export function TopBar({
         )}
       >
         <div className="flex items-center gap-2">
-          <span className="flex size-6 items-center justify-center rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900">
-            <span className="size-3.5 rounded-[3px] border border-current" />
-          </span>
+          <BrandMark size={24} />
           <span className="text-sm font-medium">LatsMarbls</span>
         </div>
         <nav className="hidden items-center gap-1 md:flex">

@@ -41,6 +41,7 @@ export function auditActionLabel(action: string) {
     "role.delete": "Deleted a role",
     "role.assign": "Assigned a role",
     "admin.invite": "Invited an admin",
+    "admin.update": "Updated an admin",
     "admin.reset": "Sent a password reset",
     "admin.archive": "Archived an admin",
     "admin.restore": "Restored an admin",

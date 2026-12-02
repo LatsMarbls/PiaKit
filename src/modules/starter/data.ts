@@ -322,7 +322,7 @@ export const preferencesThemes = [
 ] as const;
 
 export const accentColours = [
-  { name: "Neutral", value: "#737373" },
+  { name: "Neutral", value: "#171717" },
   { name: "Blue", value: "#3B82F6" },
   { name: "Violet", value: "#6D28D9" },
   { name: "Emerald", value: "#10B981" },

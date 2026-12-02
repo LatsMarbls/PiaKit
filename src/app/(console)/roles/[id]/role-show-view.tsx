@@ -53,7 +53,7 @@ export function RoleShowView({
         ) : (
           <Link
             href={`/roles/${role.id}/edit`}
-            className="inline-flex h-[34px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 text-[13px] font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900"
+            className="inline-flex h-[34px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 text-[13px] font-medium text-primary-foreground hover:bg-primary/90"
           >
             <Pencil className="size-3" />
             Edit role

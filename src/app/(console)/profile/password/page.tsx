@@ -48,12 +48,7 @@ function PasswordInput({
   );
 }
 
-const requirements = [
-  "Be at least 12 characters long",
-  "Mix upper and lower case letters",
-  "Include a number and a symbol",
-  "Not match your last 3 passwords",
-];
+const requirements = ["Be at least 12 characters long"];
 
 export default function ChangePasswordPage() {
   const router = useRouter();
@@ -160,23 +155,18 @@ export default function ChangePasswordPage() {
                   Your new password must
                 </p>
                 <ul className="space-y-1">
-                  {requirements.map((item, index) => {
-                    const checks = [
-                      next.length >= 12,
-                      /[a-z]/.test(next) && /[A-Z]/.test(next),
-                      /\d/.test(next) && /[^A-Za-z0-9]/.test(next),
-                      false,
-                    ];
+                  {requirements.map((item) => {
+                    const valid = next.length >= 12;
                     return (
                     <li key={item} className="flex items-center gap-1.5 text-[11px]">
-                      {checks[index] ? (
+                      {valid ? (
                         <CheckCircle2 className="size-3 text-success" />
                       ) : (
                         <Circle className="size-3 text-neutral-400" />
                       )}
                       <span
                         className={
-                          checks[index] ? "text-neutral-700" : "text-muted-foreground"
+                          valid ? "text-neutral-700" : "text-muted-foreground"
                         }
                       >
                         {item}

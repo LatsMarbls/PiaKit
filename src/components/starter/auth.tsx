@@ -17,6 +17,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BrandMark } from "@/components/starter/brand-mark";
 
 type BrandBlock =
   | { type: "features"; items: string[] }
@@ -44,9 +45,7 @@ export function AuthShell({
     <div className="min-h-dvh bg-background lg:grid lg:grid-cols-[600px_minmax(0,1fr)]">
       <aside className="hidden bg-[#0A0A0A] text-[#FAFAFA] lg:flex lg:flex-col lg:px-14 lg:py-14">
         <Link href="/login" className="flex w-fit items-center gap-2.5">
-          <span className="flex size-7 items-center justify-center rounded-lg bg-[#FAFAFA] text-[#0A0A0A]">
-            <span className="size-4 rounded border border-current" />
-          </span>
+          <BrandMark size={28} />
           <span className="text-[14px] font-medium">LatsMarbls</span>
         </Link>
 
@@ -488,20 +487,15 @@ export function PasswordStrength({ filled = 4 }: { filled?: number }) {
           />
         ))}
       </div>
-      <p className={cn("text-[11px] font-medium", filled >= 3 ? "text-success" : "text-muted-foreground")}>
-        Strong · 12 characters
+      <p className={cn("text-[11px] font-medium", filled >= 1 ? "text-success" : "text-muted-foreground")}>
+        12+ characters
       </p>
     </div>
   );
 }
 
-export function Requirements({ checked = 3 }: { checked?: number }) {
-  const items = [
-    "At least 12 characters",
-    "Upper and lower case letters",
-    "A number and a symbol",
-    "Not one of your last 3 passwords",
-  ];
+export function Requirements({ checked = 1 }: { checked?: number }) {
+  const items = ["At least 12 characters"];
   return (
     <ul className="space-y-[7px]">
       {items.map((item, index) => (

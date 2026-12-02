@@ -116,7 +116,7 @@ export function PermissionsView({
             className={cn(
               "flex h-[26px] items-center gap-1.5 rounded-full border px-2.5 text-[11px]",
               filter === item.id
-                ? "border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900"
+                ? "border-primary bg-primary text-primary-foreground"
                 : "border-border text-muted-foreground hover:bg-muted"
             )}
           >
