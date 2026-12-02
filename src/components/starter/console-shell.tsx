@@ -8,7 +8,6 @@ import {
   History,
   KeySquare,
   PanelLeft,
-  Settings2,
   Shield,
   UserCog,
 } from "lucide-react";
@@ -44,10 +43,6 @@ const navGroups = [
   {
     label: "Workspace",
     items: [{ label: "Activity Logs", href: "/activity", icon: History }],
-  },
-  {
-    label: "Settings",
-    items: [{ label: "Preferences", href: "/settings", icon: Settings2 }],
   },
 ];
 
