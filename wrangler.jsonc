@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "acme-admin",
+  "name": "latsmarbls",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -11,19 +11,19 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "acme-admin",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "latsmarbls",
+      "database_id": "33ebc002-6cf7-4122-9306-5a31c79fd9c5",
       "migrations_dir": "drizzle/migrations"
     }
   ],
   "r2_buckets": [
     {
       "binding": "AVATARS",
-      "bucket_name": "acme-admin-avatars"
+      "bucket_name": "latsmarbls-avatars"
     }
   ],
   "vars": {
-    "BETTER_AUTH_URL": "http://localhost:3000"
+    "BETTER_AUTH_URL": "https://latsmarbls.latrellmarable00.workers.dev"
   },
   "observability": {
     "enabled": true
