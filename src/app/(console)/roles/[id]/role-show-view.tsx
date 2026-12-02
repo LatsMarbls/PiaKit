@@ -6,16 +6,20 @@ import { History, Info, Pencil, UserCog, Users } from "lucide-react";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { Panel, Pill, StarterTabs } from "@/components/starter/ui";
 import { MemberRow, PermissionGroupsView } from "@/components/starter/console-parts";
+import { ActivityLogTable } from "@/components/starter/activity-log-table";
 import type { RoleShowData, RoleShowMember } from "@/types/role";
+import type { ActivityLogRow } from "@/types/activity";
 
 export function RoleShowView({
   role,
   members,
   granted,
+  activity,
 }: {
   role: RoleShowData;
   members: RoleShowMember[];
   granted: string[];
+  activity: ActivityLogRow[];
 }) {
 
   const [tab, setTab] = React.useState("members");
@@ -109,9 +113,10 @@ export function RoleShowView({
           </Panel>
         </div>
       ) : (
-        <Panel className="p-6 text-[12px] text-muted-foreground">
-          No activity recorded for this role yet.
-        </Panel>
+        <ActivityLogTable
+          rows={activity}
+          emptyText="No activity recorded for this role yet."
+        />
       )}
     </ConsoleShell>
   );

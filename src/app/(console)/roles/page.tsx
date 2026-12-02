@@ -8,8 +8,18 @@ import {
 import { getDb } from "@/db";
 import { RolesView } from "./roles-view";
 import type { RoleListItem } from "@/types/role";
+import type { ActivityLogRow } from "@/types/activity";
 
 export const dynamic = "force-dynamic";
+
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
 
 export default async function RolesPage() {
   const db = getDb();
@@ -44,17 +54,18 @@ export default async function RolesPage() {
     <RolesView
       roles={roles}
       canManage={principal?.isSuperAdmin ?? false}
-      activity={audit.map((event) => ({
+      activity={audit.map<ActivityLogRow>((event) => ({
         id: event.id,
-        when: event.createdAt.toLocaleDateString("en-US", {
+        module: event.targetType.replaceAll("_", " "),
+        actor: event.actorName ?? "System",
+        initials: initials(event.actorName ?? "System"),
+        event: event.action.replaceAll(".", " "),
+        created: event.createdAt.toLocaleDateString("en-US", {
           month: "short",
           day: "numeric",
           hour: "2-digit",
           minute: "2-digit",
         }),
-        actor: event.actorName ?? "System",
-        event: event.action.replaceAll(".", " "),
-        reference: event.targetId ?? "—",
       }))}
     />
   );

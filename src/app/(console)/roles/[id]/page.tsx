@@ -4,8 +4,10 @@ import { getDb } from "@/db";
 import { roles as rolesTable, user } from "@/db/schema";
 import { allPermissionKeys } from "@/access-control/catalog";
 import { permissionsForRole } from "@/access-control/service";
+import { listAuditEvents, auditActionLabel } from "@/access-control/audit";
 import { RoleShowView } from "./role-show-view";
 import type { RoleShowData } from "@/types/role";
+import type { ActivityLogRow } from "@/types/activity";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +48,23 @@ export default async function RoleShowPage({
     ? allPermissionKeys
     : await permissionsForRole(db, role.id);
 
+  const audit = await listAuditEvents(db, { targetType: "role", limit: 100 });
+  const activity: ActivityLogRow[] = audit
+    .filter((event) => event.targetId === role.id)
+    .map((event) => ({
+      id: event.id,
+      module: event.targetType.replaceAll("_", " "),
+      actor: event.actorName ?? "System",
+      initials: initials(event.actorName ?? "System"),
+      event: auditActionLabel(event.action),
+      created: event.createdAt.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    }));
+
   const data: RoleShowData = {
     id: role.id,
     name: role.name,
@@ -72,6 +91,7 @@ export default async function RoleShowPage({
         mfa: Boolean(member.mfa),
       }))}
       granted={granted}
+      activity={activity}
     />
   );
 }

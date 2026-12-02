@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { ConsoleShell } from "@/components/starter/console-shell";
+import { ActivityLogTable } from "@/components/starter/activity-log-table";
 import {
   Btn,
   IconBtn,
@@ -706,34 +707,10 @@ export default function AdminsView({
       />
 
       {tab === "activity" ? (
-        <Panel className="overflow-hidden" radius={10}>
-          <div className="flex h-7 items-center border-b border-border bg-neutral-50 px-4 text-[10px] font-medium tracking-wider text-muted-foreground uppercase dark:bg-neutral-900">
-            <span className="w-[140px]">Module</span>
-            <span className="w-[260px]">Actor</span>
-            <span className="flex-1">Event</span>
-            <span className="w-[180px]">Created</span>
-          </div>
-          {activity.length === 0 ? (
-            <p className="px-4 py-6 text-[12px] text-muted-foreground">No activity recorded yet.</p>
-          ) : (
-            activity.map((event) => (
-              <div
-                key={event.id}
-                className="flex h-[34px] items-center border-b border-border-subtle px-4 text-[12px] last:border-0"
-              >
-                <span className="w-[140px] capitalize text-muted-foreground">{event.module}</span>
-                <span className="flex w-[260px] items-center gap-1.5">
-                  <StarterAvatar initials={event.initials} size={18} />
-                  {event.actor}
-                </span>
-                <span className="flex-1">{event.event}</span>
-                <span className="w-[180px] truncate text-muted-foreground">
-                  {event.created}
-                </span>
-              </div>
-            ))
-          )}
-        </Panel>
+        <ActivityLogTable
+          rows={activity}
+          emptyText="No activity recorded in this module yet."
+        />
       ) : (
         <>
           <div className="flex h-7 items-center gap-2">

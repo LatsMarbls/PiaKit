@@ -6,7 +6,9 @@ import { useRouter } from "next/navigation";
 import { Archive, History, Lock, Plus, Shield, UserCog } from "lucide-react";
 import { ConsoleShell } from "@/components/starter/console-shell";
 import { archiveRoleAction } from "@/access-control/actions";
+import { ActivityLogTable } from "@/components/starter/activity-log-table";
 import type { RoleListItem } from "@/types/role";
+import type { ActivityLogRow } from "@/types/activity";
 import {
   IconBtn,
   PageTitle,
@@ -23,7 +25,7 @@ export function RolesView({
 }: {
   roles: RoleListItem[];
   canManage: boolean;
-  activity: { id: string; when: string; actor: string; event: string; reference: string }[];
+  activity: ActivityLogRow[];
 }) {
   const [tab, setTab] = React.useState("roles");
   const [query, setQuery] = React.useState("");
@@ -143,27 +145,10 @@ export function RolesView({
           </Panel>
         </>
       ) : (
-        <Panel className="overflow-hidden">
-          {activity.length === 0 ? (
-            <p className="p-6 text-[12px] text-muted-foreground">
-              No role changes recorded yet.
-            </p>
-          ) : (
-            activity.map((event) => (
-              <div
-                key={event.id}
-                className="flex h-[34px] items-center gap-3 border-b border-border-subtle px-4 text-[12px] last:border-0"
-              >
-                <span className="w-[150px] text-muted-foreground">{event.when}</span>
-                <span className="w-[180px] truncate">{event.actor}</span>
-                <span className="flex-1">{event.event}</span>
-                <span className="w-[180px] truncate text-muted-foreground">
-                  {event.reference}
-                </span>
-              </div>
-            ))
-          )}
-        </Panel>
+        <ActivityLogTable
+          rows={activity}
+          emptyText="No activity recorded for roles yet."
+        />
       )}
     </ConsoleShell>
   );

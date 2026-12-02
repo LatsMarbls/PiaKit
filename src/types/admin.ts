@@ -1,3 +1,5 @@
+import type { ActivityLogRow } from "./activity";
+
 export type AdminStatus = "active" | "invited" | "suspended" | "archived";
 
 export type AdminRow = {
@@ -15,14 +17,7 @@ export type AdminRow = {
   createdAt?: number;
 };
 
-export type AdminActivityRow = {
-  id: string;
-  module: string;
-  actor: string;
-  initials: string;
-  event: string;
-  created: string;
-};
+export type AdminActivityRow = ActivityLogRow;
 
 export type AdminCanManage = {
   invite: boolean;

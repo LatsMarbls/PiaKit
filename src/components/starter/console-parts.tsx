@@ -18,37 +18,45 @@ const moduleNames = [...new Set(catalogEntries.map((entry) => entry.module))];
 
 export function RoleDot({
   role,
-  count,
   className,
 }: {
   role: PermissionRole;
-  count?: number;
   className?: string;
 }) {
   const meta = roleMeta[role];
   return (
     <span
-      title={count ? `${count} more roles` : meta.label}
+      title={meta.label}
       className={cn(
         "relative flex size-5 items-center justify-center rounded-full text-[8px] font-medium ring-2 ring-card transition-transform hover:z-10 hover:-translate-y-0.5",
         meta.className,
         className
       )}
     >
-      {count ? `+${count}` : meta.short}
+      {meta.short}
     </span>
   );
 }
 
+const MAX_VISIBLE_ROLE_AVATARS = 5;
+
 export function PermissionRoleDots({ granted }: { granted: PermissionRole[] }) {
-  const shown = granted.slice(0, 5);
+  const shown = granted.slice(0, MAX_VISIBLE_ROLE_AVATARS);
   const remaining = granted.length - shown.length;
   return (
     <div className="flex items-center -space-x-1.5">
       {shown.map((role) => (
         <RoleDot key={role} role={role} />
       ))}
-      {remaining > 0 ? <RoleDot role="vw" count={remaining} /> : null}
+      {remaining > 0 ? (
+        <span
+          title={`${remaining} more ${remaining === 1 ? "role" : "roles"}`}
+          aria-label={`${remaining} more ${remaining === 1 ? "role" : "roles"}`}
+          className="relative flex size-5 items-center justify-center rounded-full bg-muted text-[8px] font-medium text-neutral-600 ring-2 ring-card transition-transform hover:z-10 hover:-translate-y-0.5"
+        >
+          +{remaining}
+        </span>
+      ) : null}
     </div>
   );
 }
